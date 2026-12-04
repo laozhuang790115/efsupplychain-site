@@ -505,7 +505,12 @@ function updateStats(cat) {
 function renderExpo(cat) {
   var grid = document.getElementById('expoGrid');
   var filtered = cat === 'all' ? exhibitions.slice() : exhibitions.filter(function(x) { return x.category === cat; });
-  filtered.sort(function(a,b) { return a.date.localeCompare(b.date); });
+  filtered.sort(function(a,b) {
+      var wa = getStatus(a)==='upcoming' ? 0 : (getStatus(a)==='ongoing' ? 1 : 2);
+      var wb = getStatus(b)==='upcoming' ? 0 : (getStatus(b)==='ongoing' ? 1 : 2);
+      if (wa !== wb) return wa - wb;
+      return a.date.localeCompare(b.date);
+    });
 
   if (!filtered.length) {
     grid.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><p>暂无此类展会信息</p></div>';
