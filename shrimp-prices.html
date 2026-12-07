@@ -211,6 +211,17 @@ tr:hover{background:#f8f9fc}
       <div class="table-wrap" id="india-table-wrap"></div>
     </div>
 
+    <!-- ===== 印度历史参考（旧口径） ===== -->
+    <div class="card">
+      <div class="table-header">
+        <div>
+          <div class="card-title"><span class="icon">🗂</span> 印度历史参考 · 塘口价（旧口径）</div>
+          <div class="card-subtitle">安得拉邦 ex-farm · 只/kg（AquaExchange 口径，INR/kg）· 与上方只/磅序列口径不同，仅作历史参考、不作对比 · 2026-12-07 起停更</div>
+        </div>
+      </div>
+      <div class="table-wrap" id="india-legacy-wrap"></div>
+    </div>
+
   </div>
 </div>
 
@@ -237,7 +248,7 @@ var EC_COLORS = ["#0e7490", "#00a8e8", "#00d4aa", "#1d9e75", "#f59e0b", "#c0392b
 var IN_COLORS = ["#0e7490", "#00a8e8", "#00d4aa", "#1d9e75", "#f59e0b"];
 
 function init(){
-  fetch("data/shrimp-prices.json")
+  fetch("data/shrimp-prices.json?ts=" + Date.now())  // 缓存击穿，保证每次拿到最新数据
     .then(function(r){ return r.json(); })
     .then(function(data){
       PRICE_DATA = data;
@@ -248,6 +259,7 @@ function init(){
       renderInChart();
       renderEcTable();
       renderInTable();
+      renderLegacyTable();
       updateMeta();
     })
     .catch(function(err){
@@ -309,14 +321,14 @@ function renderSummary(){
   document.getElementById("summary-cards").innerHTML = html;
 }
 
-function buildChart(canvasId, key, specs, colors, unit){
+function buildChart(canvasId, key, specs, colors, unit, specUnit){
   var weeks = PRICE_DATA.weeks;
   var labels = weeks.map(function(w){ return w.label; });
   var datasets = [];
   for (var si = 0; si < specs.length; si++) {
     var sp = specs[si];
     datasets.push({
-      label: sp + " 只/kg",
+      label: sp + " " + specUnit,
       data: weeks.map(function(w){ return getVal(w, key, sp); }),
       borderColor: colors[si % colors.length],
       backgroundColor: "rgba(0,168,232,0.05)",
@@ -342,14 +354,16 @@ function buildChart(canvasId, key, specs, colors, unit){
 
 function renderEcChart(){
   if (ecChart) ecChart.destroy();
-  ecChart = buildChart("ecuadorChart", "ecuador", EC_SPECS, EC_COLORS, "USD/kg");
+  ecChart = buildChart("ecuadorChart", "ecuador", EC_SPECS, EC_COLORS, "USD/kg", "只/kg");
 }
 
 function hasIndiaData(){
   var weeks = PRICE_DATA.weeks;
   for (var i = 0; i < weeks.length; i++) {
     if (weeks[i].india) {
-      for (var k in weeks[i].india) { if (weeks[i].india[k] != null) return true; }
+      for (var si = 0; si < IN_SPECS.length; si++) {
+        if (weeks[i].india[IN_SPECS[si]] != null) return true;
+      }
     }
   }
   return false;
@@ -363,13 +377,13 @@ function renderInChart(){
     return;
   }
   if (inChart) inChart.destroy();
-  inChart = buildChart("indiaChart", "india", IN_SPECS, IN_COLORS, "USD/kg");
+  inChart = buildChart("indiaChart", "india", IN_SPECS, IN_COLORS, "USD/kg", "只/磅");
 }
 
-function renderCountryTable(wrapId, key, specs, unit){
+function renderCountryTable(wrapId, key, specs, unit, specUnit){
   var weeks = PRICE_DATA.weeks.slice().reverse();
   var html = "<table><thead><tr><th>周次</th><th>日期</th>";
-  for (var si = 0; si < specs.length; si++) html += "<th>" + specs[si] + " 只/kg</th>";
+  for (var si = 0; si < specs.length; si++) html += "<th>" + specs[si] + " " + specUnit + "</th>";
   html += "</tr></thead><tbody>";
   for (var ri = 0; ri < weeks.length; ri++) {
     var w = weeks[ri];
@@ -393,15 +407,41 @@ function renderCountryTable(wrapId, key, specs, unit){
   document.getElementById(wrapId).innerHTML = html;
 }
 
-function renderEcTable(){ renderCountryTable("ecuador-table-wrap", "ecuador", EC_SPECS, "USD/kg"); }
+function renderEcTable(){ renderCountryTable("ecuador-table-wrap", "ecuador", EC_SPECS, "USD/kg", "只/kg"); }
 function renderInTable(){
   if (!hasIndiaData()) {
     document.getElementById("india-table-wrap").innerHTML =
       '<table><tbody><tr><td style="text-align:center;color:#8a93a0;padding:24px">' +
-      '暂无数据 · 印度序列按只/磅口径自 2026-12 重建，每周自动任务检索到 UCN / MPEDA / AquaExchange 报价后填充（历史只/kg 口径数据留档不展示）</td></tr></tbody></table>';
+      '暂无数据 · 印度序列按只/磅口径自 2026-12 重建，每周自动任务检索到 UCN / MPEDA / AquaExchange 报价后填充。旧口径（只/kg）历史数据见下方「历史参考」区</td></tr></tbody></table>';
     return;
   }
-  renderCountryTable("india-table-wrap", "india", IN_SPECS, "USD/kg");
+  renderCountryTable("india-table-wrap", "india", IN_SPECS, "USD/kg", "只/磅");
+}
+
+function renderLegacyTable(){
+  var weeks = PRICE_DATA.weeks.slice().reverse();
+  var legacySpecs = ["30", "40", "60", "80", "100"];
+  var hasAny = weeks.some(function(w){ return w.india_legacy; });
+  if (!hasAny) {
+    document.getElementById("india-legacy-wrap").innerHTML =
+      '<table><tbody><tr><td style="text-align:center;color:#8a93a0;padding:18px">无历史数据</td></tr></tbody></table>';
+    return;
+  }
+  var html = "<table><thead><tr><th>周次</th><th>日期</th>";
+  for (var li = 0; li < legacySpecs.length; li++) html += "<th>" + legacySpecs[li] + " 只/kg</th>";
+  html += "</tr></thead><tbody>";
+  for (var ri = 0; ri < weeks.length; ri++) {
+    var w = weeks[ri];
+    if (!w.india_legacy) continue;
+    html += "<tr><td><b>" + w.label + "</b></td><td>" + (w.date || "") + "</td>";
+    for (var li2 = 0; li2 < legacySpecs.length; li2++) {
+      var v = w.india_legacy[legacySpecs[li2]];
+      html += "<td>" + (v != null ? v.toFixed(0) : "—") + "</td>";
+    }
+    html += "</tr>";
+  }
+  html += "</tbody></table>";
+  document.getElementById("india-legacy-wrap").innerHTML = html;
 }
 
 if (document.readyState === "loading") {
