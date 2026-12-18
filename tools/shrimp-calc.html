@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html data-page-node-id="INu3AWGGqZVeHNCRIHVIMr" lang="zh-CN">
+<head data-page-node-id="XJR1DGtOajGqV7JfAjmhVw">
+<script data-page-node-id="B5L1HwqMWAuiqoxsqvQ4aH" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="bFsF1mI71p9K3Y3ng4Yly2" charset="UTF-8">
+<meta data-page-node-id="tD0TeJZAV1tzpQrK4fVJOH" content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport">
+<title>厄虾价格动态测算工具 ｜ 塘头 → 出库 ｜ 以鲜国际供应链</title>
+<meta data-page-node-id="DUUumeaBuEXjmRY2YNDJ9Z" content="从厄瓜多尔厄瓜多尔白虾（塘头池边价出发）逐层推算 FOB、CIF、码头提柜价、仓库出库提货价的四层成本模型——规格可选，行情可载入。" name="description">
+<style data-page-node-id="n45OoFWkv0upun3YpgIyA1" data-pnid-children="z0BgydYc82ZqMg56RnAxjU">
+:root{
+  --ink:#22292e; --muted:#6b7780; --line:#e3e7ea; --navy:#1c2b33; --navy2:#2b3f49;
+  --gold:#8c6b2f; --gold-l:#f7f2e8; --bg:#f4f6f7; --card:#fff;
+  --red:#b23a2e; --amber:#b8862f; --green:#2e7d5b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 60px}
+
+header{background:var(--navy);color:#fff;padding:24px 0 20px;margin-bottom:18px}
+header .wrap{padding-bottom:0}
+.brandline{font-size:11px;letter-spacing:.18em;color:#93a6b0;margin-bottom:8px}
+h1{font-size:22px;font-weight:600;margin:0 0 7px}
+.sub{font-size:12.5px;color:#a9bcc5;margin:0}
+.sub b{color:#e8d9b8;font-weight:600}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card+.card{margin-top:18px}
+.card-h{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--line);background:#fafbfb}
+.card-h h2{font-size:13px;font-weight:600;margin:0}
+.card-h .no{font-size:10px;color:var(--gold);letter-spacing:.14em;font-weight:600;margin-right:7px}
+.card-h .r{font-size:10.5px;color:var(--muted)}
+.card-b{padding:13px 15px}
+
+.pgroup+.pgroup{margin-top:13px}
+.pgroup-t{font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.09em;margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--gold-l)}
+.prow{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center;padding:4px 0}
+.prow label{font-size:12.5px}
+.prow .u{font-size:10.5px;color:var(--muted);display:block;margin-top:-2px;line-height:1.4}
+.prow input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:#fffdf6;
+  font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);text-align:right;transition:.15s}
+.prow input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(140,107,47,.1);background:#fff}
+.prow .suffix{position:relative}
+.prow .suffix input{padding-right:24px}
+.prow .suffix i{position:absolute;right:7px;top:50%;transform:translateY(-50%);font-style:normal;font-size:10.5px;color:var(--muted);pointer-events:none}
+
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+@media(max-width:760px){
+  .ladder{grid-template-columns:repeat(2,1fr)}
+  .stage.last{grid-column:1/-1}
+}
+.stage{padding:12px 10px 13px;background:#fff}
+.stage .lv{font-size:9.5px;letter-spacing:.13em;color:var(--gold);font-weight:700;margin-bottom:4px}
+.stage .nm{font-size:11.5px;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.stage .usd{font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.stage .usd small{font-size:10px;font-weight:400;color:var(--muted);margin-left:2px}
+.stage .rmb{font-size:11px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.stage .dlt{display:inline-block;margin-top:7px;font-size:10px;padding:1px 6px;border-radius:3px;background:var(--gold-l);color:var(--gold);font-weight:600}
+.stage.last{background:var(--navy)}
+.stage.last .lv{color:#c9a86a}
+.stage.last .nm{color:#93a6b0}
+.stage.last .usd{color:#fff;font-size:18px}
+.stage.last .usd small{color:#a9bcc5}
+.stage.last .rmb{color:#a9bcc5}
+.stage.last .dlt{background:rgba(255,255,255,.12);color:#e8d9b8}
+
+.hero{background:var(--navy);color:#fff;padding:16px 18px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;border-radius:6px;margin-bottom:12px}
+.hero .k{font-size:10.5px;letter-spacing:.11em;color:#93a6b0;margin-bottom:2px}
+.hero .v{font-size:32px;font-weight:600;line-height:1.1}
+.hero .v small{font-size:13px;font-weight:400;color:#a9bcc5;margin-left:3px}
+.hero .side{font-size:12px;color:#c2d0d6;margin-left:auto;text-align:right}
+.hero .side b{color:#fff}
+
+.sec-t{font-size:11.5px;font-weight:600;margin:16px 0 7px;padding-bottom:5px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.sec-t span{font-size:10px;color:var(--muted);font-weight:400}
+.tb{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tb th{font-size:10px;color:var(--muted);font-weight:600;text-align:right;padding:5px 6px;border-bottom:1px solid var(--line);background:#fafbfb}
+.tb th:first-child{text-align:left}
+.tb td{padding:6px;border-bottom:1px solid #f2f4f5;text-align:right}
+.tb td:first-child{text-align:left;color:var(--ink)}
+.tb tr.mute td{color:var(--muted);font-style:italic;background:#fbfbfc}
+.tb tr.sub td{font-weight:600;background:#f7f8f9}
+.tb tr.out td{background:var(--gold-l);font-weight:700;color:var(--gold)}
+
+.ladder2{width:100%;border-collapse:collapse;font-size:12.5px}
+.ladder2 th{text-align:left;font-size:10.5px;color:var(--muted);font-weight:600;padding:6px;border-bottom:1px solid var(--line);background:#fafbfb}
+.ladder2 th.r,.ladder2 td.r{text-align:right}
+.ladder2 td{padding:8px 6px;border-bottom:1px solid #f2f4f5}
+.ladder2 tr:last-child td{border-bottom:none}
+.ladder2 td.n{font-weight:600}
+.ladder2 td.r{font-variant-numeric:tabular-nums;font-weight:600}
+.ladder2 tr.hl td{background:var(--gold-l)}
+
+.signal{display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:6px;font-size:12.5px;font-weight:600;margin-top:11px}
+.signal.g{background:#e7f2ec;color:var(--green)}
+.signal.y{background:#f9efdc;color:var(--amber)}
+.signal.r{background:#f8e8e6;color:var(--red)}
+.signal .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 8px}
+
+.mx{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.mx th,.mx td{padding:7px 4px;text-align:center;border:1px solid #eef0f2}
+.mx th{background:#fafbfb;font-weight:600;font-size:10.5px;color:var(--muted)}
+.mx th.corner{background:var(--gold-l);color:var(--gold)}
+.mx td.hit{background:var(--navy);color:#fff;font-weight:700}
+.mx td.lo{background:#f2f8f5}
+.mx td.hi{background:#fcf3f1}
+.mx .rowh{background:#fafbfb;font-weight:600;color:var(--muted);font-size:10.5px}
+
+.note{font-size:11.5px;color:var(--muted);line-height:1.75;margin:9px 0 0}
+.note b{color:var(--ink);font-weight:600}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+button{font-family:inherit;font-size:12px;padding:7px 13px;border-radius:5px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.15s;font-weight:500}
+button:hover{border-color:var(--gold);color:var(--gold)}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+button.pri:hover{background:var(--navy2);border-color:var(--navy2);color:#fff}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:12px;color:var(--gold);font-weight:600;list-style:none;outline:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ ";font-weight:400}
+details[open] summary::before{content:"− "}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:6px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body data-page-node-id="lCQ6Gz0FlKka1O3ABXhXfy">
+
+<header data-page-node-id="9EwrHVeGZxyMm5HsygVwCm">
+  <div data-page-node-id="i1jxI4dM8PJbeYoXt1AQ5L" class="wrap">
+    <div data-page-node-id="kTv8xmqw2L8dp86TILeiW4" class="brandline"><!--pnid:rxoTxOFz1UCuFOfksxkGFi-->EASY FRESH SUPPLY CHAIN ｜ 决策工具</div>
+    <h1 data-page-node-id="BlTDeFSCnexUZwBhl21eo5"><!--pnid:G6nEiA0qrOQIxcFDTeRgln-->白虾四层成本测算</h1>
+    <p data-page-node-id="3kyRisr531l5Jw6V75l9Oa" class="sub"><!--pnid:EA7MLgcL15dt1C16hLX4C2-->塘头池边价 → FOB → CIF → 码头提柜 → 仓库出库 ｜ 一般纳税人口径，增值税可抵扣不入成本 ｜ 改任一参数即时联动</p>
+  </div>
+</header>
+
+<div data-page-node-id="cL9LDxRNZTQOEHBZkJGvgO" class="wrap">
+<div data-page-node-id="fuFpDjLbQvN7ym0Dw6Fq5u" class="grid">
+
+  <div data-page-node-id="ck83L4F0t5XgCzFssZaQSa" class="card">
+    <div data-page-node-id="ONKfDBTFIJvUH9FhawK3oe" class="card-h"><h2 data-page-node-id="IYM3JPnIUKUL02x2RFo4h8"><span data-page-node-id="B68vNKyUSNy8kU3n7cVYyW" class="no"><!--pnid:IvpCrUFcXEtO0nfAfXgF3C-->01</span><!--pnid:QnHK712Qp30r6XX0w3JLhX-->参数</h2><span data-page-node-id="kjXzEQlLE9sKb5KqFFYJV2" class="r"><!--pnid:rzx0TTUcgKBBW9UkcMJ21d-->自动保存</span></div>
+    <div data-page-node-id="si0UjFpR06FFhv6QMwIDTD" class="card-b">
+
+      <div data-page-node-id="W53ih5jR7TXTjb3aMTscfe" class="pgroup">
+        <p data-page-node-id="Yk3nId8ZjWr7k0J4fAHbCL" class="pgroup-t"><!--pnid:aEZ91SyzNyskTcpXQVPMQm-->① 塘头与加工（美元/kg）</p>
+        <div data-page-node-id="G5VI8JtOstIzPDJJF6AhWi" class="prow"><label data-page-node-id="sJcUW1ITjiXE6WWp7K0Sv2"><!--pnid:GwfQvIvoUcOtbjIRKgLsWW-->塘头池边价<span data-page-node-id="RGUuhyY9AyFP4cWojqF9UZ" class="u"><!--pnid:2kdKd5i5yk5jbNcoMVeno9-->precio en finca，池边交货</span></label><div data-page-node-id="WC0gI31eL70yV0G2yAskBm" class="suffix"><input data-page-node-id="kuw1TKbnZCg9CLnT54tYqz" id="pond" step="0.01" type="number" value="3.05"><i data-page-node-id="BWhmeh2xlhFNnRlIvueJku"><!--pnid:LYvRvBegWNkScGezJyNWih-->$/kg</i></div></div>
+        <div data-page-node-id="g0WWDS2HtgXVEzWIKnQsGN" class="prow"><label data-page-node-id="XRWs988sb7Y9iXRGOoS98c"><!--pnid:3Q77lRwBp2Feyh0gahkDdy-->短驳至厂<span data-page-node-id="ZpEY6064kDotFlWD58idlB" class="u"><!--pnid:NMdLIdnJYu5nwBmuUK9LLo-->塘头→加工厂</span></label><div data-page-node-id="t7LTBRRC4FGtidPdKVXxVf" class="suffix"><input data-page-node-id="PRYRzhhi4XhVb1FD5pq53o" id="haul" step="0.005" type="number" value="0.065"><i data-page-node-id="D4n8e4VC8wFj19ZetFGcZP"><!--pnid:w2hpdrXAWtbMuC55fh03cV-->$/kg</i></div></div>
+        <div class="prow"><label>规格<span class="u">联动塘头价与行情载入</span></label><div class="suffix"><select id="specSel" style="width:100%;padding:8px 10px;border:1px solid #ddd6c7;border-radius:6px;background:#fffdf9;font-size:14px">
+          <option value="20-30">20-30（大规格）</option>
+          <option value="30-40" selected>30-40（主力规格）</option>
+          <option value="40-50">40-50（中规格）</option>
+          <option value="60-70">60-70（小规格）</option>
+        </select></div></div>
+        <div class="prow"><label>产品形态<span class="u">联动出成率</span></label><div class="suffix"><select id="formSel" style="width:100%;padding:8px 10px;border:1px solid #ddd6c7;border-radius:6px;background:#fffdf9;font-size:14px">
+          <option value="90">HOSO 带头带壳（约 90%）</option>
+          <option value="62">PD 去头去壳（约 62%）</option>
+          <option value="55">PUDO 去头去壳去肠（约 55%）</option>
+        </select></div></div>
+        <div data-page-node-id="ne7n2zhDLs8iYAvBA31W8d" class="prow"><label data-page-node-id="Hs9b6SW7nI0l3N8vdqlXj1"><!--pnid:Ffl7jC6c9WARhLpR9N2Hha-->出成率<span data-page-node-id="vZnSIh8GfKESEshJ2UteaG" class="u">按形态选择，可手改</span></label><div data-page-node-id="ew28uUxUVRUJS8h9rxTJos" class="suffix"><input data-page-node-id="bLBZsRox95xfpkUtCpxjmF" id="yield" step="1" type="number" value="90"><i data-page-node-id="uvbs6nbw3wx4FKgGZA1qf3"><!--pnid:xkaOOybXDShpgbh3Xo21K3-->%</i></div></div>
+        <div data-page-node-id="6lY5oA8m7JeTankEvpYAPH" class="prow"><label data-page-node-id="90BJ2pagOBxFg7gUSzLcvr"><!--pnid:sf8inTkFkOMvixO6CCUy5c-->加工费<span data-page-node-id="Hk7KEVmAOlrBoDgWa9FC1Z" class="u"><!--pnid:Ry9IFAEdSXErI8tOgevIJ6-->清洗分级、IQF</span></label><div data-page-node-id="rPYcOhGkO4pvlhGhmjYXoq" class="suffix"><input data-page-node-id="S5c2AhMXGB9PEzQmkb3TPQ" id="process" step="0.01" type="number" value="0.200"><i data-page-node-id="yjeXTF8D8DvOZGtD7JSiWb"><!--pnid:fNg3ucwIpi6MDsXFh8c1C4-->$/kg</i></div></div>
+        <div data-page-node-id="BuSsb4fbo09j8YNdDba4lB" class="prow"><label data-page-node-id="6MxKzDyqIszu4rVvAFmCAR"><!--pnid:vuzSlmfq0vJPD9GTSZf2o0-->包装<span data-page-node-id="wGdH6kL05uqYiWpv5RSZlh" class="u"><!--pnid:MQCHTMHPZvTVpk2dBPJrdO-->10kg 箱</span></label><div data-page-node-id="JpEIvtNDspYB864WRv370Z" class="suffix"><input data-page-node-id="7xGeBMYan3YEGmTGhZLel3" id="pack" step="0.01" type="number" value="0.110"><i data-page-node-id="EZo2fuJooxDgvuAYnwdqwY"><!--pnid:gbnj3yrG56a4gGFNLPSRsl-->$/kg</i></div></div>
+        <div data-page-node-id="be1u4FJIRmf0Ydlp9rq48W" class="prow"><label data-page-node-id="Eng8yiwfjM5b4uIOUXWDlb"><!--pnid:Z1o8lr3wCpjJKllMyDglX2-->厂内冷藏+短驳港</label><div data-page-node-id="EERoVKNDrkCjDXMpssYQWS" class="suffix"><input data-page-node-id="9fePBtvFQTUKTsUJl3GTFB" id="plant" step="0.01" type="number" value="0.090"><i data-page-node-id="1uym91UeD7ZU0sdynmDpD0"><!--pnid:M94vlfoFQBcS4b8uh0yZdf-->$/kg</i></div></div>
+        <div data-page-node-id="ag6Y35tJoILCzihmGYcQC4" class="prow"><label data-page-node-id="oL0rh546uO8KKpOAxJCHK2"><!--pnid:m5pWC3VE1fywnEgRnD7wlC-->出口单证检验<span data-page-node-id="AxauN9TIUnJpNIByrsVdqp" class="u"><!--pnid:tJs2Ls7fsPAv8vhrJhstQa-->INP 卫生证、产地证</span></label><div data-page-node-id="67W7Wah1NTGRov6c3j5Jji" class="suffix"><input data-page-node-id="Y6LiyXLcoDJfAsMdxy5wNa" id="docs" step="0.005" type="number" value="0.040"><i data-page-node-id="jzQcACrTD99ObRYc3RkvVA"><!--pnid:ekshZExU02lXTcxlxNMAfL-->$/kg</i></div></div>
+        <div data-page-node-id="gkvk2zGIS04daurWyaK69m" class="prow"><label data-page-node-id="BZWyGNFmR3FJyZnWw5Dxlm"><!--pnid:B9O5s3u4GGyxHvH0HUNQdI-->港口操作装柜</label><div data-page-node-id="KoX3isBP6lEoJirM77qniG" class="suffix"><input data-page-node-id="GY6A2qLbyVStzlJ818oUTx" id="portop" step="0.005" type="number" value="0.045"><i data-page-node-id="UJacSEbxwitp0rMSq9Tpje"><!--pnid:gAWAhpDszGINs7ODwRvopr-->$/kg</i></div></div>
+        <div data-page-node-id="zNZ4xPCseFSu4AsQFZDqKi" class="prow"><label data-page-node-id="IqTfo8Tl59yAIVQmjNBL1y"><!--pnid:G5aT4RM0HGczLkMIsqOOa8-->出口损耗<span data-page-node-id="LSDV6K2QhNmVeGmp2xjbH0" class="u"><!--pnid:3nyTaiqOEW08ZfRiMse3ch-->短量、索赔准备</span></label><div data-page-node-id="0YTEs8zlzntCk0eAAhj69i" class="suffix"><input data-page-node-id="gRXCJgpeceJT6mdPplwVlU" id="waste1" step="0.005" type="number" value="0.025"><i data-page-node-id="9ACOvd3ztKMM4tiJ36Pxgg"><!--pnid:KJImVpGj4DVasGYma6SGKx-->$/kg</i></div></div>
+        <div data-page-node-id="8IMFSklw3MIx4Iv0Z3aRMz" class="prow"><label data-page-node-id="CfRGg32ldvrr5R8m51MomM"><!--pnid:V5kyvciD61OpthC1o5Pjp1-->出口商毛利率</label><div data-page-node-id="yFzTkSzNE6itznvF39nVLi" class="suffix"><input data-page-node-id="cWytT8neHon8SQzTBlpbHV" id="mExp" step="0.5" type="number" value="4.5"><i data-page-node-id="1kQjJPt3I8uWxSbY6YkExB"><!--pnid:z48uoEnDqmkKLg9tu7NQ2Y-->%</i></div></div>
+        <div data-page-node-id="HZerSI2prmRIaB9FtGruE8" class="prow"><label data-page-node-id="5kfa1FnSqo9nXtxDapTJZW"><!--pnid:XXjNtk9EnVUYdDJqhpO6RO-->出口端资金占用<span data-page-node-id="XcNlLFqpzQ4CQ5D3R5JBna" class="u"><!--pnid:eOiPBOVQo4WkNqMAvHRCHz-->收虾至收汇</span></label><div data-page-node-id="Q2gyhg9wEvepRfQx1NE7mo" class="suffix"><input data-page-node-id="0EARdmgtPJnF8Z8oPFSp1t" id="dFob" step="5" type="number" value="75"><i data-page-node-id="d3Qtk25zDvtxnCOHI9XMEO"><!--pnid:leZwQL5xcIFG9bvUdtLPNz-->天</i></div></div>
+      </div>
+
+      <div data-page-node-id="wXB3PY4CUBVaOOb7U5AvD4" class="pgroup">
+        <p data-page-node-id="tvYNtJ3P1xE7F75rrXjJhf" class="pgroup-t"><!--pnid:xjKQITex703c1aMxSMGMp6-->② 海运与付款（美元/kg）</p>
+        <div style="background:#f2efe6;border-left:3px solid #96681c;padding:10px 14px;margin:8px 0;font-size:12.5px;color:#4a4a45;line-height:1.7">资金占用口径：定金（T/T 预付部分）自<b>装船前付款日</b>起算至尾款支付日；尾款自<b>到港前付款日</b>起算至到港；清关段按到港后天数全额计；增值税垫资按实缴后占用天数计。</div>
+        <div data-page-node-id="SWVnctWDRNH1jMAzpqmmFP" class="prow"><label data-page-node-id="fEerovkhLs7jzwqhP1wNF2"><!--pnid:UU0mVhppsfWy1uLxzPQyrM-->海运费<span data-page-node-id="AHdoWsDg5GOQejMbHu5n8b" class="u"><!--pnid:yq5fi5ZJIWQ7eA3kTOBb4f-->瓜亚基尔→中国港口</span></label><div data-page-node-id="oLvCpCB37xWT5SBrMuZhRY" class="suffix"><input data-page-node-id="qOchLappOOPM7VdgGx2fAk" id="freight" step="0.01" type="number" value="0.40"><i data-page-node-id="Nbt0qXnWyOp9y25ozJHLNf"><!--pnid:2thAownYB8Z2hn1LltJFtV-->$/kg</i></div></div>
+        <div data-page-node-id="8EkoRE2keasaoUpoed0pmi" class="prow"><label data-page-node-id="5ooSLpjgawtohkRim4KJ6m"><!--pnid:85nNNHx9Uqi3KbVJHxbfTW-->保险费率<span data-page-node-id="EKkOh3OU2tOEanMlvdHUz0" class="u"><!--pnid:fb4rLColdtbeQcEjGnqTdR-->按 CIF 110% 投保</span></label><div data-page-node-id="tB660hO9MCFB5N3iz6OFlP" class="suffix"><input data-page-node-id="FDBAxNaT4zmZV7t70RK93L" id="insR" step="0.05" type="number" value="0.30"><i data-page-node-id="X1ku9CvfH7nRxgltX2rEik"><!--pnid:NKgRLUX2D3uitPceueWjUc-->%</i></div></div>
+        <div data-page-node-id="bh0V8dfv2F76E7kuXspo2D" class="prow"><label data-page-node-id="247ts42jJalPnIOo0vypD1"><!--pnid:eYEYJooYZpHVppBwkhqznp-->海运在途<span data-page-node-id="vLBXCJHRybufN8174wP7TJ" class="u"><!--pnid:H8kC4aMO0InxaNem1zly0Z-->装船→到港</span></label><div data-page-node-id="5uObY1VMQ52a931eGFM1yP" class="suffix"><input data-page-node-id="NzBigtt0QdhBmhVClBTA0P" id="dShip" step="1" type="number" value="40"><i data-page-node-id="SGfq1AKL9o8eNAXXttkkOX"><!--pnid:09qDfrZ9aCDt8pnrYs2Clc-->天</i></div></div>
+        <div data-page-node-id="HwUWv9UQTEaPJqEz5qroe5" class="prow"><label data-page-node-id="weZ6Hlj3bmR36x1vLwya5d"><!--pnid:QI6FrVILEfxOgmBVLKZZrm-->首付比例<span data-page-node-id="XPzsIr4OFjU8xW9alr0BUI" class="u"><!--pnid:caSgHYscbU3xkT6JreBaL1-->T/T 定金</span></label><div data-page-node-id="mQSknE9De5mO2iTIyUeB7x" class="suffix"><input data-page-node-id="ksv6A81dA8XbvygQG9W3hE" id="payRatio" step="5" type="number" value="30"><i data-page-node-id="dS0zqOPHvRIejoPq6Hqbqc"><!--pnid:a9QMgYEqAx1ndnhCoMMOF2-->%</i></div></div>
+        <div data-page-node-id="nNeSQ6zD9rn9Z6xGanIg3k" class="prow"><label data-page-node-id="oOXFZ9sGVNm3W4T6vcyQPZ"><!--pnid:kkhYNtnz9NwtLtIum1nj1S-->定金支付<span data-page-node-id="pToH0MSROaDz4HMmXJlrWx" class="u"><!--pnid:aiTT0Kf0nX9G0MX0aQrb9l-->装船前</span></label><div data-page-node-id="hjY59g3qqVpLTDDdkCDpLg" class="suffix"><input data-page-node-id="liHVXAXDgFEnder2sBTFk5" id="preShip" step="5" type="number" value="25"><i data-page-node-id="0BNBbgfnHsr8O5v9PPpI4C"><!--pnid:AKXcZql9FIKHzccVSXw9oP-->天</i></div></div>
+        <div data-page-node-id="f1t4uLiCj93U2J4Q4nx7Oq" class="prow"><label data-page-node-id="WKeq3GXAHUUcMpAvP0eMjb"><!--pnid:Yu7RjdxhVor1u5iszEO9uL-->尾款支付<span data-page-node-id="10OX2eQfHSncyeKIOlNZwB" class="u"><!--pnid:VXsHy6SgPG0kMevOROD0Hl-->到港前，付清才电放</span></label><div data-page-node-id="JSZply8Qp7wZYJlBAaBqY4" class="suffix"><input data-page-node-id="RlSDFASntFlaEpuXPlMuCl" id="payBef" step="1" type="number" value="10"><i data-page-node-id="oQgXK7lZksWUHwI4wXzxsb"><!--pnid:jeo6AgfhKW1bn3dtzJcTlZ-->天</i></div></div>
+      </div>
+
+      <div data-page-node-id="2UeDtfu1mNkxiHFCRz7AM0" class="pgroup">
+        <p data-page-node-id="2a582EeT4yrtEaf856nwWY" class="pgroup-t"><!--pnid:ouAU6PrtSjFHvUr63JxEeB-->③ 清关与提柜（元/柜）</p>
+        <div class="prow"><label>协定税率档<span class="u">中厄 FTA 白虾</span></label><div class="suffix"><select id="dutySel" style="width:100%;padding:8px 10px;border:1px solid #ddd6c7;border-radius:6px;background:#fffdf9;font-size:14px">
+          <option value="3.5" selected>2026 年：3.5%</option>
+          <option value="3.0">2027 年：3.0%（递减安排）</option>
+          <option value="0">已降至 0%（以海关最新税则为准）</option>
+        </select></div></div>
+        <div data-page-node-id="Wanb282XTc57LQeGeke5u7" class="prow"><label data-page-node-id="sfl7lpkyJuve0tRchxnQ2u"><!--pnid:SCytIzcYzRdSfpmn9YMbwI-->关税税率<span data-page-node-id="9zVz0TTvzVaa9PH4yM6xsI" class="u">中厄协定税率（选年份档，可手改）</span></label><div data-page-node-id="yO7RVyCCqcrBRzJZEVVcxg" class="suffix"><input data-page-node-id="wPT2BJ3UZLraMJQy9D7XUS" id="duty" step="0.5" type="number" value="3.5"><i data-page-node-id="RM18YbnzBc2ziI9PSY49bs"><!--pnid:2VqkOGOgJ0uw9dWOnR7JYt-->%</i></div></div>
+        <div data-page-node-id="6TnWWFMzQcZzu53QbwalK1" class="prow"><label data-page-node-id="G1YnfxDFAzPbr9g4YdGP3Z"><!--pnid:QQALwl4WoUseipHNPre9Hg-->增值税率</label><div data-page-node-id="YQlk1k9MOwacEjmxikHYMw" class="suffix"><input data-page-node-id="6vPKvzQ7AQT6Ou7cJ7GHWv" id="vat" step="1" type="number" value="9"><i data-page-node-id="PtbVNCFRDiVAg9jCYUiipB"><!--pnid:85BFy7Z9aJ6YUIt32eUHtv-->%</i></div></div>
+        <div data-page-node-id="YiQb5yBMn8QCpnzJ9CSAS9" class="prow"><label data-page-node-id="wpjCQMuYAi1UA7B7J7bxRp"><!--pnid:BLcOd8x9WxGoiwP2Lel4Pf-->码头费用<span data-page-node-id="dQiIkd3Zy3uGYlxsAfDxXD" class="u"><!--pnid:bkgx2DDVYKv2ydizqzahtW-->港杂+制冷+报关报检</span></label><div data-page-node-id="mcZL6vVaDIaAeAhJRBot7J" class="suffix"><input data-page-node-id="LkSrqZuPHIhayP9hexs2E1" id="terminal" step="100" type="number" value="3800"><i data-page-node-id="ixbDl3Fo7rJAHyGcSaTcBD"><!--pnid:ZpZsU3vPr1UzvBfDaL87oN-->元/柜</i></div></div>
+        <div data-page-node-id="bhlzzmDaum7kqTKcRXdjVO" class="prow"><label data-page-node-id="UzQk5DcUJxnRoLWIajGXpb"><!--pnid:sFTveBWowibTpEPbpvH2ps-->查验概率成本<span data-page-node-id="17mhRTPh0ecRONuw3PwUBT" class="u"><!--pnid:Z6WPYfS4oIyjyhX5oAVHxi-->掏箱+陪同+检测摊</span></label><div data-page-node-id="bJLmKBxYCKh3tpZ95iNfir" class="suffix"><input data-page-node-id="7lYvR5pW9QHsn7qQmuY2WF" id="insp" step="50" type="number" value="720"><i data-page-node-id="4pRWk75InylFTZle6uuLVJ"><!--pnid:ZGoMjt1g4yq8oM4r2EEBV8-->元/柜</i></div></div>
+        <div data-page-node-id="3PjOa97JPNbtReSxg7qP5i" class="prow"><label data-page-node-id="XBIqYGqj8chcwAXxOVKriQ"><!--pnid:o57UPQECK5GtP9y1E6kEAg-->到港至提柜<span data-page-node-id="LB2QdrdrPQ2DvEqxVwnEgD" class="u"><!--pnid:I5VgClu3UbiLgQGmpZPar6-->卸船→放行→提柜</span></label><div data-page-node-id="f2UEiRbbAGUi9XU1pFnSp3" class="suffix"><input data-page-node-id="PysSc89x3B2QJprVU8tav9" id="dClear" step="1" type="number" value="5"><i data-page-node-id="mI5AiHncmxadGAKvQTsYLU"><!--pnid:EvuDDrq9msO8u2t1brns2I-->天</i></div></div>
+        <div data-page-node-id="FkFEn9dsKUD5Q8eZsGsDiD" class="prow"><label data-page-node-id="AaMCQ3mrXVKzzQ5i4NU1i8"><!--pnid:6JQr0ifOGBhKmZSnYF32Je-->清关环节损耗</label><div data-page-node-id="WOrXttYw2xZGqIcROXTtcN" class="suffix"><input data-page-node-id="ftz0T1Fg88A4M2mPkAo2dQ" id="waste2" step="0.1" type="number" value="0.3"><i data-page-node-id="2g53aIiycS7okPM4yl3Y0Z"><!--pnid:HqnBU9nOv5xIDBuFXUbEys-->%</i></div></div>
+      </div>
+
+      <div data-page-node-id="TB8Y7CcCnppjZg6hnuneKZ" class="pgroup">
+        <p data-page-node-id="FQlsMAlgm5XiL38iuK3Nbk" class="pgroup-t"><!--pnid:bwy7yrqzasKt23KUoYSVz8-->④ 仓储与出库</p>
+        <div data-page-node-id="N9okcpuys8mz8v1E9fSvMN" class="prow"><label data-page-node-id="L94LaXD0st0pizuvxh6Uwg"><!--pnid:F78T3zntPA3q3HVD5K5l3p-->冷链拖车<span data-page-node-id="jf7bPKk33Gaol7sumCajjv" class="u"><!--pnid:3YnG4x1WuFISS64xTVSXU2-->港区→冷库</span></label><div data-page-node-id="PsMw2woZmnBpuapfoBBbrh" class="suffix"><input data-page-node-id="puk5bqDVl6ZOpcO1PUEumL" id="trailer" step="100" type="number" value="1100"><i data-page-node-id="7lx7462Y4Ps7oI8cXpuVus"><!--pnid:eCTqo8TV5yEESH2O8icEsv-->元/柜</i></div></div>
+        <div data-page-node-id="BWYZ4dNAVgW9J4qgMNquvm" class="prow"><label data-page-node-id="7lCWwIQbjh7OYObMPcTeQs"><!--pnid:6RFwQGQk0QwGsyW1dKCvPu-->入库装卸理货</label><div data-page-node-id="7n0S2fFplh0WzYSUWofhNA" class="suffix"><input data-page-node-id="2AfgV8mF0toUspmA6EgFNc" id="inbound" step="50" type="number" value="600"><i data-page-node-id="3WQlafdtrVQWLrdWMbIdSM"><!--pnid:cxxJ1xpXr3fewHxtLBH5JH-->元/柜</i></div></div>
+        <div data-page-node-id="hyTUKByXkG3eIlqsYuTSb7" class="prow"><label data-page-node-id="UAS1EtNgc6Q8864mBROGjH"><!--pnid:84fHMqhSrrqHeBbhCoMVul-->仓储费<span data-page-node-id="61lEBr7rZNWHhwY6qlDg1t" class="u"><!--pnid:RzMA31GEpTNqFEWHp0wAsJ-->含制冷，不含装卸</span></label><div data-page-node-id="Rxx5DQrLW5BCWNckglU3Vt" class="suffix"><input data-page-node-id="PuFHEETJPXSjDAztJFh6m1" id="store" step="0.1" type="number" value="2.5"><i data-page-node-id="avMmiMcwj6uabCPOHSSe01"><!--pnid:ZJMZ0cFx2UsAe42UPIqtJU-->元/吨·天</i></div></div>
+        <div data-page-node-id="7sZgdzRfO3vTNPzftUQYGF" class="prow"><label data-page-node-id="dmiMdHLnlUrAlR4pmW6q6J"><!--pnid:BalllEmDOXns2F4Mbn7txc-->预存货期</label><div data-page-node-id="n0wg4uCOVMM7BuJIH5FLNS" class="suffix"><input data-page-node-id="zsUYN9754WDfNQZoIntEgU" id="days" step="5" type="number" value="30"><i data-page-node-id="8uJrXO3xC7gtlLexdG9dJQ"><!--pnid:JYEe2K7kmBKAcjRmK8r0QT-->天</i></div></div>
+        <div data-page-node-id="eTkpzGlIXWVcFR1og8Km2O" class="prow"><label data-page-node-id="miTIalRVOKGrbo5H8KdaVQ"><!--pnid:nf3olrhvQ1yjd98uhQ3ebK-->出库装卸分拣</label><div data-page-node-id="MJhJdpYA4Bxu7VqF2P92mM" class="suffix"><input data-page-node-id="fSsJ4SSJ5X5z0ZTkSeVtun" id="outbound" step="50" type="number" value="400"><i data-page-node-id="gdW4Q5vLIt0hcU40WfldPL"><!--pnid:v0Qvj7W5niDiSjQbECCP3Z-->元/柜</i></div></div>
+        <div data-page-node-id="eVfn8EhMGFrcuOx6yUGnUF" class="prow"><label data-page-node-id="ANq1bZNx0KWulGqvBAtDhk"><!--pnid:rGcElNh09eanqUQ1zSsx4K-->干耗率</label><div data-page-node-id="sEEpG6C4NrkhbPkoBBE42V" class="suffix"><input data-page-node-id="r566lqxuahLMexFIzfoVwL" id="waste3" step="0.1" type="number" value="0.3"><i data-page-node-id="UZvZaJar7gpuAymf4utSzW"><!--pnid:8jdt0OKFhd6cH9wUW0YNJb-->%</i></div></div>
+        <div data-page-node-id="djxWXFm13aUlEV5FTv9AEY" class="prow"><label data-page-node-id="GjMgSXxYK6HXlH2Mi8xPsh"><!--pnid:LDtTK9Ehh0ulWa3hOBG4Bl-->库内管理摊销<span data-page-node-id="jYH1ottV3I65WVNATvutPG" class="u"><!--pnid:jqSVZqaeEall50FMakvjOz-->人工、系统</span></label><div data-page-node-id="zxDVPcjMc7pMymS5hR1XDL" class="suffix"><input data-page-node-id="DopGGQyydnzAYMUjdXZmLx" id="mgmt" step="0.01" type="number" value="0.03"><i data-page-node-id="n1xtYaWolHb1uHBcaIxecC"><!--pnid:rAN2BeQGyyLyraBkUc4Kyx-->元/kg</i></div></div>
+      </div>
+
+      <div data-page-node-id="6RUQpVHgJolHzqXUboxyYr" class="pgroup">
+        <p data-page-node-id="o0BdtHt31NxtM9NtcSVIpf" class="pgroup-t"><!--pnid:ccspy6G6QiffgS75Mt7frg-->⑤ 汇率与资金</p>
+        <div data-page-node-id="6UG13emrQDz9Uz55cg6mbJ" class="prow"><label data-page-node-id="eKKds1BXsW7cxwZw127Jte"><!--pnid:jszvaUwYnJAGhjPcWAKqAP-->购汇汇率<span data-page-node-id="9gJzQEnc2zkZiiGPvEziI0" class="u"><!--pnid:pQYdiPm7pwWjHDjOYAYm8E-->现汇卖出价</span></label><div data-page-node-id="Pp2ZAiyuchQ3ppDFd2F1FT" class="suffix"><input data-page-node-id="XkTxajl4wEJmmXjnTzZGmc" id="fx" step="0.01" type="number" value="6.70"><i data-page-node-id="kWihavTJ6KbAyEBQuCWI27"><!--pnid:9i97VIGM53Mo3QEPCRLaB5-->元</i></div></div>
+        <div data-page-node-id="B98I6K9OJmrPu2brfRujO1" class="prow"><label data-page-node-id="uaWmRKy0kgotfvFXLAErfw"><!--pnid:KRSNgAn7rzSKYosUh8LauW-->资金年化成本</label><div data-page-node-id="Aff6FSbBpnuxHlSWTxmm7R" class="suffix"><input data-page-node-id="yXLm0mHFYwnYj8IQtNXAwn" id="cap" step="0.5" type="number" value="6"><i data-page-node-id="mg8eZTxvNriDhfOCWE1HuP"><!--pnid:gfhuBEMarllFjOl2Xf63u7-->%</i></div></div>
+        <div data-page-node-id="kZe7UcXWUJf9aGEzmy03iJ" class="prow"><label data-page-node-id="2D9PvSBpBsbkAGh77MNVga"><!--pnid:rpedq9uVIoz0ZOJuJcY7g6-->增值税抵扣周期</label><div data-page-node-id="ji2mfWgKnAaoPEft3jVyk8" class="suffix"><input data-page-node-id="PLbJ1csxq2ENBgAwmH49Ue" id="dVat" step="5" type="number" value="45"><i data-page-node-id="mHLOVs1kZaD2yaP6mProF3"><!--pnid:rskBioLLtpTMPBsJnGeuK5-->天</i></div></div>
+        <div data-page-node-id="O5G2zfZXeppiFcbtA1UxUG" class="prow"><label data-page-node-id="qWaujK971PJEoGrVpjmFLP"><!--pnid:Q3MVu2A2ICALtqKWZ7kO8x-->单柜装载量</label><div data-page-node-id="Ci4TxLvYJOfTdtzeScWlpm" class="suffix"><input data-page-node-id="0UisoAKun46M8MmTx0rk4L" id="kg" step="500" type="number" value="24000"><i data-page-node-id="mPbWIxkZ4UXWxgNLWp9PD0"><!--pnid:0kX6YtcSCZUUK00mR4uzPQ-->kg</i></div></div>
+      </div>
+
+      <div data-page-node-id="gYc624khA0Nsq1qviEs0bk" class="pgroup">
+        <p data-page-node-id="Z4i9BaQygm8qveIVPjkqnr" class="pgroup-t"><!--pnid:OdwTlWoewfHB4JjVHnNlPT-->⑥ 定价目标</p>
+        <div data-page-node-id="T5gMTfMowItlclQcw35YIn" class="prow"><label data-page-node-id="fYC0NZ0tLJUYjzjYHiFZGm"><!--pnid:gdMslo3SZ0oZaiGMpimb8P-->目标毛利率</label><div data-page-node-id="UNkSzBBZbbVdv1AB0IqZJ9" class="suffix"><input data-page-node-id="rpfuXiBtwtUMntlSeGBkOg" id="tm" step="0.5" type="number" value="8"><i data-page-node-id="uSD8WNEwbBMkKN0YrPyasI"><!--pnid:DYqdmyn5Zd9QlpkStsedm5-->%</i></div></div>
+        <div data-page-node-id="8M3E8r5EIwxb56LmPhYEov" class="prow"><label data-page-node-id="haUUlj1LDYKMY3T21uyRHt"><!--pnid:sxWIW7ua8HSb5teIPfuumR-->销售费用率</label><div data-page-node-id="Frkk3bZ9CeqMJUyRVOSD0Z" class="suffix"><input data-page-node-id="iSlI1VbT46FI1s9nLsqAC2" id="se" step="0.1" type="number" value="1.5"><i data-page-node-id="byXk2NWhOcvkEJOVFwVhAd"><!--pnid:iPsllipJoTluEUKgks2c1C-->%</i></div></div>
+      </div>
+
+      <div data-page-node-id="k6yLp39ZtTadFjieZwPoMt" class="bar">
+        <button data-page-node-id="3xjUACaMNWwPiwAvXDQqRm" class="pri" id="copy"><!--pnid:5p7rPdmpZ4chRCG3uSX3SS-->复制测算结论</button>
+        <button data-page-node-id="8SijlSIRnY2W4dEysMX5bH" id="reset"><!--pnid:3RzyfrkZGuuCTK9l26iH9E-->恢复默认</button>
+      </div>
+
+      <details data-page-node-id="BqRHUNbk7Bb7FBocSaRydH">
+        <summary data-page-node-id="ks4sljxNcfhEgAbVBshaD2"><!--pnid:THitex2wzd9pm1Oe4pkhBc-->口径与算法说明</summary>
+        <p data-page-node-id="ArnZWQnTTB7oHNiY1m8zbz" class="note">
+          <b data-page-node-id="Vo2JpaT0OiqbSncsD2FLzk"><!--pnid:cC3kJlQ38x5TPUHqbO1b65-->出成率不是损耗率。</b><!--pnid:WlDnoqKXJTSHG3MgK9S7Sl-->HOSO 出成率 98% 意味着 1 公斤成品要 1.0204 公斤原料，成本增加 2.04%，不是 2%。PD 只有 60–65%，这一项能吃掉整条利润。<br data-page-node-id="5z0oWWFpLvLbBVHr9YCUgP">
+          <b data-page-node-id="MMLylSFP6FU67EFnojVHLi"><!--pnid:WGoVEIfdNTw5FJ8Foqpqk2-->增值税不入成本。</b><!--pnid:pFYboKNCOCvOsTmKVdW401-->一般纳税人凭海关缴款书全额抵扣，只在 L3、L4 各占一笔资金成本。<br data-page-node-id="DJ17ih4B1ec0FVAqBHuw60">
+          <b data-page-node-id="z98IB9B4kzACJhW9MYYdAY"><!--pnid:vcH1AKHv5JhA5qsYYuTAm8-->每层只算本层新增的现金占用。</b><!--pnid:zCTywbnURMXEFplgykEUsl-->L1 算出口端垫资，L3 算货款与税费，L4 只算这 30 天，避免重复计息。<br data-page-node-id="M7J4QAH0LQqPSwibTCwmwC">
+          <b data-page-node-id="V4UAbItae2wBDf6NpvxobH"><!--pnid:P8kFWyNx751zZEr7Nts4bY-->仓储费 2.5 元/吨·天 = 75 元/吨·月。</b><!--pnid:iCbcqC1tYyjTicM7htNYYP-->低于港口监管仓常见的 200 元/吨·月，需确认是否只含库位、不含装卸与电费。
+        </p>
+      </details>
+    </div>
+  </div>
+
+  <div data-page-node-id="linoJd1mhgdLK7uaqcGTUT">
+
+    <div data-page-node-id="kGL5vjaaGR5RTjWdm309OZ" class="card">
+      <div data-page-node-id="73z0qMWvaX1OPbKUqRK98Z" class="card-h"><h2 data-page-node-id="kGHYnbXWRCMtpwltMC4K9s"><span data-page-node-id="2GtMibfNAjSgPe2MDsweEt" class="no"><!--pnid:Ri3lTHSKY7INbtiPg3Y6nf-->02</span><!--pnid:1BaJc8DbXI7CtEZptq6lna-->四层阶梯</h2><span data-page-node-id="BWbpwCwp8KVtVxqgcMhRWO" class="r" id="hd"></span></div>
+      <div data-page-node-id="dtSSQpixGSGDgHT5g21h4J" class="card-b">
+        <div data-page-node-id="u7fQ4Q0thpDY6c0rJU24Qm" class="hero">
+          <div data-page-node-id="OQLPP2cvqkJxSNtomVqSi1">
+            <div data-page-node-id="Lijqjbe5752p1jYh2qrpQm" class="k"><!--pnid:nJaEcGLjHGwDZTxoh7Mcy9-->仓库出库提货价</div>
+            <div data-page-node-id="P0aZjYGrSUGoJAwBulTOzQ" class="v"><span data-page-node-id="Zm5ELm4x6T9lxoBARJraYa" id="r-l4"><!--pnid:3uFmUTqTUoVJ0e7FJsAnJw-->--</span><small data-page-node-id="YxgR4sPTYYikNBBe7DqWDh"><!--pnid:QvclZOso9jOqkWgUJbNHW0-->元/kg</small></div>
+          </div>
+          <div data-page-node-id="S3XyhnuNAOiXWybgVi5GPN">
+            <div data-page-node-id="P9l59AYntW1ehoc8IiFbaw" class="k"><!--pnid:M3j5JkrbTQ3mhyURDXE1I6-->每柜金额</div>
+            <div data-page-node-id="NJGNtyMi7lC0Bw88SZpexQ" class="v" style="font-size:22px"><span data-page-node-id="4EpJU0Eg7EgzwWOAhlnPOj" id="r-cont"><!--pnid:hl8xV1WifGGoKkACA1LeUl-->--</span><small data-page-node-id="9Ee4D1kxECHwa4uA6x1MUH"><!--pnid:AWIeEEUMt1uyrpgdN0uoTT-->元</small></div>
+          </div>
+          <div data-page-node-id="ckykuNAXSFNY11pWMLzWl2" class="side"><!--pnid:q9HJoo3BAuQuPKsFOCbKZn-->
+            塘头 <b data-page-node-id="Z4pyLMnHaGKKJK3aG1qKLD" id="r-pond-rmb"><!--pnid:SR9YgyD8AdOrQqk2XZLoee-->--</b><!--pnid:Sb4SSXgXLDugg1n31l1hye--> 元/kg<br data-page-node-id="guOsB7LDYUfFsZRT0TZ0UX">
+            <b data-page-node-id="OGAQoJ1kRRJINbY6TijgKK" id="r-mark"><!--pnid:5GiJ6B2p8ZvhCeO3DkWx1f-->--</b>
+          </div>
+        </div>
+        <div data-page-node-id="DCxlLTOPMyKIbsEN02x9Y0" class="ladder" id="ladder"></div>
+        <p data-page-node-id="p6VRIRKM9GtbGlDh4R6Ui3" class="note" id="lnote"></p>
+      </div>
+    </div>
+
+    <div data-page-node-id="VpHoa2v4iqjG7F9SaoEJFe" class="card">
+      <div data-page-node-id="VEiVonQJPILIYAvhBTIfL7" class="card-h"><h2 data-page-node-id="Q0zMb6rOvbsfLwsBpRckYx"><span data-page-node-id="IGC71DgYWFJzqcmNkFrfav" class="no"><!--pnid:e41F4gyaNdG9LvPlotY6YB-->03</span><!--pnid:tQpQwkQrCvKQwV6vNglo90-->逐层拆解</h2><span data-page-node-id="wrWLgGVATZH3UcALkVKswF" class="r"><!--pnid:QBAyh05jCnNfmqrXJ1oCkb-->每层只算本层新增</span></div>
+      <div data-page-node-id="zLVuUXSQt8OlYlPskJ40Iy" class="card-b">
+
+        <div data-page-node-id="EayTRAmdlFfXtjAGc2qGfQ" class="sec-t"><!--pnid:O2pjG8FJFsoxcgnCMv2TdL-->L1　FOB<span data-page-node-id="4rg1o7zcymZxoGX3sujyHN"><!--pnid:tFramDAIFr9M33qwhrqL1q-->美元/kg</span></div>
+        <table data-page-node-id="AKtzbS2Pjrumc3GtBRBtfP" class="tb"><thead data-page-node-id="7SYMcjsvdmBYI4z81nxpTl"><tr data-page-node-id="ounzrZ7Gn2Oaztw6pi1xUG"><th data-page-node-id="Ssbuj8varvB9XAagKNEFu8"><!--pnid:v1nY8wlFAj4KSkWJiNe3Gn-->项目</th><th data-page-node-id="uTrWz5IEgVh685JSH5Y2O8"><!--pnid:7X4xUoGl9IuTxNtyFbq8ae-->金额</th><th data-page-node-id="pJpdwKtkh5IgsSGOySmGvO"><!--pnid:QDw6lGNGQ0UJRIBbddu9Cc-->占 FOB</th></tr></thead><tbody data-page-node-id="h62UVTBNnLiFmNvPuYY6MW" id="t1"></tbody></table>
+
+        <div data-page-node-id="wijNHQC3QmdguoDQ0SG6kC" class="sec-t"><!--pnid:speMKh0Mx9Kjfzsjd9CFwR-->L2　CIF<span data-page-node-id="kl9dESYixfjS44i70WGnYw"><!--pnid:5PSbaKbASjGXh4HPs83nNT-->美元/kg</span></div>
+        <table data-page-node-id="RlkUkvnr0RtswPTa2ZJQOH" class="tb"><thead data-page-node-id="iustxh7ubWeCGLaIOB8cMP"><tr data-page-node-id="eEwziakqN1EPramyjCJI3N"><th data-page-node-id="rif2MRHHvyzhAOn4kolxYB"><!--pnid:4JoZ7a25bf7Rp6DgoPDud3-->项目</th><th data-page-node-id="pglEkGQN2Ir0TNji6Ws9QL"><!--pnid:LGlArqTcGGeOUgL5NRZLeI-->金额</th><th data-page-node-id="bDauo1uAWRLYAc1IT8tikT"><!--pnid:S8QprMibrdodB1PRUhuXOf-->占 CIF</th></tr></thead><tbody data-page-node-id="WofCVEB90yNRnk0b84FYIc" id="t2"></tbody></table>
+
+        <div data-page-node-id="LTehfCBELOyhOFxQ49PAxz" class="sec-t"><!--pnid:E4sLfHKutHWR9rb9wee7GU-->L3　码头提柜价<span data-page-node-id="7Odgcai84C8Ll1Sm9tG4mI"><!--pnid:KbwRr2LvLyRx7wxrmFMs2X-->元/kg</span></div>
+        <table data-page-node-id="biDG4BTBHs9ZQ5E0gwBSCX" class="tb"><thead data-page-node-id="NWfBlCla8TSXHIhwiTskH4"><tr data-page-node-id="FZ87dBPq02DmPIbYm48so2"><th data-page-node-id="vGSTeOTkU5pumZubmqi3o0"><!--pnid:panEuGbKxbbGFVQCWenyOz-->项目</th><th data-page-node-id="qbqZ6hj1njSsjanoJ3D1VE"><!--pnid:Jds10Lo8nOFwmlqkY30F9t-->元/kg</th><th data-page-node-id="eiA0BtfEoPqTtJnbuEihRZ"><!--pnid:ojacxeMPEV31Ent7ClfhX4-->元/柜</th></tr></thead><tbody data-page-node-id="hS5ttC5GAyxfELI8WfcXsS" id="t3"></tbody></table>
+
+        <div data-page-node-id="A5czgX2bdfNyAEGzg8LKGt" class="sec-t"><!--pnid:zHUskhXFbcbcadtBkXv1oZ-->L4　仓库出库提货价<span data-page-node-id="0VsoT0UtMdydGr79O1YlJd"><!--pnid:WD9ny2EzYKQvl5JV9wGfrR-->元/kg</span></div>
+        <table data-page-node-id="awX0O0sIxbNghICAqgMcxx" class="tb"><thead data-page-node-id="wcX0nkm03cDFHy4hT8GsPT"><tr data-page-node-id="O02vf7Ba8nkXGwR8Z8Cgxe"><th data-page-node-id="VNIAgwZHBfnsYADlKsUSiZ"><!--pnid:2dXwjMLEQyFi22gvuAhx2K-->项目</th><th data-page-node-id="1u2FS2VIOISD4rOPNoF64F"><!--pnid:bTzTg40Ir5rhlQnpmjams8-->元/kg</th><th data-page-node-id="8QVKopPbjuf7mv9Jygqru1"><!--pnid:zpiXYGuURzpUUK0PoXbNFG-->元/柜</th></tr></thead><tbody data-page-node-id="BnDMpa9qaoHT4xLeciQ213" id="t4"></tbody></table>
+      </div>
+    </div>
+
+    <div data-page-node-id="0Vk0hYM1rOgDRHBOyyh7XW" class="card">
+      <div data-page-node-id="003bLR9VnHjE2RUzuo9YTK" class="card-h"><h2 data-page-node-id="SPtM1OZOlSq8pveALm4xW6"><span data-page-node-id="zaaLDNUoj3NSZNyErVEtYL" class="no"><!--pnid:zmZVsWYp15GLu6H8sA2Lof-->04</span><!--pnid:voFpJ9qguFV3gsugRwxYC6-->定价与信号</h2><span data-page-node-id="XMWaAoDXePZhAUM0ukrK5Y" class="r"><!--pnid:h3Vh8rYhJquazBhsMpsSGy-->基于 L4 出库成本</span></div>
+      <div data-page-node-id="FsytcR8Tu6i4rwTnyx8vPP" class="card-b">
+        <table data-page-node-id="2kabT3tOtGVAXO4gM4dZTE" class="ladder2">
+          <thead data-page-node-id="lW9f8qiyJ95ocYyGZlQOKw"><tr data-page-node-id="jFVsGzTaFlvD96RhF8XAwh"><th data-page-node-id="nlwullOIPeTVe06tdJ2xHc"><!--pnid:NbjsWKNv5kteHSrMmMiDLo-->价格点</th><th data-page-node-id="VtgVl3OJBxVJkhxfFKq02i" class="r"><!--pnid:ygoYAm3qBHimkNHstYpEC3-->不含税</th><th data-page-node-id="q0dvXSU4JYgz8CITdKpi9g" class="r"><!--pnid:Rcutb542CVxDNH7q61VGSL-->含税 9%</th><th data-page-node-id="TIKOV9HHsuS10h9sBEkS9D" class="r"><!--pnid:ZgEvADZ4X6fqvEPQlsZZOm-->净毛利率</th></tr></thead>
+          <tbody data-page-node-id="pf8N1JwpI4wpCmfOdPl2Tm" id="price"></tbody>
+        </table>
+        <div data-page-node-id="s3D6br5MBWg0skIZXOYlt1" class="signal y" id="signal"><span data-page-node-id="EehUUR9EvF1to1L8SPsnCS" class="dot"></span><span data-page-node-id="jRpGXU8CT0xV4XqF2FhsCW"><!--pnid:jUZEAACrMcwc2kcds10yNb-->--</span></div>
+        <p data-page-node-id="PirsGHjyxCASWexgQxaAuC" class="note" id="pnote"></p>
+      </div>
+    </div>
+
+    <div data-page-node-id="0neWxNVW9Pa1pvJ52HEclt" class="card">
+      <div data-page-node-id="a2Tti1S0q1NkMaeFkgO8xf" class="card-h"><h2 data-page-node-id="2SDlcEyDTGwxzk0b5VzyqY"><span data-page-node-id="1wBbvX67vaH2P8pDwEjbYz" class="no"><!--pnid:x8NdNsf0Ocdpw5Z3pTVW6B-->05</span><!--pnid:uuadX9NSvf4XazlXgCnm3D-->敏感性</h2><span data-page-node-id="comNxLE9qW2sBygZheBKHO" class="r"><!--pnid:5dFTRPhy4uO4dfviy9GOuv-->L4 出库成本 元/kg</span></div>
+      <div data-page-node-id="ReR8X6KnCdBC9ftzZ7c3U5" class="card-b">
+        <p data-page-node-id="tt4KZEUkz6JYmKU0MXWkpZ" class="pgroup-t" style="margin-bottom:9px"><!--pnid:EWKgXtRVvLFHous62IEiQU-->塘头价（美元/kg） × 汇率</p>
+        <div data-page-node-id="lnfoSfUY7xnJnu4Ka6oamx" style="overflow-x:auto"><table data-page-node-id="BkFFXnLIo0F6CIXKBRGcWC" class="mx" id="mx1"></table></div>
+        <p data-page-node-id="UZehAfkFXj6TNOgLX8D6zm" class="pgroup-t" style="margin:16px 0 9px"><!--pnid:wGt0RdnLWzLrTBxuk7M89M-->塘头价（美元/kg） × 海运费（美元/kg）</p>
+        <div data-page-node-id="Dim9QVCquRjDz1TsIZTxwm" style="overflow-x:auto"><table data-page-node-id="DUBPGFfIRGzexQuvNWUABa" class="mx" id="mx2"></table></div>
+        <p data-page-node-id="tAkKiP2uQgORn5I9MpKBzh" class="note" id="mnote"></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer data-page-node-id="XgS7rcf0t2IyKKfoSd6tYM">
+  <span data-page-node-id="A8zC0j2CgeUSxJ5pBCaUeD"><!--pnid:6GHnJvqjeizndSVKeSF0nb-->以鲜国际供应链（广东）有限公司 ｜ 四层成本决策工具</span>
+  <span data-page-node-id="HSOe0dUfkTkOAhpgv4P2f5" id="stamp"></span>
+</footer>
+</div>
+
+<div data-page-node-id="DLTwHRVAhSQ60MZcx7PeMa" class="toast" id="toast"><!--pnid:UPF0lRQDIYjtcV57WUkbMe-->已复制</div>
+
+<script data-page-node-id="XjIlp8pwgOjSEalNsldbD7" data-pnid-children="hrLPd2Ry3EazhPgzw3UUvR">
+/* =====================================================================
+   计算引擎 —— 纯函数，无 DOM 依赖
+   官网 / 微信小程序共用，可直接复制到 utils/calc.js
+   ===================================================================== */
+var ENGINE = {
+  calc: function (p) {
+    /* ---------- L1  FOB ---------- */
+    var sub1    = p.pond + p.haul;
+    var yAdj    = sub1 * (1 / p.yield - 1);
+    var base1   = sub1 + yAdj + p.process + p.pack + p.plant
+                + p.docs + p.portop + p.waste1;
+    var fund1   = base1 * p.cap * p.dFob / 365;
+    var costFob = base1 + fund1;
+    var fob     = costFob / (1 - p.mExp);
+    var m1      = fob - costFob;
+
+    /* ---------- L2  CIF ---------- */
+    var ins = (fob + p.freight) * p.insR * 1.1;
+    var cif = fob + p.freight + ins;
+
+    /* ---------- L3  提柜 ---------- */
+    var cifR     = cif * p.fx;
+    var duty     = cifR * p.duty;
+    var dutiable = cifR + duty;
+    var vat      = dutiable * p.vat;
+    var term     = p.terminal / p.kg;
+    var insp     = p.insp / p.kg;
+    var waste2   = dutiable * p.waste2;
+    /* 付款节奏 → 在途等效资金占用天数（全额折算） */
+    var payGap   = Math.min(Math.max(p.dShip - p.payBef, 1), p.dShip);
+    var eqShip   = p.payRatio * (p.preShip + payGap) + (p.dShip - payGap);
+    var fundS    = cifR * p.cap * eqShip / 365;
+    var fund2    = (cifR + duty + term + insp) * p.cap * p.dClear / 365;
+    var fundV2   = vat * p.cap * p.dVat / 365;
+    var l3       = cifR + duty + term + insp + waste2 + fundS + fund2 + fundV2;
+
+    /* ---------- L4  出库 ---------- */
+    var trailer = p.trailer / p.kg;
+    var inbound = p.inbound / p.kg;
+    var store   = (p.store / 1000) * p.days;
+    var outb    = p.outbound / p.kg;
+    var waste3  = (l3 + trailer + inbound) * p.waste3;
+    var fund3   = (l3 + trailer + inbound + store + p.mgmt) * p.cap * p.days / 365;
+    var l4      = l3 + trailer + inbound + store + outb + waste3 + p.mgmt + fund3;
+
+    /* ---------- 定价 ---------- */
+    var pTarget = l4 / (1 - p.tm);
+    var pGreen  = l4 / (1 - 0.08 - p.se);
+    var netMar  = (pTarget - l4 - pTarget * p.se) / pTarget;
+    var payVat  = pTarget * p.vat - vat;
+
+    return {
+      sub1:sub1, yAdj:yAdj, base1:base1, fund1:fund1, costFob:costFob, fob:fob, m1:m1,
+      ins:ins, cif:cif,
+      cifR:cifR, duty:duty, dutiable:dutiable, vat:vat,
+      term:term, insp:insp, waste2:waste2, fundS:fundS, eqShip:eqShip, fund2:fund2, fundV2:fundV2, l3:l3,
+      trailer:trailer, inbound:inbound, store:store, outb:outb,
+      waste3:waste3, fund3:fund3, mgmt:p.mgmt,
+      l4:l4, l4Cont:l4*p.kg,
+      l3Usd:l3/p.fx, l4Usd:l4/p.fx,
+      pondRmb:p.pond*p.fx,
+      markup:l4/(p.pond*p.fx)-1,
+      pBreakeven:l4, pTarget:pTarget, pIncl:pTarget*(1+p.vat), pGreen:pGreen,
+      pGreenIncl:pGreen*(1+p.vat), netMar:netMar,
+      grossCont:(pTarget-l4)*p.kg, netCont:(pTarget-l4-pTarget*p.se)*p.kg,
+      outVat:pTarget*p.vat, payVat:payVat, vatBurden:payVat/pTarget,
+      vatPreCont:vat*p.kg,
+      signal: netMar>=0.08 ? 'g' : (netMar>=0.03 ? 'y' : 'r')
+    };
+  }
+};
+
+var F = [
+  ['pond',1],['haul',1],['yield',100],['process',1],['pack',1],['plant',1],
+  ['docs',1],['portop',1],['waste1',1],['mExp',100],['dFob',1],
+  ['freight',1],['insR',100],['dShip',1],['payRatio',100],['preShip',1],['payBef',1],
+  ['duty',100],['vat',100],['terminal',1],['insp',1],['dClear',1],['waste2',100],
+  ['trailer',1],['inbound',1],['store',1],['days',1],['outbound',1],['waste3',100],['mgmt',1],
+  ['fx',1],['cap',100],['dVat',1],['kg',1],
+  ['tm',100],['se',100]
+];
+var DEF = {};
+F.forEach(function(f){ DEF[f[0]] = document.getElementById(f[0]).value; });
+var KEY = 'ef_shrimp_4layer_v4';
+
+function readP(){
+  var p = {};
+  F.forEach(function(f){
+    var v = parseFloat(document.getElementById(f[0]).value);
+    if (isNaN(v)) v = parseFloat(DEF[f[0]]);
+    p[f[0]] = v / f[1];
+  });
+  return p;
+}
+function n2(x,d){ return x.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+function render(){
+  var p = readP(), r = ENGINE.calc(p);
+
+  document.getElementById('r-l4').textContent = n2(r.l4,2);
+  document.getElementById('r-cont').textContent = n2(r.l4Cont,0);
+  document.getElementById('r-pond-rmb').textContent = n2(r.pondRmb,2);
+  document.getElementById('r-mark').textContent = '较塘头加价 ' + n2(r.markup*100,1) + '%';
+  document.getElementById('hd').textContent = '单柜 ' + n2(p.kg,0) + ' kg';
+
+  /* 阶梯 */
+  var stages = [
+    ['L0','塘头池边价', p.pond, p.pond*p.fx, ''],
+    ['L1','FOB', r.fob, r.fob*p.fx, '+' + (r.fob-p.pond).toFixed(2)],
+    ['L2','CIF', r.cif, r.cif*p.fx, '+' + (r.cif-r.fob).toFixed(2)],
+    ['L3','码头提柜价', r.l3Usd, r.l3, '+' + ((r.l3 - r.cif*p.fx)/p.fx).toFixed(2)],
+    ['L4','仓库出库提货价', r.l4Usd, r.l4, '+' + ((r.l4-r.l3)/p.fx).toFixed(2)]
+  ];
+  var lh = '';
+  stages.forEach(function(s,i){
+    var last = i === stages.length-1 ? ' last' : '';
+    lh += '<div class="stage'+last+'">'
+       + '<div class="lv">'+s[0]+'</div>'
+       + '<div class="nm">'+s[1]+'</div>'
+       + '<div class="usd">'+s[2].toFixed(2)+'<small>$/kg</small></div>'
+       + '<div class="rmb">'+n2(s[3],2)+' 元/kg</div>'
+       + (s[4] ? '<div class="dlt">'+s[4]+' $/kg</div>' : '')
+       + '</div>';
+  });
+  document.getElementById('ladder').innerHTML = lh;
+
+  var tot = r.l4Usd - p.pond;
+  document.getElementById('lnote').innerHTML =
+    '从塘头 <b>'+p.pond.toFixed(2)+'</b> 美元到出库 <b>'+n2(r.l4,2)+'</b> 元，加价 <b>'+n2(r.markup*100,1)+'%</b>。'
+    + 'FOB 环节占 ' + ((r.fob-p.pond)/tot*100).toFixed(0) + '%，海运占 '
+    + ((r.cif-r.fob)/tot*100).toFixed(0) + '%，清关与仓储占 ' + ((r.l4Usd-r.cif)/tot*100).toFixed(0) + '%。';
+
+  /* L1 */
+  var t1 = [
+    ['塘头池边价', p.pond],
+    ['短驳至厂', p.haul],
+    ['出成率调整（÷'+n2(p.yield*100,0)+'%）', r.yAdj],
+    ['加工费', p.process],
+    ['包装', p.pack],
+    ['厂内冷藏+短驳港', p.plant],
+    ['出口单证检验', p.docs],
+    ['港口操作装柜', p.portop],
+    ['出口损耗', p.waste1],
+    ['资金占用（'+n2(p.dFob,0)+'天）', r.fund1]
+  ];
+  var h = '';
+  t1.forEach(function(x){
+    h += '<tr><td>'+x[0]+'</td><td>'+x[1].toFixed(4)+'</td><td>'+(x[1]/r.fob*100).toFixed(1)+'%</td></tr>';
+  });
+  h += '<tr class="sub"><td>成本小计</td><td>'+r.costFob.toFixed(4)+'</td><td>'+(r.costFob/r.fob*100).toFixed(1)+'%</td></tr>';
+  h += '<tr><td>出口商毛利（'+n2(p.mExp*100,1)+'%）</td><td>'+r.m1.toFixed(4)+'</td><td>'+(r.m1/r.fob*100).toFixed(1)+'%</td></tr>';
+  h += '<tr class="out"><td>= FOB 价</td><td>'+r.fob.toFixed(4)+'</td><td>100%</td></tr>';
+  document.getElementById('t1').innerHTML = h;
+
+  /* L2 */
+  var t2 = [['FOB 价', r.fob],['海运费', p.freight],['保险费（CIF×110%×'+(p.insR*100).toFixed(2)+'%）', r.ins]];
+  h = '';
+  t2.forEach(function(x){
+    h += '<tr><td>'+x[0]+'</td><td>'+x[1].toFixed(4)+'</td><td>'+(x[1]/r.cif*100).toFixed(1)+'%</td></tr>';
+  });
+  h += '<tr class="out"><td>= CIF 价</td><td>'+r.cif.toFixed(4)+'</td><td>100%</td></tr>';
+  document.getElementById('t2').innerHTML = h;
+
+  /* L3 */
+  var t3 = [
+    ['CIF 折人民币（×'+p.fx.toFixed(2)+'）', r.cifR, 0],
+    ['关税（'+n2(p.duty*100,1)+'%）', r.duty, 0],
+    ['完税价格', r.dutiable, 1],
+    ['进口增值税（垫付·可抵扣）', r.vat, 1],
+    ['码头费用', r.term, 0],
+    ['查验概率成本', r.insp, 0],
+    ['清关环节损耗', r.waste2, 0],
+    ['资金占用·在途（等效 '+r.eqShip.toFixed(1)+' 天）', r.fundS, 0],
+    ['资金占用·到港至提柜（'+n2(p.dClear,0)+' 天）', r.fund2, 0],
+    ['资金占用·增值税', r.fundV2, 0]
+  ];
+  h = '';
+  t3.forEach(function(x){
+    h += '<tr class="'+(x[2]?'mute':'')+'"><td>'+x[0]+'</td><td>'+x[1].toFixed(3)+'</td><td>'+n2(x[1]*p.kg,0)+'</td></tr>';
+  });
+  h += '<tr class="out"><td>= 码头提柜价</td><td>'+r.l3.toFixed(3)+'</td><td>'+n2(r.l3*p.kg,0)+'</td></tr>';
+  document.getElementById('t3').innerHTML = h;
+
+  /* L4 */
+  var t4 = [
+    ['码头提柜价', r.l3],
+    ['冷链拖车（港区→冷库）', r.trailer],
+    ['入库装卸理货', r.inbound],
+    ['仓储费（'+p.store.toFixed(1)+' 元/吨·天 × '+n2(p.days,0)+' 天）', r.store],
+    ['干耗（'+n2(p.waste3*100,1)+'%）', r.waste3],
+    ['出库装卸分拣', r.outb],
+    ['库内管理摊销', r.mgmt],
+    ['资金占用（'+n2(p.days,0)+'天）', r.fund3]
+  ];
+  h = '';
+  t4.forEach(function(x){
+    h += '<tr><td>'+x[0]+'</td><td>'+x[1].toFixed(3)+'</td><td>'+n2(x[1]*p.kg,0)+'</td></tr>';
+  });
+  h += '<tr class="out"><td>= 仓库出库提货价</td><td>'+r.l4.toFixed(3)+'</td><td>'+n2(r.l4Cont,0)+'</td></tr>';
+  document.getElementById('t4').innerHTML = h;
+
+  /* 定价 */
+  var rows = [
+    ['保本价', r.pBreakeven, '—', ''],
+    ['目标毛利 '+n2(p.tm*100,1)+'%', r.pTarget, ((r.pTarget-r.l4-r.pTarget*p.se)/r.pTarget*100).toFixed(1)+'%', 'hl'],
+    ['绿灯门槛', r.pGreen, '8.0%', '']
+  ];
+  h = '';
+  rows.forEach(function(x){
+    h += '<tr class="'+x[3]+'"><td class="n">'+x[0]+'</td>'
+       + '<td class="r">'+x[1].toFixed(2)+'</td>'
+       + '<td class="r">'+(x[1]*(1+p.vat)).toFixed(2)+'</td>'
+       + '<td class="r">'+x[2]+'</td></tr>';
+  });
+  document.getElementById('price').innerHTML = h;
+
+  var sig = document.getElementById('signal');
+  sig.className = 'signal ' + r.signal;
+  sig.querySelector('span:last-child').textContent = {
+    g: '绿灯 · 净毛利 '+n2(r.netMar*100,1)+'%，可正常采购，锁 2–3 柜远期',
+    y: '黄灯 · 净毛利 '+n2(r.netMar*100,1)+'%，小批量、短账期、快进快出',
+    r: '红灯 · 净毛利 '+n2(r.netMar*100,1)+'%，观望、减量或换产地'
+  }[r.signal];
+
+  document.getElementById('pnote').innerHTML =
+    '单柜毛利 <b>'+n2(r.grossCont,0)+'</b> 元，扣销售费用后净利 <b>'+n2(r.netCont,0)+'</b> 元。'
+    + '增值税销项 '+r.outVat.toFixed(2)+'、进项 '+r.vat.toFixed(2)
+    + '，应纳 <b>'+r.payVat.toFixed(2)+'</b> 元/kg，实际负担率 <b>'+n2(r.vatBurden*100,2)+'%</b>。';
+
+  /* 敏感性 */
+  var ponds = [3.20,3.35,3.50,3.65,3.80];
+  var rates = [6.60,6.65,6.70,6.75,6.80];
+  var grid = [], mn = 1e9, mx = -1e9;
+  ponds.forEach(function(pd){
+    var row = [];
+    rates.forEach(function(fx){
+      var q = {}; for (var k in p) q[k]=p[k];
+      q.pond = pd; q.fx = fx;
+      var v = ENGINE.calc(q).l4;
+      row.push(v); if (v<mn) mn=v; if (v>mx) mx=v;
+    });
+    grid.push(row);
+  });
+  var t = '<tr><th class="corner">塘头 ＼ 汇率</th>';
+  rates.forEach(function(x){ t += '<th>'+x.toFixed(2)+'</th>'; });
+  t += '</tr>';
+  ponds.forEach(function(pd,i){
+    t += '<tr><td class="rowh">'+pd.toFixed(2)+'</td>';
+    rates.forEach(function(fx,j){
+      var v = grid[i][j], cls = '';
+      if (Math.abs(pd-p.pond)<0.001 && Math.abs(fx-p.fx)<0.001) cls='hit';
+      else if (v===mn) cls='lo'; else if (v===mx) cls='hi';
+      t += '<td class="'+cls+'">'+v.toFixed(2)+'</td>';
+    });
+    t += '</tr>';
+  });
+  document.getElementById('mx1').innerHTML = t;
+
+  var frs = [0.30,0.40,0.50,0.60];
+  var g2 = [], mn2 = 1e9, mx2 = -1e9;
+  ponds.forEach(function(pd){
+    var row = [];
+    frs.forEach(function(fr){
+      var q = {}; for (var k in p) q[k]=p[k];
+      q.pond = pd; q.freight = fr;
+      var v = ENGINE.calc(q).l4;
+      row.push(v); if (v<mn2) mn2=v; if (v>mx2) mx2=v;
+    });
+    g2.push(row);
+  });
+  var t2h = '<tr><th class="corner">塘头 ＼ 海运</th>';
+  frs.forEach(function(x){ t2h += '<th>'+x.toFixed(2)+'</th>'; });
+  t2h += '</tr>';
+  ponds.forEach(function(pd,i){
+    t2h += '<tr><td class="rowh">'+pd.toFixed(2)+'</td>';
+    frs.forEach(function(fr,j){
+      var v = g2[i][j], cls = '';
+      if (Math.abs(pd-p.pond)<0.001 && Math.abs(fr-p.freight)<0.001) cls='hit';
+      else if (v===mn2) cls='lo'; else if (v===mx2) cls='hi';
+      t2h += '<td class="'+cls+'">'+v.toFixed(2)+'</td>';
+    });
+    t2h += '</tr>';
+  });
+  document.getElementById('mx2').innerHTML = t2h;
+
+  var fxSwing = grid[2][4] - grid[2][0];
+  var frSwing = g2[2][3] - g2[2][0];
+  document.getElementById('mnote').innerHTML =
+    '汇率 6.60→6.80，每公斤摆动 <b>'+fxSwing.toFixed(2)+' 元</b>（一柜 '+n2(fxSwing*p.kg,0)+' 元）；'
+    + '海运 0.30→0.60，摆动 <b>'+frSwing.toFixed(2)+' 元</b>（一柜 '+n2(frSwing*p.kg,0)+' 元）。'
+    + '塘头价每涨 0.10 美元，出库成本约涨 '
+    + ((grid[2][2]-grid[1][2])/(ponds[2]-ponds[1])*0.1).toFixed(2) + ' 元/kg。';
+
+  document.getElementById('stamp').textContent =
+    '口径：一般纳税人 ｜ 资金 '+n2(p.cap*100,0)+'% ｜ 仓储 '+p.store.toFixed(1)+' 元/吨·天 ｜ 汇率 '+p.fx.toFixed(2);
+
+  try { localStorage.setItem(KEY, JSON.stringify(p)); } catch(e){}
+}
+
+document.querySelectorAll('.prow input').forEach(function(el){
+  el.addEventListener('input', render);
+  el.addEventListener('change', render);
+});
+document.getElementById('reset').addEventListener('click', function(){
+  F.forEach(function(f){ document.getElementById(f[0]).value = DEF[f[0]]; });
+  try { localStorage.removeItem(KEY); } catch(e){}
+  render();
+});
+document.getElementById('copy').addEventListener('click', function(){
+  var p = readP(), r = ENGINE.calc(p);
+  var txt = '【白虾四层成本】塘头 ' + p.pond.toFixed(2) + ' 美元/kg，汇率 ' + p.fx.toFixed(2) + '\n'
+    + 'FOB ' + r.fob.toFixed(2) + ' → CIF ' + r.cif.toFixed(2) + ' 美元/kg\n'
+    + '码头提柜 ' + r.l3.toFixed(2) + ' → 仓库出库 ' + r.l4.toFixed(2) + ' 元/kg（' + n2(r.l4Cont,0) + ' 元/柜）\n'
+    + '较塘头加价 ' + n2(r.markup*100,1) + '%\n'
+    + '目标毛利 ' + n2(p.tm*100,0) + '% 售价 ' + r.pTarget.toFixed(2) + '（含税 ' + r.pIncl.toFixed(2) + '），净毛利 ' + n2(r.netMar*100,1) + '%';
+  navigator.clipboard.writeText(txt).then(function(){
+    var el = document.getElementById('toast');
+    el.classList.add('on');
+    setTimeout(function(){ el.classList.remove('on'); }, 1400);
+  });
+});
+
+(function init(){
+  try{
+    var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s) F.forEach(function(f){
+      if (s[f[0]] !== undefined) document.getElementById(f[0]).value = +(s[f[0]]*f[1]).toFixed(4);
+    });
+  }catch(e){}
+  render();
+})();
+</script>
+</body>
+</html>
+  <div class="sec-head"><span class="sec-no">＋</span><h2>敏感性分析与行情联动</h2><span class="en">SENSITIVITY</span></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+    <button id="loadPrice" style="padding:10px 18px;border:1px solid #96681c;background:#fffdf6;color:#96681c;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">📡 载入最新塘头行情（CNA）</button>
+    <button id="calcSens" style="padding:10px 18px;border:1px solid #96681c;background:#fffdf6;color:#96681c;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">📊 计算敏感性（出成率 / 汇率 / 海运）</button>
+  </div>
+  <div id="sensBox" style="display:none"></div>
+  <script>
+
+  // 规格档 → 塘头价映射（初始值=W45 实价；「载入行情」后随最新周更新）
+  var SPEC_PRICE = {'20-30': 3.50, '30-40': 3.05, '40-50': 2.70, '60-70': 2.50};
+  var SPEC_LATEST = '';
+  document.getElementById('specSel').addEventListener('change', function(){
+    var k = this.value;
+    if (SPEC_PRICE[k]) {
+      document.getElementById('pond').value = SPEC_PRICE[k];
+      document.getElementById('pond').dispatchEvent(new Event('input', {bubbles:true}));
+    }
+  });
+
+  document.getElementById('formSel').addEventListener('change', function(){
+    document.getElementById('yield').value = this.value;
+    document.getElementById('yield').dispatchEvent(new Event('input', {bubbles:true}));
+  });
+  document.getElementById('dutySel').addEventListener('change', function(){
+    document.getElementById('duty').value = this.value;
+    document.getElementById('duty').dispatchEvent(new Event('input', {bubbles:true}));
+  });
+  document.getElementById('loadPrice').addEventListener('click', function(){
+    fetch('https://www.efsupplychain.com/data/shrimp-prices.json').then(function(r){return r.json()}).then(function(d){
+      var weeks = d.weeks || [];
+      if (!weeks.length) throw new Error('no data');
+      var w = weeks[weeks.length - 1];
+      var spec = document.getElementById('specSel').value;
+      var price = (w.ecuador && w.ecuador[spec]) || null;
+      if (!price) throw new Error('最新周无 ' + spec + ' 规格数据');
+      SPEC_PRICE[spec] = price;
+      SPEC_LATEST = w.label + '（' + w.dateRange + '）';
+      document.getElementById('pond').value = price;
+      document.getElementById('pond').dispatchEvent(new Event('input', {bubbles:true}));
+      alert('已载入最新塘头价：' + w.label + '（' + w.dateRange + '）' + spec + ' 规格 ' + price + ' USD/kg\n数据周止：' + w.date);
+    }).catch(function(e){ alert('载入失败：' + e.message + '\n请检查网络或数据源'); });
+  });
+  document.getElementById('calcSens').addEventListener('click', function(){
+    var base = readP(), r0 = ENGINE.calc(base);
+    function variant(mod){
+      var p = {}; for (var k in base) p[k] = base[k];
+      mod(p); return ENGINE.calc(p).l4;
+    }
+    var rows = [
+      ['出成率 85%（暖年）', function(p){ p.yld = 0.85; }],
+      ['出成率 92%（冷年好景）', function(p){ p.yld = 0.92; }],
+      ['汇率 ' + (base.fx + 0.2).toFixed(2), function(p){ p.fx = base.fx + 0.2; }],
+      ['汇率 ' + (base.fx - 0.2).toFixed(2), function(p){ p.fx = Math.max(base.fx - 0.2, 1); }],
+      ['海运费 +0.10 USD/kg', function(p){ p.freight = base.freight + 0.1; }],
+      ['海运费 −0.10 USD/kg', function(p){ p.freight = Math.max(base.freight - 0.1, 0); }]
+    ];
+    var html2 = '<table style="width:100%;border-collapse:collapse;font-size:14px;background:#fffdf9;border:1px solid #ddd6c7">' +
+      '<tr><th style="background:#efe8d9;text-align:left;padding:9px 12px">情景</th><th style="background:#efe8d9;text-align:right;padding:9px 12px">出库提货价（元/kg）</th><th style="background:#efe8d9;text-align:right;padding:9px 12px">较基准</th></tr>';
+    rows.forEach(function(row){
+      var p2 = {}; for (var k in base) p2[k] = base[k];
+      row[1](p2);
+      var v = ENGINE.calc(p2).l4;
+      var diff = v - r0.l4;
+      var sign = diff >= 0 ? '+' : '';
+      var color = diff > 0.001 ? '#a33a2c' : (diff < -0.001 ? '#2a5470' : '#807e74');
+      html2 += '<tr><td style="padding:9px 12px;border-bottom:1px solid #ece5d6">' + row[0] + '</td>' +
+        '<td style="text-align:right;padding:9px 12px;border-bottom:1px solid #ece5d6;font-variant-numeric:tabular-nums">' + v.toFixed(3) + '</td>' +
+        '<td style="text-align:right;padding:9px 12px;border-bottom:1px solid #ece5d6;color:' + color + ';font-weight:600">' + sign + diff.toFixed(3) + '</td></tr>';
+    });
+    html2 += '<tr><td colspan="3" style="padding:8px 12px;font-size:11.5px;color:#807e74">基准出库提货价：' + r0.l4.toFixed(3) + ' 元/kg（默认参数）· 变动方向：红=成本上升 / 蓝=成本下降</td></tr></table>';
+    var box = document.getElementById('sensBox');
+    box.style.display = 'block';
+    box.innerHTML = html2;
+    box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  });
+  </script>
+
+
