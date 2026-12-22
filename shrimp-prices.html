@@ -127,6 +127,25 @@ tr:hover{background:#f8f9fc}
 .week-selector label{font-size:11px;color:#64748b;font-weight:500}
 .week-selector select{min-width:140px;padding:7px 28px 7px 10px;border:1px solid #d1d5db;border-radius:6px;background:#fff;font-size:13px;color:#1f2937;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
 
+/* ===== Toolbar：时间范围 + 下载 ===== */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);margin-bottom:20px}
+.toolbar .range-wrap{display:flex;align-items:center;gap:10px}
+.toolbar .range-label{font-size:12px;color:#64748b;font-weight:600}
+.toolbar .btn-group{margin:0}
+.toolbar .dl-wrap{display:flex;gap:10px;flex-wrap:wrap}
+.btn-dl{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1.5px solid #0a1628;border-radius:8px;font-size:13px;font-weight:600;font-family:inherit;background:#0a1628;color:#fff;cursor:pointer;transition:all .2s}
+.btn-dl:hover{background:#1e3a5f;border-color:#1e3a5f}
+.btn-dl.ghost{background:#fff;color:#0a1628}
+.btn-dl.ghost:hover{background:#f0f4f8}
+
+/* ===== 方法说明卡 ===== */
+.method-box{font-size:13px;color:#4b5563;line-height:1.9}
+.method-box p{margin-bottom:10px}
+.method-box p:last-child{margin-bottom:0}
+.method-box b{color:#0a1628}
+.method-box a{color:#00a8e8;font-weight:600}
+.method-box a:hover{text-decoration:underline}
+
 /* ===== Loading ===== */
 .loading{text-align:center;padding:60px;color:#aaa;font-size:14px}
 .loading .spinner{display:inline-block;width:32px;height:32px;border:3px solid #e8ecf0;border-top-color:#00a8e8;border-radius:50%;animation:spin 0.8s linear infinite;margin-bottom:12px}
@@ -174,8 +193,35 @@ tr:hover{background:#f8f9fc}
 
   <div id="content" class="content-hidden">
 
+    <!-- ===== 工具栏：时间范围 + 下载 ===== -->
+    <div class="toolbar">
+      <div class="range-wrap">
+        <span class="range-label">时间范围</span>
+        <div class="btn-group" id="range-group">
+          <button data-range="8" onclick="setRange('8')">近 8 周</button>
+          <button data-range="13" onclick="setRange('13')">近 13 周</button>
+          <button data-range="all" class="active" onclick="setRange('all')">全部</button>
+        </div>
+      </div>
+      <div class="dl-wrap">
+        <button class="btn-dl ghost" onclick="exportCsv()">⬇ 下载数据 (CSV)</button>
+        <button class="btn-dl" onclick="exportPng()">📷 导出图表 (PNG)</button>
+      </div>
+    </div>
+
     <!-- ===== Summary Cards ===== -->
     <div class="summary-grid" id="summary-cards"></div>
+
+    <!-- ===== 数据口径与对照源 ===== -->
+    <div class="card" id="methodology">
+      <div class="card-title"><span class="icon">📌</span> 数据口径与方法说明</div>
+      <div class="method-box">
+        <p><b>趋势指示，非成交价。</b>本页价格为主流行业渠道披露的周度塘头均价，反映的是价格方向与相对水平；实际成交价因规格精浅、质量、产区、买家关系与付款条件而异，请勿直接作为询价或成交依据。需要采购报价请通过 <a href="tools.html">服务工具 → 我要询价</a> 获取。</p>
+        <p><b>口径分开，不作换算对比。</b>厄瓜多尔为带头带壳虾（HOSO，只/kg），印度为去头虾（HLSO，只/磅折 USD/kg），产品形态与计价口径不同，分开追踪、不并图比较。</p>
+        <p><b>更新节奏。</b>每周随行情任务更新；缺数周待公开数据回填，回填后环比自动重算。</p>
+        <p><b>对照验证。</b>Shrimp Insights（Willem van der Pijl）已上线全球首个公开塘口价门户（覆盖厄瓜多尔/印度/印尼/泰国/越南），其中 AquaExchange 数据源与本页印度序列同源，可直接交叉核对——<a href="https://www.shrimpinsights.com/price-portal" target="_blank" rel="noopener">访问 Shrimp Insights 塘口价门户 ↗</a>。印尼、泰国、越南序列待数据源稳定后接入本页。</p>
+      </div>
+    </div>
 
     <!-- ===== 厄瓜多尔带头虾（HOSO） ===== -->
     <div class="card">
@@ -241,6 +287,85 @@ tr:hover{background:#f8f9fc}
 
 var PRICE_DATA = null;
 var ecChart = null, inChart = null;
+var RANGE = "all";   // 时间范围：8 / 13 / all，同步到 URL ?range=
+
+function getRangeWeeks(){
+  if (RANGE === "all") return PRICE_DATA.weeks;
+  var n = parseInt(RANGE, 10) || 0;
+  return n > 0 ? PRICE_DATA.weeks.slice(-n) : PRICE_DATA.weeks;
+}
+
+function applyRangeButtons(){
+  var btns = document.querySelectorAll("#range-group button");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle("active", btns[i].getAttribute("data-range") === RANGE);
+  }
+}
+
+function setRange(r){
+  RANGE = r;
+  applyRangeButtons();
+  try {
+    var u = new URL(window.location.href);
+    u.searchParams.set("range", r);
+    history.replaceState(null, "", u);
+  } catch (e) {}
+  renderEcChart();
+  if (hasIndiaData()) renderInChart();
+  renderEcTable();
+  if (hasIndiaData()) renderInTable();
+  renderLegacyTable();
+}
+
+function downloadBlob(name, blob){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+
+function dataUrlToBlob(dataUrl){
+  var parts = dataUrl.split(",");
+  var mime = parts[0].match(/:(.*?);/)[1];
+  var bin = atob(parts[1]);
+  var arr = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+
+function exportCsv(){
+  if (!PRICE_DATA) return;
+  var rows = [["section", "section_label", "week", "date", "spec", "spec_unit", "price_usd"]];
+  var weeks = PRICE_DATA.weeks;
+  function addRows(key, label, specs, unit){
+    for (var i = 0; i < weeks.length; i++) {
+      var w = weeks[i];
+      for (var s = 0; s < specs.length; s++) {
+        var v = getVal(w, key, specs[s]);
+        if (v != null) rows.push([key, label, w.label, w.date || "", specs[s], unit, v.toFixed(2)]);
+      }
+    }
+  }
+  addRows("ecuador", "厄瓜多尔带头虾(HOSO)", EC_SPECS, "只/kg");
+  if (hasIndiaData()) addRows("india", "印度去头虾(HLSO)", IN_SPECS, "只/磅");
+  var csv = "\ufeff" + rows.map(function(r){
+    return r.map(function(c){
+      var s = String(c);
+      return (s.indexOf(",") >= 0 || s.indexOf('"') >= 0) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }).join(",");
+  }).join("\r\n");
+  var d = PRICE_DATA.meta || {};
+  downloadBlob("shrimp-prices-" + (d.lastUpdated || "data") + ".csv", new Blob([csv], { type: "text/csv;charset=utf-8" }));
+}
+
+function exportPng(){
+  var n = 0;
+  if (ecChart) { downloadBlob("ecuador-shrimp-prices.png", dataUrlToBlob(ecChart.toBase64Image())); n++; }
+  if (inChart && hasIndiaData()) { downloadBlob("india-shrimp-prices.png", dataUrlToBlob(inChart.toBase64Image())); n++; }
+  if (!n) alert("图表尚未渲染，无法导出");
+}
 
 var EC_SPECS = ["20-30", "30-40", "40-50", "50-60", "60-70", "70-80"];
 var IN_SPECS = ["31-40", "41-50", "51-60", "61-70", "71-90"];  // 印度 HLSO 行业规格（只/磅）
@@ -252,6 +377,12 @@ function init(){
     .then(function(r){ return r.json(); })
     .then(function(data){
       PRICE_DATA = data;
+      // 从 URL 恢复时间范围状态（?range=8|13|all）
+      try {
+        var urlR = new URL(window.location.href).searchParams.get("range");
+        if (urlR === "8" || urlR === "13" || urlR === "all") RANGE = urlR;
+      } catch (e) {}
+      applyRangeButtons();
       document.getElementById("loading").style.display = "none";
       document.getElementById("content").classList.remove("content-hidden");
       renderSummary();
@@ -322,7 +453,7 @@ function renderSummary(){
 }
 
 function buildChart(canvasId, key, specs, colors, unit, specUnit){
-  var weeks = PRICE_DATA.weeks;
+  var weeks = getRangeWeeks();   // 跟随时间范围筛选
   var labels = weeks.map(function(w){ return w.label; });
   var datasets = [];
   for (var si = 0; si < specs.length; si++) {
@@ -381,7 +512,8 @@ function renderInChart(){
 }
 
 function renderCountryTable(wrapId, key, specs, unit, specUnit){
-  var weeks = PRICE_DATA.weeks.slice().reverse();
+  var allWeeks = PRICE_DATA.weeks;
+  var weeks = getRangeWeeks().slice().reverse();   // 倒序展示；环比仍对全序列计算
   var html = "<table><thead><tr><th>周次</th><th>日期</th>";
   for (var si = 0; si < specs.length; si++) html += "<th>" + specs[si] + " " + specUnit + "</th>";
   html += "</tr></thead><tbody>";
@@ -390,7 +522,7 @@ function renderCountryTable(wrapId, key, specs, unit, specUnit){
     html += "<tr><td><b>" + w.label + "</b></td><td>" + (w.date || "") + "</td>";
     for (var si2 = 0; si2 < specs.length; si2++) {
       var sp = specs[si2];
-      var idxAsc = PRICE_DATA.weeks.indexOf(w);
+      var idxAsc = allWeeks.indexOf(w);
       var cur = getVal(w, key, sp);
       var old = prevVal(PRICE_DATA.weeks, idxAsc, key, sp);
       var cls = "";
@@ -419,7 +551,7 @@ function renderInTable(){
 }
 
 function renderLegacyTable(){
-  var weeks = PRICE_DATA.weeks.slice().reverse();
+  var weeks = getRangeWeeks().slice().reverse();
   var legacySpecs = ["30", "40", "60", "80", "100"];
   var hasAny = weeks.some(function(w){ return w.india_legacy; });
   if (!hasAny) {
@@ -450,8 +582,12 @@ if (document.readyState === "loading") {
   init();
 }
 
+window.setRange = setRange;       // 供按钮 onclick 调用（IIFE 内函数需显式暴露）
+window.exportCsv = exportCsv;
+window.exportPng = exportPng;
+
 })();
-</script></script>
+</script>
 <div id="beian-compliance" style="text-align:center;padding:14px 16px 18px;font-size:12px;line-height:1.8;color:#7a868f"><a id="beian-compliance" href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002018266" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:5px;vertical-align:middle"><img src="ghs.png" alt="公安联网备案" style="width:14px;height:14px">粤公网安备44030002018266号</a><span style="opacity:.55;margin:0 8px">·</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">粤ICP备2026150173号</a></div>
 </body>
 </html>
