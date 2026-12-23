@@ -108,7 +108,7 @@ textarea{resize:vertical;min-height:56px}
       <div class="up-hero-sub">拍摄清晰副本 · 存档用，公司信息自动识别回填</div>
     </div>
     <div class="up-redo" id="rd_license" style="display:none">重拍 / 重识别</div>
-    <input type="file" id="in_license" accept="image/*" capture="environment" onchange="upl(this,'license')" onclick="event.stopPropagation()">
+    <input type="file" id="in_license" accept="image/*" onchange="upl(this,'license')" onclick="event.stopPropagation()">
   </div>
   <div class="card">
     <div class="f-row"><label class="f-label">公司名称 <b>*</b></label><input type="text" id="f_company_name" placeholder="与营业执照一致"></div>
@@ -139,13 +139,13 @@ textarea{resize:vertical;min-height:56px}
       <div id="pv_idcard_front"></div>
       <div id="ph_idcard_front"><div class="up-icon">🪪</div><div class="up-name">身份证人像面</div><div class="up-sub">拍照上传 <b style="color:#e74c3c">*</b></div></div>
       <div class="up-redo" id="rd_idcard_front" style="display:none">重拍</div>
-      <input type="file" id="in_idcard_front" accept="image/*" capture="environment" onchange="upl(this,'idcard_front')" onclick="event.stopPropagation()">
+      <input type="file" id="in_idcard_front" accept="image/*" onchange="upl(this,'idcard_front')" onclick="event.stopPropagation()">
     </div>
     <div class="up" id="up_idcard_back" onclick="document.getElementById('in_idcard_back').click()">
       <div id="pv_idcard_back"></div>
       <div id="ph_idcard_back"><div class="up-icon">🪪</div><div class="up-name">身份证国徽面</div><div class="up-sub">拍照上传 <b style="color:#e74c3c">*</b></div></div>
       <div class="up-redo" id="rd_idcard_back" style="display:none">重拍</div>
-      <input type="file" id="in_idcard_back" accept="image/*" capture="environment" onchange="upl(this,'idcard_back')" onclick="event.stopPropagation()">
+      <input type="file" id="in_idcard_back" accept="image/*" onchange="upl(this,'idcard_back')" onclick="event.stopPropagation()">
     </div>
   </div>
   <div class="card">
@@ -170,13 +170,13 @@ textarea{resize:vertical;min-height:56px}
         <div id="pv_ctrl_idcard_front"></div>
         <div id="ph_ctrl_idcard_front"><div class="up-icon">🪪</div><div class="up-name">实控人人像面</div><div class="up-sub">拍照上传</div></div>
         <div class="up-redo" id="rd_ctrl_idcard_front" style="display:none">重拍</div>
-        <input type="file" id="in_ctrl_idcard_front" accept="image/*" capture="environment" onchange="upl(this,'ctrl_idcard_front')" onclick="event.stopPropagation()">
+        <input type="file" id="in_ctrl_idcard_front" accept="image/*" onchange="upl(this,'ctrl_idcard_front')" onclick="event.stopPropagation()">
       </div>
       <div class="up" id="up_ctrl_idcard_back" onclick="document.getElementById('in_ctrl_idcard_back').click()">
         <div id="pv_ctrl_idcard_back"></div>
         <div id="ph_ctrl_idcard_back"><div class="up-icon">🪪</div><div class="up-name">实控人国徽面</div><div class="up-sub">拍照上传</div></div>
         <div class="up-redo" id="rd_ctrl_idcard_back" style="display:none">重拍</div>
-        <input type="file" id="in_ctrl_idcard_back" accept="image/*" capture="environment" onchange="upl(this,'ctrl_idcard_back')" onclick="event.stopPropagation()">
+        <input type="file" id="in_ctrl_idcard_back" accept="image/*" onchange="upl(this,'ctrl_idcard_back')" onclick="event.stopPropagation()">
       </div>
     </div>
     <div class="card">
