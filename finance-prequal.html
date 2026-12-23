@@ -408,7 +408,7 @@ function doSubmit(){
   if (!/^[0-9A-Z]{18}$/.test(b.credit_code)) return showErr("统一社会信用代码应为 18 位数字或字母");
   if (!b.founded_date) return showErr("请选择成立日期");
   var fd = new Date(b.founded_date + "T00:00:00");
-  if (Date.now() - fd.getTime() < 365 * 86400 * 1000) return showErr("资金方要求企业成立满一年，请核实成立日期");
+  if (Date.now() - fd.getTime() < 365 * 86400 * 1000) toast("提示：企业成立未满一年，可能影响预审结果", 3200);   // 老庄 2026-12-23 改：提示但允许提交
   if (!b.industry_type) return showErr("请填写行业类型");
   if (b.venue_type !== "租赁" && b.venue_type !== "自有") return showErr("请选择经营场地类型");
   if (!b.last_year_assets || !b.last_year_liabilities || !b.last_year_revenue) return showErr("请填写上一年度财务三项");
