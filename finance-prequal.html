@@ -283,16 +283,24 @@ function readFileB64(file, cb, fail){
   r.readAsDataURL(file);
 }
 
+function api(path, body){
+  return fetch(API + path, {
+    method: body ? "POST" : "GET",
+    headers: {"Content-Type": "application/json"},
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function(r){ return r.json(); }).then(function(j){
+    // 服务端成功响应为 {ok, data:{...}} 信封；错误为 {ok:false, message} —— 统一解包
+    return (j && typeof j.data === "object" && j.data !== null) ? j.data : j;
+  });
+}
+
 function upl(input, kind){
   var file = input.files && input.files[0];
   if (!file) return;
   var box = $("up_" + kind);
   readFileB64(file, function(b64){
     box.style.opacity = ".55";
-    fetch(API + "/api/public/prequal/upload", {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ kind: kind, b64: b64 })
-    }).then(function(r){ return r.json(); }).then(function(d){
+    api("/api/public/prequal/upload", { kind: kind, b64: b64 }).then(function(d){
       box.style.opacity = "";
       if (!d || !d.ok) { toast((d && d.message) || "上传失败，请重试"); return; }
       tokens[kind] = d.token;
@@ -306,10 +314,8 @@ function upl(input, kind){
 }
 
 function licenseOcr(token, box){
-  fetch(API + "/api/public/prequal/bizlicense-ocr", {
-    method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({ token: token })
-  }).then(function(r){ return r.json(); }).then(function(d){
+  api("/api/public/prequal/bizlicense-ocr", { token: token }).then(function(d){
+    box.style.opacity = "";
     if (!d || !d.ok) { toast((d && d.message) || "识别失败，请手动填写企业信息"); return; }
     var f = d.fields || {};
     ["company_name","credit_code","legal_person","reg_address","founded_date"].forEach(function(k){
@@ -324,10 +330,7 @@ function licenseOcr(token, box){
 }
 
 function dupCheck(cc){
-  fetch(API + "/api/public/prequal/dup-check", {
-    method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({ credit_code: cc })
-  }).then(function(r){ return r.json(); }).then(function(d){
+  api("/api/public/prequal/dup-check", { credit_code: cc }).then(function(d){
     if (d && d.ok && d.exists) {
       if (d.status === "passed") toast("该公司已预审成功，无需重复提交", 4000);
       else if (d.status === "pending") toast("该公司的申请正在审核中，请耐心等待", 4000);
@@ -398,10 +401,7 @@ function doSubmit(){
 
   var btn = $("submitBtn");
   btn.disabled = true; btn.textContent = "提交中…";
-  fetch(API + "/api/public/prequal/submit", {
-    method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify(b)
-  }).then(function(r){ return r.json(); }).then(function(d){
+  api("/api/public/prequal/submit", b).then(function(d){
     btn.disabled = false; btn.textContent = "提交预审申请";
     if (!d || !d.ok) { showErr((d && d.message) || "提交失败，请稍后重试"); return; }
     $("applyCard").style.display = "none";
@@ -425,8 +425,8 @@ function queryStatus(){
   if (!/^PQ-\d{8}-\d{3}$/.test(no)) { box.style.display = "block"; box.innerHTML = '<div class="meta">编号格式不正确，应为 PQ-XXXXXXXX-XXX</div>'; return; }
   box.style.display = "block";
   box.innerHTML = '<div class="meta">查询中…</div>';
-  fetch(API + "/api/public/prequal/status?pq_no=" + encodeURIComponent(no))
-    .then(function(r){ return r.json(); }).then(function(d){
+  api("/api/public/prequal/status?pq_no=" + encodeURIComponent(no))
+    .then(function(d){
       if (!d || !d.ok) { box.innerHTML = '<div class="meta">' + ((d && d.message) || "未查询到") + '</div>'; return; }
       var labels = { pending: "待初审", passed: "初审通过", need_more: "需补充材料", rejected: "未通过" };
       var cls = d.status || "pending";
