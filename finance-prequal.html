@@ -320,7 +320,7 @@ function upl(input, kind){
       tokens[kind] = d.token;
       box.classList.add("ok");
       $("ph_" + kind).style.display = "none";
-      $("pv_" + kind).innerHTML = '<img src="' + API + d.url + '?t=' + Date.now() + '" alt="">';
+      $("pv_" + kind).innerHTML = '<img src="' + API + d.url + '&t=' + Date.now() + '" alt="">';
       $("rd_" + kind).style.display = "block";
       if (kind === "license") licenseOcr(d.token);
       if (kind === "idcard_front") idcardOcr(d.token, "legal");
