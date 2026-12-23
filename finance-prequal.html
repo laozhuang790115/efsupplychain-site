@@ -3,83 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>资金预审 · 进口贸易融资 — 以鲜国际</title>
+<title>资金预审申请 · 以鲜国际</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="description" content="以鲜国际进口贸易融资资金预审：在线提交企业资料，人工预审，凭编号查询进度">
+<meta name="description" content="以鲜国际进口贸易融资资金预审：营业执照拍照自动识别，在线提交，凭编号查询进度">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",-apple-system,sans-serif;color:#1a1a2e;line-height:1.7;background:#f5f7fb;min-height:100vh}
 a{text-decoration:none;color:inherit}
 
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,22,40,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,22,40,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06);padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between}
 .nav-brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:15px}
-.nav-brand img{height:22px}
+.nav-brand img{height:20px}
 .nav-right{color:#00d4aa;font-size:13px}
-.header{background:linear-gradient(135deg,#0a1628,#0a2848);color:#fff;padding:48px 20px 32px;text-align:center;margin-top:56px}
-.header .tag{display:inline-block;font-size:11px;letter-spacing:3px;color:#00d4aa;text-transform:uppercase;margin-bottom:10px;font-weight:600}
-.header h1{font-size:26px;font-weight:800;margin-bottom:8px}
-.header .sub{font-size:13px;color:rgba(255,255,255,.55);max-width:520px;margin:0 auto}
 
-.wrap{max-width:760px;margin:0 auto;padding:26px 16px 70px}
-.card{background:#fff;border-radius:14px;padding:22px 18px;box-shadow:0 2px 12px rgba(0,0,0,.05);margin-bottom:18px}
-.card h2{font-size:16px;font-weight:800;color:#0a1628;margin-bottom:4px;display:flex;align-items:center;gap:6px}
-.card h2 .no{font-size:11px;color:#00a8e8;font-weight:700;letter-spacing:1px}
-.card .desc{font-size:12.5px;color:#8a93a0;margin-bottom:14px}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.flow .step{background:#f0f7fb;border-radius:10px;padding:12px 6px;text-align:center}
-.flow .step .ic{font-size:22px}
-.flow .step .tt{font-size:12px;font-weight:700;color:#0a1628;margin-top:4px}
-.flow .step .dd{font-size:10.5px;color:#8a93a0;margin-top:2px}
-.sla{margin-top:12px;font-size:12.5px;color:#0f6b46;background:#f0faf5;border-left:3px solid #0f6b46;border-radius:8px;padding:10px 14px}
+.hero{background:linear-gradient(135deg,#0a1628,#0a2848);color:#fff;padding:40px 20px 30px;text-align:center;margin-top:52px}
+.hero .tag{display:inline-block;font-size:10.5px;letter-spacing:3px;color:#00d4aa;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.hero h1{font-size:24px;font-weight:800;margin-bottom:10px}
+.hero-s{font-size:13px;color:rgba(255,255,255,.6);max-width:520px;margin:0 auto;line-height:1.8}
 
-fieldset{border:none;margin-bottom:18px}
-fieldset legend{font-size:13.5px;font-weight:800;color:#00a8e8;margin-bottom:10px;letter-spacing:.5px}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.frow.one{grid-template-columns:1fr}
-label.f{display:block}
-label.f .lt{font-size:12px;color:#5c6b78;margin-bottom:4px;display:block}
-label.f .lt b{color:#e74c3c}
-input[type=text],input[type=tel],input[type=date],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1.5px solid #dde4ec;border-radius:9px;font-size:14px;font-family:inherit;background:#fff;color:#1a1a2e;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.wrap{max-width:680px;margin:0 auto;padding:16px 14px 70px}
+.fi-link{background:#eef6fb;border:1px solid #cfe5f2;color:#0a5a80;font-size:13px;border-radius:10px;padding:11px 14px;margin-bottom:12px;font-weight:600}
+.fi-link:active{background:#dbeefb}
+.tip{font-size:12px;color:#8a93a0;background:#f8fafc;border-radius:10px;padding:10px 14px;margin-bottom:16px;line-height:1.7}
+.sec-title{font-size:15px;font-weight:800;color:#0a1628;margin:22px 0 10px}
+.card{background:#fff;border-radius:14px;padding:16px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+
+.up-hero{border:2px dashed #b9d4e6;border-radius:14px;background:#f0f7fb;padding:26px 14px;text-align:center;cursor:pointer;position:relative;transition:all .2s}
+.up-hero:active{background:#e2f0f9}
+.up-hero.ok{border-style:solid;border-color:#0f6b46;background:#f0faf5}
+.up-hero-icon{font-size:34px}
+.up-hero-name{font-size:15px;font-weight:800;color:#0a1628;margin-top:6px}
+.up-hero-sub{font-size:11.5px;color:#8a93a0;margin-top:4px}
+.up-hero img{width:100%;height:180px;object-fit:contain;border-radius:8px;background:#fff}
+.up-redo{position:absolute;top:8px;right:10px;font-size:12px;color:#00a8e8;font-weight:600}
+.up-hero input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+
+.up-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.up{border:1.5px dashed #b9d4e6;border-radius:12px;background:#f0f7fb;padding:14px 8px;text-align:center;cursor:pointer;position:relative}
+.up:active{background:#e2f0f9}
+.up.ok{border-style:solid;border-color:#0f6b46;background:#f0faf5}
+.up-icon{font-size:24px}
+.up-name{font-size:13px;font-weight:700;color:#1a1a2e;margin-top:4px}
+.up-sub{font-size:10.5px;color:#8a93a0;margin-top:2px}
+.up img{width:100%;height:80px;object-fit:contain;border-radius:6px;background:#fff;margin-top:6px}
+.up input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.up-redo{position:absolute;top:6px;right:8px;font-size:11px;color:#00a8e8;font-weight:600}
+
+.rec-tip{font-size:12px;color:#0f6b46;background:#f0faf5;border-radius:8px;padding:8px 12px;margin-bottom:10px}
+.f-row{margin-bottom:12px}
+.f-label{font-size:12.5px;color:#5c6b78;display:block;margin-bottom:5px}
+.f-label b{color:#e74c3c}
+input[type=text],input[type=tel],input[type=date],input[type=number],select,textarea{width:100%;padding:11px 12px;border:1.5px solid #dde4ec;border-radius:9px;font-size:15px;font-family:inherit;background:#fff;color:#1a1a2e;-webkit-appearance:none;appearance:none}
 input:focus,select:focus,textarea:focus{border-color:#00a8e8;outline:none}
 textarea{resize:vertical;min-height:56px}
-.hint{font-size:11px;color:#a5aeb8;margin-top:3px}
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p2{border:1.5px solid #dde4ec;border-radius:9px;padding:10px;text-align:center;font-size:14px;color:#5c6b78;background:#fff;cursor:pointer;font-weight:600}
+.p2-on{border-color:#00a8e8;color:#00a8e8;background:#f0f9fd}
+.same-card{background:#f0f9fd;border:1px solid #cfe5f2;border-radius:10px;padding:12px 14px;font-size:13px;color:#0a5a80;line-height:1.7;margin-bottom:10px}
 
-.uprow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.up{border:1.5px dashed #c4cfda;border-radius:12px;padding:10px;text-align:center;background:#f8fafc;position:relative}
-.up .ph{font-size:26px}
-.up .ut{font-size:12px;color:#5c6b78;margin-top:2px}
-.up .ur{font-size:10.5px;color:#a5aeb8}
-.up img{width:100%;height:92px;object-fit:cover;border-radius:8px;margin-top:6px}
-.up input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.up.ok{border-color:#0f6b46;background:#f0faf5}
-.up .done{position:absolute;top:4px;right:8px;color:#0f6b46;font-size:12px;font-weight:700}
+.btn-submit{background:linear-gradient(135deg,#0a1628,#0a2848);color:#fff;border:none;border-radius:12px;width:100%;padding:15px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:20px}
+.btn-submit.dis{opacity:.5}
+.btn-query{background:#fff;color:#0a1628;border:1.5px solid #dde4ec;border-radius:12px;width:100%;padding:13px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:10px;text-align:center}
+.err{display:none;background:#fdf0ee;border-left:3px solid #e74c3c;color:#a33a2c;font-size:13px;border-radius:8px;padding:10px 14px;margin:12px 0}
 
-.chk{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13.5px;color:#1a1a2e}
-.chk input{width:17px;height:17px;accent-color:#00a8e8}
-
-.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#0a1628,#0a2848);color:#fff;font-size:15.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .2s}
-.btn:disabled{opacity:.5}
-.btn.ghost{background:#fff;color:#0a1628;border:1.5px solid #dde4ec}
-
-.err{display:none;background:#fdf0ee;border-left:3px solid #e74c3c;color:#a33a2c;font-size:13px;border-radius:8px;padding:10px 14px;margin-bottom:12px}
-.ok-panel{display:none;background:#fff;border-radius:14px;padding:30px 22px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.05)}
-.ok-panel .big{font-size:34px}
-.ok-panel .pq{font-size:24px;font-weight:800;color:#0f6b46;font-variant-numeric:tabular-nums;margin:10px 0;letter-spacing:1px}
-.ok-panel p{font-size:13px;color:#5c6b78;margin-bottom:10px}
-
-.st-res{display:none;margin-top:14px;background:#f8fafc;border-radius:10px;padding:14px}
-.st-res .st{font-size:15px;font-weight:800}
-.st-res .st.pending{color:#b45309}.st-res .st.passed{color:#0f6b46}.st-res .st.need_more{color:#b45309}.st-res .st.rejected{color:#a33a2c}
-.st-res .meta{font-size:12px;color:#8a93a0;margin-top:6px;line-height:1.7}
+.ok-panel{display:none;background:#fff;border-radius:14px;padding:28px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-top:16px}
+.ok-panel .pq{font-size:23px;font-weight:800;color:#0f6b46;font-variant-numeric:tabular-nums;margin:8px 0;letter-spacing:1px}
+.ok-panel p{font-size:13px;color:#5c6b78;margin-bottom:8px}
+.st-area{display:none;margin-top:12px;background:#f8fafc;border-radius:10px;padding:14px}
+.st-area .st{font-size:15px;font-weight:800}
+.st-area .st.pending{color:#b45309}.st-area .st.passed{color:#0f6b46}.st-area .st.need_more{color:#b45309}.st-area .st.rejected{color:#a33a2c}
+.st-area .meta{font-size:12px;color:#8a93a0;margin-top:6px;line-height:1.7}
 
 .share-bar{position:fixed;right:14px;bottom:16px;z-index:999}
 .share-bar button{border:none;background:#00a8e8;color:#fff;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer;font-family:inherit}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;background:rgba(10,22,40,.92);color:#fff;font-size:13px;padding:10px 16px;border-radius:8px;z-index:9999;display:none;max-width:82vw;text-align:center}
-
-.footer{text-align:center;padding:26px 16px;font-size:12px;color:#a5aeb8}
+.footer{text-align:center;padding:24px 16px;font-size:12px;color:#a5aeb8}
 .footer a{color:#00a8e8}
-@media(max-width:520px){.flow{grid-template-columns:repeat(2,1fr)}.frow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -89,149 +89,137 @@ textarea{resize:vertical;min-height:56px}
   <a class="nav-right" href="tools.html">服务工具 →</a>
 </nav>
 
-<div class="header">
+<div class="hero">
   <div class="tag">Trade Finance Pre-Qualification</div>
-  <h1>💳 资金预审</h1>
-  <div class="sub">进口贸易融资合作方准入预审——在线提交企业资料，人工预审，凭编号随时查询进度</div>
+  <h1>资金预审申请</h1>
+  <div class="hero-s">以鲜国际作为全联资金方代理服务商，为客户对接进口贸易融资授信。营业执照拍照上传存档，身份证拍照上传后核对补充信息，我们将在 1-2 个工作日内完成初审。</div>
 </div>
 
 <div class="wrap">
+  <a class="fi-link" href="frozen-finance.html">📖 申请前，先看懂「进口冻品托盘融资」全貌 →</a>
+  <div class="tip">所提交资料仅用于融资预审资信评估，以鲜国际对客户信息严格保密。自动识别结果可能有误，请逐项核对。</div>
 
+  <div class="sec-title">一、企业信息</div>
+  <div class="up-hero" id="up_license" onclick="document.getElementById('in_license').click()">
+    <div id="pv_license"></div>
+    <div id="ph_license">
+      <div class="up-hero-icon">🏢</div>
+      <div class="up-hero-name">上传营业执照副本照片</div>
+      <div class="up-hero-sub">拍摄清晰副本 · 存档用，公司信息自动识别回填</div>
+    </div>
+    <div class="up-redo" id="rd_license" style="display:none">重拍 / 重识别</div>
+    <input type="file" id="in_license" accept="image/*" capture="environment" onchange="upl(this,'license')" onclick="event.stopPropagation()">
+  </div>
   <div class="card">
-    <h2><span class="no">FLOW</span>预审流程</h2>
-    <div class="flow">
-      <div class="step"><div class="ic">📝</div><div class="tt">提交申请</div><div class="dd">填写资料<br>上传证照</div></div>
-      <div class="step"><div class="ic">🔍</div><div class="tt">证照核验</div><div class="dd">执照 OCR<br>自动查重</div></div>
-      <div class="step"><div class="ic">👤</div><div class="tt">人工预审</div><div class="dd">融资团队<br>逐案审核</div></div>
-      <div class="step"><div class="ic">📋</div><div class="tt">反馈结果</div><div class="dd">凭编号<br>查询进度</div></div>
+    <div class="f-row"><label class="f-label">公司名称 <b>*</b></label><input type="text" id="f_company_name" placeholder="与营业执照一致"></div>
+    <div class="f-row"><label class="f-label">统一社会信用代码 <b>*</b></label><input type="text" id="f_credit_code" maxlength="18" placeholder="18 位，可自动识别"></div>
+    <div class="f-row"><label class="f-label">成立日期 <b>*</b></label><input type="date" id="f_founded_date"><div class="hint" style="font-size:11px;color:#a5aeb8;margin-top:3px">资金方要求成立满一年</div></div>
+    <div class="f-row"><label class="f-label">注册地址</label><input type="text" id="f_reg_address" placeholder="可自动识别"></div>
+    <div class="f-row"><label class="f-label">行业类型 <b>*</b></label><input type="text" id="f_industry_type" placeholder="如：食品批发"></div>
+    <div class="f-row"><label class="f-label">经营场地 <b>*</b></label>
+      <div class="pick2">
+        <div class="p2" id="v_租赁" onclick="setVenue('租赁')">租赁</div>
+        <div class="p2" id="v_自有" onclick="setVenue('自有')">自有</div>
+      </div>
     </div>
-    <div class="sla">预审结果请凭「预审编号」在本页下方查询；编号即查询凭据，请截图保存。</div>
+    <div class="f-row"><label class="f-label">员工人数</label><input type="number" id="f_staff_count" placeholder="选填"></div>
   </div>
 
-  <div class="card" id="applyCard">
-    <h2><span class="no">APPLY</span>提交预审申请</h2>
-    <div class="desc">带 <b style="color:#e74c3c">*</b> 为必填；企业信息可通过上传营业执照自动识别回填</div>
-    <div class="err" id="errBox"></div>
-
-    <form id="pqForm" onsubmit="return false;">
-      <fieldset>
-        <legend>① 企业信息</legend>
-        <div class="frow one"><label class="f"><span class="lt">企业名称 <b>*</b></span><input type="text" id="f_company_name" placeholder="与营业执照一致"></label></div>
-        <div class="frow">
-          <label class="f"><span class="lt">统一社会信用代码 <b>*</b></span><input type="text" id="f_credit_code" maxlength="18" placeholder="18 位数字或字母"></label>
-          <label class="f"><span class="lt">成立日期 <b>*</b></span><input type="date" id="f_founded_date"><span class="hint">资金方要求成立满一年</span></label>
-        </div>
-        <div class="frow">
-          <label class="f"><span class="lt">行业类型 <b>*</b></span><input type="text" id="f_industry_type" placeholder="如：水产冻品贸易"></label>
-          <label class="f"><span class="lt">经营场地类型 <b>*</b></span><select id="f_venue_type"><option value="">请选择</option><option>租赁</option><option>自有</option></select></label>
-        </div>
-        <div class="frow">
-          <label class="f"><span class="lt">注册地址</span><input type="text" id="f_reg_address" placeholder="执照地址"></label>
-          <label class="f"><span class="lt">员工人数</span><input type="text" id="f_staff_count" placeholder="如 15"></label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>② 财务概况（上一年度，万元）</legend>
-        <div class="frow">
-          <label class="f"><span class="lt">总资产 <b>*</b></span><input type="number" id="f_last_year_assets" placeholder="如 800"></label>
-          <label class="f"><span class="lt">总负债 <b>*</b></span><input type="number" id="f_last_year_liabilities" placeholder="如 350"></label>
-        </div>
-        <div class="frow">
-          <label class="f"><span class="lt">营业收入 <b>*</b></span><input type="number" id="f_last_year_revenue" placeholder="如 2600"></label>
-          <label class="f"><span class="lt">年进口额（万美元）</span><input type="number" id="f_annual_import" placeholder="如 500"></label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>③ 法定代表人</legend>
-        <div class="frow">
-          <label class="f"><span class="lt">法人姓名 <b>*</b></span><input type="text" id="f_legal_person"></label>
-          <label class="f"><span class="lt">法人电话 <b>*</b></span><input type="tel" id="f_legal_person_phone" maxlength="11" placeholder="11 位手机号"></label>
-        </div>
-        <div class="frow">
-          <label class="f"><span class="lt">法人身份证号 <b>*</b></span><input type="text" id="f_legal_idcard_no" maxlength="18" placeholder="18 位（末位 X 自动大写）"></label>
-          <label class="f"><span class="lt">身份证有效期限 <b>*</b></span><input type="text" id="f_legal_idcard_valid" placeholder="如 2030-06-30"></label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>④ 证照上传（手机可直接拍照）</legend>
-        <div class="uprow">
-          <div class="up" id="up_license"><div class="ph">🏛</div><div class="ut">营业执照 <b style="color:#e74c3c">*</b></div><div class="ur">拍照上传 · 自动识别回填</div><input type="file" accept="image/*" capture="environment" onchange="upl(this,'license')"><div class="done" id="d_license"></div><div id="pv_license"></div></div>
-          <div class="up" id="up_idcard_front"><div class="ph">🪪</div><div class="ut">法人身份证 · 人像面 <b style="color:#e74c3c">*</b></div><div class="ur">拍照上传</div><input type="file" accept="image/*" capture="environment" onchange="upl(this,'idcard_front')"><div class="done" id="d_idcard_front"></div><div id="pv_idcard_front"></div></div>
-        </div>
-        <div class="uprow">
-          <div class="up" id="up_idcard_back"><div class="ph">🪪</div><div class="ut">法人身份证 · 国徽面 <b style="color:#e74c3c">*</b></div><div class="ur">拍照上传</div><input type="file" accept="image/*" capture="environment" onchange="upl(this,'idcard_back')"><div class="done" id="d_idcard_back"></div><div id="pv_idcard_back"></div></div>
-          <div class="up"><div class="ph">ℹ️</div><div class="ut">拍摄提示</div><div class="ur">四角完整 · 光线均匀 · 避免</div><div class="ur">反光遮挡</div></div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>⑤ 实际控制人 <span style="font-size:11px;color:#a5aeb8;font-weight:400">（与法人为同一人时免填）</span></legend>
-        <label class="chk"><input type="checkbox" id="ctrlSame" checked onchange="ctrlToggle()"> 实控人与法定代表人为同一人</label>
-        <div id="ctrlBox" style="display:none">
-          <div class="frow">
-            <label class="f"><span class="lt">实控人姓名</span><input type="text" id="f_controller_name"></label>
-            <label class="f"><span class="lt">实控人电话</span><input type="tel" id="f_controller_phone" maxlength="11"></label>
-          </div>
-          <div class="frow">
-            <label class="f"><span class="lt">实控人身份证号</span><input type="text" id="f_controller_idcard" maxlength="18"></label>
-            <label class="f"><span class="lt">身份证有效期限</span><input type="text" id="f_controller_idcard_valid" placeholder="如 2030-06-30"></label>
-          </div>
-          <div class="uprow">
-            <div class="up" id="up_ctrl_idcard_front"><div class="ph">🪪</div><div class="ut">实控人身份证 · 人像面</div><input type="file" accept="image/*" capture="environment" onchange="upl(this,'ctrl_idcard_front')"><div class="done" id="d_ctrl_idcard_front"></div><div id="pv_ctrl_idcard_front"></div></div>
-            <div class="up" id="up_ctrl_idcard_back"><div class="ph">🪪</div><div class="ut">实控人身份证 · 国徽面</div><input type="file" accept="image/*" capture="environment" onchange="upl(this,'ctrl_idcard_back')"><div class="done" id="d_ctrl_idcard_back"></div><div id="pv_ctrl_idcard_back"></div></div>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>⑥ 贸易背景</legend>
-        <div class="frow">
-          <label class="f"><span class="lt">主营货物品类 <b>*</b></span><input type="text" id="f_main_category" placeholder="如：厄瓜多尔白虾"></label>
-          <label class="f"><span class="lt">进口/收款国别 <b>*</b></span><input type="text" id="f_source_countries" placeholder="如：厄瓜多尔、阿根廷"></label>
-        </div>
-        <div class="frow">
-          <label class="f"><span class="lt">目的港口 <b>*</b></span><input type="text" id="f_dest_port" placeholder="如：盐田、湛江"></label>
-          <label class="f"><span class="lt">预计月垫资金额（万元）</span><input type="number" id="f_monthly_advance" placeholder="如 300"></label>
-        </div>
-        <div class="frow one"><label class="f"><span class="lt">收款银行账户（可后补）</span><input type="text" id="f_bank_account" placeholder="开户行 + 账号"></label></div>
-        <div class="frow one"><label class="f"><span class="lt">补充说明</span><textarea id="f_note" placeholder="贸易模式、合作年限、其他需要说明的情况"></textarea></label></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>⑦ 联系方式</legend>
-        <div class="frow">
-          <label class="f"><span class="lt">联系人 <b>*</b></span><input type="text" id="f_contact_name"></label>
-          <label class="f"><span class="lt">联系人手机号 <b>*</b></span><input type="tel" id="f_contact_phone" maxlength="11"></label>
-        </div>
-      </fieldset>
-
-      <button class="btn" id="submitBtn" onclick="doSubmit()">提交预审申请</button>
-      <div class="hint" style="text-align:center;margin-top:8px">提交即视为同意我方对所填资料进行预审核查 · 资料仅用于融资合作评估</div>
-    </form>
+  <div class="sec-title">二、财务概况（上一年度，万元）</div>
+  <div class="card">
+    <div class="f-row"><label class="f-label">资产总额 <b>*</b></label><input type="number" id="f_last_year_assets" placeholder="如：800"></div>
+    <div class="f-row"><label class="f-label">负债总额 <b>*</b></label><input type="number" id="f_last_year_liabilities" placeholder="如：300"></div>
+    <div class="f-row"><label class="f-label">营业收入 <b>*</b></label><input type="number" id="f_last_year_revenue" placeholder="如：2000"></div>
+    <div class="f-row"><label class="f-label">年进口规模</label><input type="text" id="f_annual_import" placeholder="如：1000-3000 万（选填）"></div>
   </div>
 
-  <div class="ok-panel" id="okPanel">
-    <div class="big">✅</div>
+  <div class="sec-title">三、法人信息</div>
+  <div class="up-grid">
+    <div class="up" id="up_idcard_front" onclick="document.getElementById('in_idcard_front').click()">
+      <div id="pv_idcard_front"></div>
+      <div id="ph_idcard_front"><div class="up-icon">🪪</div><div class="up-name">身份证人像面</div><div class="up-sub">拍照上传 <b style="color:#e74c3c">*</b></div></div>
+      <div class="up-redo" id="rd_idcard_front" style="display:none">重拍</div>
+      <input type="file" id="in_idcard_front" accept="image/*" capture="environment" onchange="upl(this,'idcard_front')" onclick="event.stopPropagation()">
+    </div>
+    <div class="up" id="up_idcard_back" onclick="document.getElementById('in_idcard_back').click()">
+      <div id="pv_idcard_back"></div>
+      <div id="ph_idcard_back"><div class="up-icon">🪪</div><div class="up-name">身份证国徽面</div><div class="up-sub">拍照上传 <b style="color:#e74c3c">*</b></div></div>
+      <div class="up-redo" id="rd_idcard_back" style="display:none">重拍</div>
+      <input type="file" id="in_idcard_back" accept="image/*" capture="environment" onchange="upl(this,'idcard_back')" onclick="event.stopPropagation()">
+    </div>
+  </div>
+  <div class="card">
+    <div class="f-row"><label class="f-label">法人姓名 <b>*</b></label><input type="text" id="f_legal_person" placeholder="与身份证一致"></div>
+    <div class="f-row"><label class="f-label">法人身份证号 <b>*</b></label><input type="text" id="f_legal_idcard_no" maxlength="18" placeholder="18 位"></div>
+    <div class="f-row"><label class="f-label">有效期限 <b>*</b></label><input type="text" id="f_legal_idcard_valid" placeholder="如 2018.01.01-2038.01.01"></div>
+    <div class="f-row"><label class="f-label">法人电话 <b>*</b></label><input type="tel" id="f_legal_person_phone" maxlength="11" placeholder="11 位手机号"></div>
+  </div>
+
+  <div class="sec-title">四、实控人信息</div>
+  <div class="pick2 same-pick" style="margin-bottom:10px">
+    <div class="p2 p2-on" id="cs_1" onclick="setCtrlSame(true)">与法人相同</div>
+    <div class="p2" id="cs_0" onclick="setCtrlSame(false)">与法人不同</div>
+  </div>
+  <div class="same-card" id="sameCard">
+    <b>实控人与法人同一人</b><br>
+    <span id="sameDetail">姓名 — · 证号 —</span>
+  </div>
+  <div id="ctrlBlock" style="display:none">
+    <div class="up-grid">
+      <div class="up" id="up_ctrl_idcard_front" onclick="document.getElementById('in_ctrl_idcard_front').click()">
+        <div id="pv_ctrl_idcard_front"></div>
+        <div id="ph_ctrl_idcard_front"><div class="up-icon">🪪</div><div class="up-name">实控人人像面</div><div class="up-sub">拍照上传</div></div>
+        <div class="up-redo" id="rd_ctrl_idcard_front" style="display:none">重拍</div>
+        <input type="file" id="in_ctrl_idcard_front" accept="image/*" capture="environment" onchange="upl(this,'ctrl_idcard_front')" onclick="event.stopPropagation()">
+      </div>
+      <div class="up" id="up_ctrl_idcard_back" onclick="document.getElementById('in_ctrl_idcard_back').click()">
+        <div id="pv_ctrl_idcard_back"></div>
+        <div id="ph_ctrl_idcard_back"><div class="up-icon">🪪</div><div class="up-name">实控人国徽面</div><div class="up-sub">拍照上传</div></div>
+        <div class="up-redo" id="rd_ctrl_idcard_back" style="display:none">重拍</div>
+        <input type="file" id="in_ctrl_idcard_back" accept="image/*" capture="environment" onchange="upl(this,'ctrl_idcard_back')" onclick="event.stopPropagation()">
+      </div>
+    </div>
+    <div class="card">
+      <div class="f-row"><label class="f-label">实控人姓名 <b>*</b></label><input type="text" id="f_controller_name" placeholder="与身份证一致"></div>
+      <div class="f-row"><label class="f-label">实控人身份证号 <b>*</b></label><input type="text" id="f_controller_idcard" maxlength="18" placeholder="18 位"></div>
+      <div class="f-row"><label class="f-label">有效期限 <b>*</b></label><input type="text" id="f_controller_idcard_valid" placeholder="如 2018.01.01-2038.01.01"></div>
+      <div class="f-row"><label class="f-label">实控人电话</label><input type="tel" id="f_controller_phone" maxlength="11" placeholder="选填"></div>
+    </div>
+  </div>
+
+  <div class="sec-title">五、业务与结算</div>
+  <div class="card">
+    <div class="f-row"><label class="f-label">货物品类 <b>*</b></label><input type="text" id="f_main_category" placeholder="如：进口冻虾"></div>
+    <div class="f-row"><label class="f-label">进口/收款国别 <b>*</b></label><input type="text" id="f_source_countries" placeholder="如：厄瓜多尔、阿根廷"></div>
+    <div class="f-row"><label class="f-label">目的港口 <b>*</b></label><input type="text" id="f_dest_port" placeholder="如：盐田港"></div>
+    <div class="f-row"><label class="f-label">月垫资需求</label><input type="text" id="f_monthly_advance" placeholder="如：100-500 万（选填）"></div>
+    <div class="f-row"><label class="f-label">公司银行账号及开户行（选填）</label><textarea id="f_bank_account" maxlength="120" placeholder="如：平安银行深圳分行 6222……（开户行+账号）"></textarea></div>
+  </div>
+
+  <div class="sec-title">六、联系方式</div>
+  <div class="card">
+    <div class="f-row"><label class="f-label">联系人 <b>*</b></label><input type="text" id="f_contact_name" placeholder="姓名"></div>
+    <div class="f-row"><label class="f-label">手机号 <b>*</b></label><input type="tel" id="f_contact_phone" maxlength="11" placeholder="11 位手机号"></div>
+    <div class="f-row"><label class="f-label">备注</label><input type="text" id="f_note" placeholder="补充说明（选填）"></div>
+  </div>
+
+  <div class="err" id="errBox"></div>
+  <button class="btn-submit" id="submitBtn" onclick="doSubmit()">提交预审申请</button>
+  <button class="btn-query" onclick="toggleStatus()">查询预审进度</button>
+
+  <div class="card" id="statusCard" style="display:none;margin-top:12px">
+    <div class="f-row"><label class="f-label">预审编号</label><input type="text" id="stNo" placeholder="PQ-XXXXXXXX-XXX" style="text-transform:uppercase"></div>
+    <button class="btn-query" style="margin-top:0" onclick="queryStatus()">查询</button>
+    <div class="st-area" id="stRes"></div>
+  </div>
+
+  <div class="ok-panel" id="okPanel" style="display:none">
+    <div style="font-size:34px">✅</div>
     <div style="font-size:16px;font-weight:800;color:#0a1628;margin-top:6px">预审申请已提交</div>
-    <div class="pq" id="okPq">PQ-00000000-000</div>
+    <div class="pq" id="okPq"></div>
     <p id="okCompany"></p>
-    <p>编号即查询凭据，请<b>截图保存</b>。也可在本页下方「查进度」随时查询。</p>
-    <button class="btn ghost" onclick="toStatus()">立即查进度</button>
+    <p>编号即查询凭据，请<b>截图保存</b></p>
   </div>
-
-  <div class="card" id="statusCard">
-    <h2><span class="no">STATUS</span>查询预审进度</h2>
-    <div class="desc">输入提交成功后获得的预审编号（PQ-XXXXXXXX-XXX）</div>
-    <div class="frow">
-      <input type="text" id="stNo" placeholder="PQ-20261223-001" style="text-transform:uppercase">
-      <button class="btn ghost" style="padding:10px" onclick="queryStatus()">查进度</button>
-    </div>
-    <div class="st-res" id="stRes"></div>
-  </div>
-
 </div>
 
 <div class="share-bar"><button onclick="copyLink()">⤴ 复制链接 · 转发朋友圈</button></div>
@@ -246,6 +234,8 @@ textarea{resize:vertical;min-height:56px}
 "use strict";
 var API = "https://yx.efsupplychain.com";
 var tokens = {license:"", idcard_front:"", idcard_back:"", ctrl_idcard_front:"", ctrl_idcard_back:""};
+var venueType = "";
+var ctrlSame = true;
 
 function $(id){ return document.getElementById(id); }
 function toast(msg, ms){
@@ -258,6 +248,34 @@ function showErr(msg){
   setTimeout(function(){ e.style.display = "none"; }, 6000);
 }
 function v(id){ var el = $(id); return el ? String(el.value || "").trim() : ""; }
+function setVenue(vt){
+  venueType = vt;
+  $("v_租赁").className = "p2" + (vt === "租赁" ? " p2-on" : "");
+  $("v_自有").className = "p2" + (vt === "自有" ? " p2-on" : "");
+}
+function setCtrlSame(same){
+  ctrlSame = same;
+  $("cs_1").className = "p2" + (same ? " p2-on" : "");
+  $("cs_0").className = "p2" + (!same ? " p2-on" : "");
+  $("ctrlBlock").style.display = same ? "none" : "block";
+  $("sameCard").style.display = same ? "block" : "none";
+  if (same) {
+    ["controller_name","controller_idcard","controller_idcard_valid","controller_phone"].forEach(function(k){ $("f_" + k).value = ""; });
+    tokens.ctrl_idcard_front = ""; tokens.ctrl_idcard_back = "";
+    ["ctrl_idcard_front","ctrl_idcard_back"].forEach(function(k){
+      $("up_" + k).classList.remove("ok");
+      $("d_" + k) && ($("d_" + k).textContent = "");
+      $("pv_" + k).innerHTML = "";
+      $("rd_" + k).style.display = "none";
+      $("ph_" + k).style.display = "block";
+    });
+  } else {
+    syncSameDetail();
+  }
+}
+function syncSameDetail(){
+  $("sameDetail").textContent = "姓名 " + (v("f_legal_person") || "—") + " · 证号 " + (v("f_legal_idcard_no") || "—");
+}
 function copyText(s, done){
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(s).then(done).catch(function(){ fb(s, done); });
@@ -272,26 +290,22 @@ function copyText(s, done){
 }
 function copyLink(){ copyText(location.href.split("#")[0], function(){ toast("链接已复制：打开朋友圈，长按输入框粘贴发布"); }); }
 
-function readFileB64(file, cb, fail){
-  if (file.size > 6 * 1024 * 1024) { fail("图片超过 6MB，请压缩后重试"); return; }
-  var r = new FileReader();
-  r.onload = function(){
-    var s = String(r.result);
-    cb(s.replace(/^data:[^;]+;base64,/, ""));
-  };
-  r.onerror = function(){ fail("读取图片失败"); };
-  r.readAsDataURL(file);
-}
-
 function api(path, body){
   return fetch(API + path, {
     method: body ? "POST" : "GET",
     headers: {"Content-Type": "application/json"},
     body: body ? JSON.stringify(body) : undefined
   }).then(function(r){ return r.json(); }).then(function(j){
-    // 服务端成功响应为 {ok, data:{...}} 信封；错误为 {ok:false, message} —— 统一解包
     return (j && typeof j.data === "object" && j.data !== null) ? j.data : j;
   });
+}
+
+function readFileB64(file, cb, fail){
+  if (file.size > 6 * 1024 * 1024) { fail("图片超过 6MB，请压缩后重试"); return; }
+  var r = new FileReader();
+  r.onload = function(){ cb(String(r.result).replace(/^data:[^;]+;base64,/, "")); };
+  r.onerror = function(){ fail("读取图片失败"); };
+  r.readAsDataURL(file);
 }
 
 function upl(input, kind){
@@ -305,28 +319,29 @@ function upl(input, kind){
       if (!d || !d.ok) { toast((d && d.message) || "上传失败，请重试"); return; }
       tokens[kind] = d.token;
       box.classList.add("ok");
-      $("d_" + kind).textContent = "✓ 已上传";
+      $("ph_" + kind).style.display = "none";
       $("pv_" + kind).innerHTML = '<img src="' + API + d.url + '?t=' + Date.now() + '" alt="">';
-      if (kind === "license") licenseOcr(d.token, box);
+      $("rd_" + kind).style.display = "block";
+      if (kind === "license") licenseOcr(d.token);
+      if (kind === "idcard_front" || kind === "idcard_back") toast("已上传，请在下方核对补充证件信息", 2200);
     }).catch(function(){ box.style.opacity = ""; toast("网络异常，上传失败，请重试"); });
   }, function(m){ toast(m); });
   input.value = "";
 }
 
-function licenseOcr(token, box){
+function licenseOcr(token){
   api("/api/public/prequal/bizlicense-ocr", { token: token }).then(function(d){
-    box.style.opacity = "";
-    if (!d || !d.ok) { toast((d && d.message) || "识别失败，请手动填写企业信息"); return; }
+    if (!d || !d.ok) { toast((d && d.message) || "识别失败，请手动填写企业信息", 3000); return; }
     var f = d.fields || {};
-    ["company_name","credit_code","legal_person","reg_address","founded_date"].forEach(function(k){
-      if (f[k]) { var el = $("f_" + k); if (el && !el.value) el.value = f[k]; }
-    });
+    var keys = ["company_name","credit_code","legal_person","reg_address","founded_date"];
     var hit = 0;
-    ["company_name","credit_code","legal_person","reg_address","founded_date"].forEach(function(k){ if (f[k]) hit++; });
-    toast(hit > 0 ? "已识别 " + hit + " 项，请核对" : "未识别出内容，请手动填写", 3000);
+    keys.forEach(function(k){
+      if (f[k]) { var el = $("f_" + k); if (el && !el.value) { el.value = f[k]; hit++; } }
+    });
+    toast(hit > 0 ? "已自动识别 " + hit + " 项企业信息，请核对" : "未识别出内容，请手动填写", 3000);
     if (f.credit_code) dupCheck(f.credit_code.toUpperCase());
-    box.style.opacity = "";
-  }).catch(function(){ box.style.opacity = ""; });
+    syncSameDetail();
+  }).catch(function(){});
 }
 
 function dupCheck(cc){
@@ -339,41 +354,28 @@ function dupCheck(cc){
   }).catch(function(){});
 }
 
-function ctrlToggle(){
-  var same = $("ctrlSame").checked;
-  $("ctrlBox").style.display = same ? "none" : "block";
-  if (same) {
-    ["controller_name","controller_idcard","controller_idcard_valid","controller_phone"].forEach(function(k){ $("f_" + k).value = ""; });
-    tokens.ctrl_idcard_front = ""; tokens.ctrl_idcard_back = "";
-  }
-}
-
-function fieldList(){
-  return ["company_name","credit_code","reg_address","industry_type","venue_type","staff_count",
-    "founded_date","last_year_assets","last_year_liabilities","last_year_revenue","annual_import",
-    "legal_person","legal_person_phone","legal_idcard_no","legal_idcard_valid",
-    "controller_name","controller_idcard","controller_idcard_valid","controller_phone",
-    "main_category","source_countries","dest_port","monthly_advance","bank_account",
-    "contact_name","contact_phone","note"];
-}
-
 function doSubmit(){
   var b = {};
-  fieldList().forEach(function(k){ b[k] = v("f_" + k); });
+  ["company_name","credit_code","reg_address","industry_type","venue_type","staff_count",
+   "founded_date","last_year_assets","last_year_liabilities","last_year_revenue","annual_import",
+   "legal_person","legal_person_phone","legal_idcard_no","legal_idcard_valid",
+   "controller_name","controller_idcard","controller_idcard_valid","controller_phone",
+   "main_category","source_countries","dest_port","monthly_advance","bank_account",
+   "contact_name","contact_phone","note"].forEach(function(k){ b[k] = v("f_" + k); });
+  b.venue_type = venueType;
   b.credit_code = b.credit_code.toUpperCase();
   b.legal_idcard_no = b.legal_idcard_no.toUpperCase();
   b.controller_idcard = b.controller_idcard.toUpperCase();
-  var same = $("ctrlSame").checked;
-  if (same) { b.controller_name = ""; b.controller_idcard = ""; b.controller_idcard_valid = ""; b.controller_phone = ""; }
+  if (ctrlSame) { b.controller_name = ""; b.controller_idcard = ""; b.controller_idcard_valid = ""; b.controller_phone = ""; }
   b.uploads = {
     license: tokens.license,
     idcard_front: tokens.idcard_front,
     idcard_back: tokens.idcard_back,
-    ctrl_idcard_front: same ? "" : (tokens.ctrl_idcard_front || ""),
-    ctrl_idcard_back: same ? "" : (tokens.ctrl_idcard_back || "")
+    ctrl_idcard_front: ctrlSame ? "" : (tokens.ctrl_idcard_front || ""),
+    ctrl_idcard_back: ctrlSame ? "" : (tokens.ctrl_idcard_back || "")
   };
 
-  if (!b.company_name) return showErr("请填写企业名称");
+  if (!b.company_name) return showErr("请填写公司名称（可先上传营业执照自动识别）");
   if (!/^[0-9A-Z]{18}$/.test(b.credit_code)) return showErr("统一社会信用代码应为 18 位数字或字母");
   if (!b.founded_date) return showErr("请选择成立日期");
   var fd = new Date(b.founded_date + "T00:00:00");
@@ -381,13 +383,13 @@ function doSubmit(){
   if (!b.industry_type) return showErr("请填写行业类型");
   if (b.venue_type !== "租赁" && b.venue_type !== "自有") return showErr("请选择经营场地类型");
   if (!b.last_year_assets || !b.last_year_liabilities || !b.last_year_revenue) return showErr("请填写上一年度财务三项");
+  if (!tokens.license) return showErr("请上传营业执照副本照片");
   if (!b.legal_person) return showErr("请填写法人姓名");
-  if (!/^1\d{10}$/.test(b.legal_person_phone)) return showErr("法人电话格式不正确");
+  if (!tokens.idcard_front || !tokens.idcard_back) return showErr("请上传法人身份证人像面和国徽面");
   if (!/^\d{17}[\dXx]$/.test(b.legal_idcard_no)) return showErr("法人身份证号格式不正确");
   if (!b.legal_idcard_valid) return showErr("请填写法人身份证有效期限");
-  if (!tokens.license) return showErr("请上传营业执照");
-  if (!tokens.idcard_front || !tokens.idcard_back) return showErr("请上传法人身份证人像面和国徽面");
-  if (!same) {
+  if (!/^1\d{10}$/.test(b.legal_person_phone)) return showErr("法人电话格式不正确");
+  if (!ctrlSame) {
     if (!tokens.ctrl_idcard_front || !tokens.ctrl_idcard_back) return showErr("实控人与法人不同时，请上传实控人身份证两面");
     if (!b.controller_name) return showErr("请填写实控人姓名");
     if (!/^\d{17}[\dXx]$/.test(b.controller_idcard)) return showErr("实控人身份证号格式不正确");
@@ -400,42 +402,46 @@ function doSubmit(){
   if (!/^1\d{10}$/.test(b.contact_phone)) return showErr("联系人手机号格式不正确");
 
   var btn = $("submitBtn");
-  btn.disabled = true; btn.textContent = "提交中…";
+  btn.disabled = true; btn.className = "btn-submit dis"; btn.textContent = "提交中…";
   api("/api/public/prequal/submit", b).then(function(d){
-    btn.disabled = false; btn.textContent = "提交预审申请";
+    btn.disabled = false; btn.className = "btn-submit"; btn.textContent = "提交预审申请";
     if (!d || !d.ok) { showErr((d && d.message) || "提交失败，请稍后重试"); return; }
-    $("applyCard").style.display = "none";
-    $("okPanel").style.display = "block";
+    $("applyWrap") && ($("applyWrap").style.display = "none");
+    var panel = $("okPanel");
+    panel.style.display = "block";
     $("okPq").textContent = d.pq_no;
-    $("okCompany").textContent = b.company_name + (d.message ? '<br><span style="font-size:12.5px;color:#0f6b46">' + d.message + '</span>' : '');
-    $("stNo").value = d.pq_no;
-    $("okPanel").scrollIntoView({behavior:"smooth"});
+    $("okCompany").innerHTML = b.company_name + (d.message ? '<br><span style="font-size:12.5px;color:#0f6b46">' + d.message + '</span>' : '');
+    panel.scrollIntoView({behavior:"smooth"});
     copyText(d.pq_no, function(){ toast("预审编号已复制", 2000); });
   }).catch(function(){
-    btn.disabled = false; btn.textContent = "提交预审申请";
+    btn.disabled = false; btn.className = "btn-submit"; btn.textContent = "提交预审申请";
     showErr("网络异常，提交失败，请检查网络后重试");
   });
 }
 
-function toStatus(){ $("statusCard").scrollIntoView({behavior:"smooth"}); queryStatus(); }
-
+function toggleStatus(){
+  var c = $("statusCard");
+  c.style.display = c.style.display === "none" ? "block" : "none";
+  if (c.style.display === "block") c.scrollIntoView({behavior:"smooth"});
+}
 function queryStatus(){
   var no = v("stNo").toUpperCase();
   var box = $("stRes");
   if (!/^PQ-\d{8}-\d{3}$/.test(no)) { box.style.display = "block"; box.innerHTML = '<div class="meta">编号格式不正确，应为 PQ-XXXXXXXX-XXX</div>'; return; }
   box.style.display = "block";
   box.innerHTML = '<div class="meta">查询中…</div>';
-  api("/api/public/prequal/status?pq_no=" + encodeURIComponent(no))
-    .then(function(d){
-      if (!d || !d.ok) { box.innerHTML = '<div class="meta">' + ((d && d.message) || "未查询到") + '</div>'; return; }
-      var labels = { pending: "待初审", passed: "初审通过", need_more: "需补充材料", rejected: "未通过" };
-      var cls = d.status || "pending";
-      var html = '<div class="st ' + cls + '">' + (d.status_label || labels[cls] || d.status) + '</div>' +
-        '<div class="meta">企业：' + (d.company_name || "—") + '<br>提交时间：' + (d.created_at || "—") + '　审核时间：' + (d.reviewed_at || "—") +
-        (d.review_note ? '<br>审核意见：' + d.review_note : '') + '</div>';
-      box.innerHTML = html;
-    }).catch(function(){ box.innerHTML = '<div class="meta">网络异常，请稍后重试</div>'; });
+  api("/api/public/prequal/status?pq_no=" + encodeURIComponent(no)).then(function(d){
+    if (!d || !d.ok) { box.innerHTML = '<div class="meta">' + ((d && d.message) || "未查询到") + '</div>'; return; }
+    box.innerHTML = '<div class="st ' + (d.status || "pending") + '">' + (d.status_label || d.status) + '</div>' +
+      '<div class="meta">企业：' + (d.company_name || "—") + '<br>提交时间：' + (d.created_at || "—") + '　审核时间：' + (d.reviewed_at || "—") +
+      (d.review_note ? '<br>审核意见：' + d.review_note : '') + '</div>';
+  }).catch(function(){ box.innerHTML = '<div class="meta">网络异常，请稍后重试</div>'; });
 }
+
+// 法人信息变化时同步「与法人相同」展示
+["f_legal_person","f_legal_idcard_no","f_legal_idcard_valid"].forEach(function(k){
+  $(k).addEventListener("change", function(){ if (ctrlSame) syncSameDetail(); });
+});
 </script>
 </body>
 </html>
