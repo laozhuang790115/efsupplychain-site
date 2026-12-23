@@ -323,7 +323,9 @@ function upl(input, kind){
       $("pv_" + kind).innerHTML = '<img src="' + API + d.url + '?t=' + Date.now() + '" alt="">';
       $("rd_" + kind).style.display = "block";
       if (kind === "license") licenseOcr(d.token);
-      if (kind === "idcard_front" || kind === "idcard_back") toast("已上传，请在下方核对补充证件信息", 2200);
+      if (kind === "idcard_front") idcardOcr(d.token, "legal");
+      if (kind === "ctrl_idcard_front") idcardOcr(d.token, "ctrl");
+      if (kind === "idcard_back" || kind === "ctrl_idcard_back") toast("已上传，请在下方核对补充有效期限", 2200);
     }).catch(function(){ box.style.opacity = ""; toast("网络异常，上传失败，请重试"); });
   }, function(m){ toast(m); });
   input.value = "";
@@ -341,6 +343,24 @@ function licenseOcr(token){
     toast(hit > 0 ? "已自动识别 " + hit + " 项企业信息，请核对" : "未识别出内容，请手动填写", 3000);
     if (f.credit_code) dupCheck(f.credit_code.toUpperCase());
     syncSameDetail();
+  }).catch(function(){});
+}
+
+function idcardOcr(token, who){
+  api("/api/public/prequal/idcard-ocr", { token: token }).then(function(d){
+    if (!d || !d.ok) return;   // 识别失败静默：用户直接手填
+    var f = d.fields || {};
+    var hit = 0;
+    if (who === "legal") {
+      if (f.name && !$("f_legal_person").value) { $("f_legal_person").value = f.name; hit++; }
+      if (f.id_no && !$("f_legal_idcard_no").value) { $("f_legal_idcard_no").value = f.id_no.toUpperCase(); hit++; }
+      if (hit) toast("✓ 已自动识别法人证件信息，请核对", 2800);
+    } else {
+      if (f.name && !$("f_controller_name").value) { $("f_controller_name").value = f.name; hit++; }
+      if (f.id_no && !$("f_controller_idcard").value) { $("f_controller_idcard").value = f.id_no.toUpperCase(); hit++; }
+      if (hit) toast("✓ 已自动识别实控人证件信息，请核对", 2800);
+    }
+    if (hit) syncSameDetail();
   }).catch(function(){});
 }
 
