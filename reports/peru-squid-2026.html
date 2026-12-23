@@ -479,5 +479,38 @@
   </footer>
 
 </div>
+<style>
+  .lz-share-bar{position:fixed;left:14px;bottom:16px;z-index:9999}
+  .lz-share-bar button{border:none;background:#96681c;color:#fff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .lz-share-bar button:active{opacity:.85}
+  .lz-share-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;background:rgba(28,28,26,.92);color:#fff;font-size:13px;line-height:1.5;padding:10px 16px;border-radius:8px;z-index:9999;display:none;max-width:82vw;text-align:center;font-family:inherit}
+</style>
+<div class="lz-share-bar"><button onclick="lzCopyLink()">⤴ 复制链接 · 转发朋友圈</button></div>
+<div class="lz-share-toast" id="lz-share-toast"></div>
+<script>
+function lzCopyLink(){
+  var url = location.href.split('#')[0];
+  var done = function(){
+    var t = document.getElementById('lz-share-toast');
+    t.textContent = '链接已复制：打开微信朋友圈，长按输入框粘贴发布';
+    t.style.display = 'block';
+    setTimeout(function(){ t.style.display = 'none'; }, 2800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(function(){ lzCopyFallback(url, done); });
+  } else { lzCopyFallback(url, done); }
+}
+function lzCopyFallback(url, done){
+  var ta = document.createElement('textarea');
+  ta.value = url;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try { document.execCommand('copy'); done(); }
+  catch (e) { window.prompt('长按复制链接', url); }
+  document.body.removeChild(ta);
+}
+</script>
+
 </body>
 </html>
