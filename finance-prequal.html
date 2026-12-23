@@ -234,6 +234,7 @@ textarea{resize:vertical;min-height:56px}
 "use strict";
 var API = "https://yx.efsupplychain.com";
 var tokens = {license:"", idcard_front:"", idcard_back:"", ctrl_idcard_front:"", ctrl_idcard_back:""};
+var lastUrl = {};   // 各证件临时图 URL（OCR 方向写回后刷新预览用）
 var venueType = "";
 var ctrlSame = true;
 
@@ -308,6 +309,11 @@ function readFileB64(file, cb, fail){
   r.readAsDataURL(file);
 }
 
+function refreshPv(kind, url){
+  if (!url) return;
+  $("pv_" + kind).innerHTML = '<img src="' + API + url + '&t=' + Date.now() + '" alt="">';
+}
+
 function upl(input, kind){
   var file = input.files && input.files[0];
   if (!file) return;
@@ -318,20 +324,21 @@ function upl(input, kind){
       box.style.opacity = "";
       if (!d || !d.ok) { toast((d && d.message) || "上传失败，请重试"); return; }
       tokens[kind] = d.token;
+      lastUrl[kind] = d.url;
       box.classList.add("ok");
       $("ph_" + kind).style.display = "none";
-      $("pv_" + kind).innerHTML = '<img src="' + API + d.url + '&t=' + Date.now() + '" alt="">';
+      refreshPv(kind, d.url);
       $("rd_" + kind).style.display = "block";
-      if (kind === "license") licenseOcr(d.token);
-      if (kind === "idcard_front") idcardOcr(d.token, "legal");
-      if (kind === "ctrl_idcard_front") idcardOcr(d.token, "ctrl");
+      if (kind === "license") licenseOcr(d.token, kind, d.url);
+      if (kind === "idcard_front") idcardOcr(d.token, "legal", kind, d.url);
+      if (kind === "ctrl_idcard_front") idcardOcr(d.token, "ctrl", kind, d.url);
       if (kind === "idcard_back" || kind === "ctrl_idcard_back") toast("已上传，请在下方核对补充有效期限", 2200);
     }).catch(function(){ box.style.opacity = ""; toast("网络异常，上传失败，请重试"); });
   }, function(m){ toast(m); });
   input.value = "";
 }
 
-function licenseOcr(token){
+function licenseOcr(token, kind, lastUrl){
   api("/api/public/prequal/bizlicense-ocr", { token: token }).then(function(d){
     if (!d || !d.ok) { toast((d && d.message) || "识别失败，请手动填写企业信息", 3000); return; }
     var f = d.fields || {};
@@ -343,10 +350,11 @@ function licenseOcr(token){
     toast(hit > 0 ? "已自动识别 " + hit + " 项企业信息，请核对" : "未识别出内容，请手动填写", 3000);
     if (f.credit_code) dupCheck(f.credit_code.toUpperCase());
     syncSameDetail();
+    if (d.oriented) refreshPv(kind, lastUrl);   // 方向扫描定准图写回后刷新预览
   }).catch(function(){});
 }
 
-function idcardOcr(token, who){
+function idcardOcr(token, who, kind, lastUrl){
   api("/api/public/prequal/idcard-ocr", { token: token }).then(function(d){
     if (!d || !d.ok) return;   // 识别失败静默：用户直接手填
     var f = d.fields || {};
@@ -361,6 +369,7 @@ function idcardOcr(token, who){
       if (hit) toast("✓ 已自动识别实控人证件信息，请核对", 2800);
     }
     if (hit) syncSameDetail();
+    if (d.oriented) refreshPv(kind, lastUrl);   // 方向扫描定准图写回后刷新预览
   }).catch(function(){});
 }
 
