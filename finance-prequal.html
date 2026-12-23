@@ -407,7 +407,7 @@ function doSubmit(){
     $("applyCard").style.display = "none";
     $("okPanel").style.display = "block";
     $("okPq").textContent = d.pq_no;
-    $("okCompany").textContent = b.company_name;
+    $("okCompany").textContent = b.company_name + (d.message ? '<br><span style="font-size:12.5px;color:#0f6b46">' + d.message + '</span>' : '');
     $("stNo").value = d.pq_no;
     $("okPanel").scrollIntoView({behavior:"smooth"});
     copyText(d.pq_no, function(){ toast("预审编号已复制", 2000); });
