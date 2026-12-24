@@ -245,7 +245,8 @@ function lzCopyFallback(url, done){
 
 <script>
 "use strict";
-var DATA_BASE = "https://www.efsupplychain.com/data/factory-registry/";
+/* 相对路径取数：页面无论从 www、裸域名、Pages 还是本地预览打开都同源可用；跨域嵌入由 nginx /data/ CORS 头兜底 */
+var DATA_BASE = "data/factory-registry/";
 var COMING = [
   {code:"ec", name:"厄瓜多尔", flag:"🇪🇨"},
   {code:"th", name:"泰国", flag:"🇹🇭"},
