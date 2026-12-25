@@ -50,6 +50,18 @@
    "ship": 14,
    "hit": 0,
    "file": "chl.json"
+  },
+  {
+   "code": "ru",
+   "name": "俄罗斯",
+   "flag": "🇷🇺",
+   "snapshot": "2026-12-25",
+   "total": 979,
+   "pp": 244,
+   "cs": 78,
+   "ship": 657,
+   "hit": 0,
+   "file": "ru.json"
   }
  ]
 }
