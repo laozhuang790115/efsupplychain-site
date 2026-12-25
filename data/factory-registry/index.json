@@ -1,1 +1,1 @@
-{"updated":"2026-12-24","countries":[{"code":"pe","name":"秘鲁","flag":"🇵🇪","snapshot":"2026-12-24","total":176,"pp":166,"cs":10,"ship":1,"hit":6,"file":"pe.json","cn":83,"cnWindow":"2025-12 ~ 2026-11"}]}
+{"updated": "2026-12-25", "countries": [{"code": "pe", "name": "秘鲁", "flag": "🇵🇪", "snapshot": "2026-12-24", "total": 176, "pp": 166, "cs": 10, "ship": 1, "hit": 6, "file": "pe.json", "cn": 83, "cnWindow": "2025-12 ~ 2026-11"}, {"code": "ec", "name": "厄瓜多尔", "flag": "🇪🇨", "snapshot": "2026-12-25", "total": 111, "pp": 109, "cs": 2, "ship": 1, "hit": 0, "file": "ec.json"}]}
