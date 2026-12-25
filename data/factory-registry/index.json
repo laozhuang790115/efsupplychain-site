@@ -38,6 +38,18 @@
    "ship": 209,
    "hit": 0,
    "file": "ar.json"
+  },
+  {
+   "code": "cl",
+   "name": "智利",
+   "flag": "🇨🇱",
+   "snapshot": "2026-12-25",
+   "total": 192,
+   "pp": 131,
+   "cs": 47,
+   "ship": 14,
+   "hit": 0,
+   "file": "chl.json"
   }
  ]
 }
