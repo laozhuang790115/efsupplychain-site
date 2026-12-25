@@ -62,6 +62,66 @@
    "ship": 657,
    "hit": 0,
    "file": "ru.json"
+  },
+  {
+   "code": "vn",
+   "name": "越南",
+   "flag": "🇻🇳",
+   "snapshot": "2026-12-25",
+   "total": 703,
+   "pp": 703,
+   "cs": 0,
+   "ship": 0,
+   "hit": 0,
+   "file": "vn.json"
+  },
+  {
+   "code": "th",
+   "name": "泰国",
+   "flag": "🇹🇭",
+   "snapshot": "2026-12-25",
+   "total": 200,
+   "pp": 200,
+   "cs": 0,
+   "ship": 0,
+   "hit": 0,
+   "file": "th.json"
+  },
+  {
+   "code": "id",
+   "name": "印度尼西亚",
+   "flag": "🇮🇩",
+   "snapshot": "2026-12-25",
+   "total": 849,
+   "pp": 846,
+   "cs": 2,
+   "ship": 1,
+   "hit": 0,
+   "file": "id.json"
+  },
+  {
+   "code": "in",
+   "name": "印度",
+   "flag": "🇮🇳",
+   "snapshot": "2026-12-25",
+   "total": 630,
+   "pp": 591,
+   "cs": 39,
+   "ship": 0,
+   "hit": 0,
+   "file": "in.json"
+  },
+  {
+   "code": "my",
+   "name": "马来西亚",
+   "flag": "🇲🇾",
+   "snapshot": "2026-12-25",
+   "total": 107,
+   "pp": 106,
+   "cs": 1,
+   "ship": 0,
+   "hit": 0,
+   "file": "my.json"
   }
  ]
 }
