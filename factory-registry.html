@@ -107,6 +107,9 @@ tbody tr.hit-row:hover{background:#fffbeb}
   .cards{display:block}
   .stats{grid-template-columns:repeat(2,1fr)}
   .hero h1{font-size:24px}
+  /* 手机端取消国家片上浮：快照行会折行，上浮卡片在窄屏/大字号下必然压字 */
+  .countries{margin-top:14px;padding:0 14px}
+  .c-chip{padding:8px 14px;font-size:13px}
 }
 
 /* ===== 说明卡 ===== */
@@ -321,7 +324,7 @@ function renderStats(){
     "<div class='stat'><div class='v'>" + pp + "<span class='u'> 家</span></div><div class='k'>加工厂 / 船载加工</div></div>" +
     "<div class='stat'><div class='v'>" + cs + "<span class='u'> 家</span></div><div class='k'>冷库 / 仓储</div></div>" +
     "<div class='stat hit'><div class='v'>" + cn + "<span class='u'> 家</span></div><div class='k'>对华出口记录" + (win ? "（" + win + "）" : "（近12月）") + "</div></div>";
-  document.getElementById("snap-line").textContent = "数据快照 " + snap + " ｜ 来源：海关总署公开注册信息整理 + 秘鲁海关 SUNAT 出口申报 ｜ 约每月更新";
+  document.getElementById("snap-line").textContent = "数据快照 " + snap + " ｜ 来源：海关总署 + 秘鲁海关 SUNAT ｜ 约每月更新";
 }
 
 function renderTabs(){
