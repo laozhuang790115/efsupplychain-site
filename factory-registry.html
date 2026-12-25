@@ -206,9 +206,9 @@ tbody tr.hit-row:hover{background:#fffbeb}
   </div>
 
   <div class="cta">
-    <div class="t">查到了目标工厂，下一步？<small>把厂号甩给我们，产地直连报价 + 全链路进口服务</small></div>
+    <div class="t">查到了目标工厂，下一步？<small>把厂号发给我们，一起聊聊行情、资质与进口方案</small></div>
     <div class="btns">
-      <a class="b-ask" href="index.html#contact">💬 我要询价</a>
+      <a class="b-ask" href="index.html#contact">💬 我要咨询</a>
       <a class="b-rep" href="reports/peru-squid-2026.html">📄 秘鲁鱿鱼报告</a>
       <a class="b-pre" href="finance-prequal.html">💰 资金预审</a>
     </div>
@@ -378,7 +378,7 @@ function renderResults(){
   document.getElementById("count-line").innerHTML =
     "<span>筛选结果 <b>" + list.length + "</b> / " + state.rows.length + " 家" +
     (state.cnOnly ? " · 仅看有对华出口记录" : "") + (state.sp ? " · 品种「" + esc(state.sp) + "」" : "") + (state.q ? " · 关键词「" + esc(state.q) + "」" : "") + "</span>" +
-    "<span>点击「复制」把厂号发给以鲜询价</span>";
+    "<span>点击「复制」把厂号发给以鲜咨询</span>";
 
   var h = "<table><thead><tr><th>#</th><th>厂号 / 在华注册编号</th><th>企业英文名</th><th>主营品种</th><th>类型</th><th>所在地区</th><th>注册日期</th><th>有效期至</th><th>状态</th><th>对华出口记录</th><th></th></tr></thead><tbody>";
   list.forEach(function(r, i){
