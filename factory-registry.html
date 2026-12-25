@@ -40,8 +40,8 @@ a{text-decoration:none;color:inherit}
 
 /* ===== 国家选择 ===== */
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.countries{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:-26px auto 0;position:relative;z-index:5;padding:0 20px}
-.c-chip{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #e2e8f0;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(10,22,40,.08)}
+.countries{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-26px auto 0;position:relative;z-index:5;padding:0 20px}
+.c-chip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 7px;background:#fff;border:1.5px solid #e2e8f0;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(10,22,40,.08)}
 .c-chip .n{color:#64748b;font-weight:500;font-size:12px}
 .c-chip.on{background:#0a1628;border-color:#0a1628;color:#fff}
 .c-chip.on .n{color:#00d4aa}
@@ -110,8 +110,9 @@ tbody tr.hit-row:hover{background:#fffbeb}
   .stats{grid-template-columns:repeat(2,1fr)}
   .hero h1{font-size:24px}
   /* 手机端取消国家片上浮：快照行会折行，上浮卡片在窄屏/大字号下必然压字 */
-  .countries{margin-top:14px;padding:0 14px}
-  .c-chip{padding:8px 14px;font-size:13px}
+  .countries{margin-top:14px;padding:0 14px;grid-template-columns:repeat(2,1fr)}
+  .c-chip{padding:8px 10px;font-size:13px}
+  .c-chip .n{font-size:11px}
 }
 
 /* ===== 说明卡 ===== */
