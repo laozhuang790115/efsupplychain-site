@@ -559,7 +559,7 @@ function renderProducts(cat) {
           '<div class="price-range">' + p.price + '<em>起订量可议</em></div>' +
           '<div class="stock-tag ' + stockClass + '">' + (p.stock === '充足' ? '✅ ' : '⚠️ ') + p.stock + '</div>' +
         '</div>' +
-        '<button class="btn-inquiry" onclick="event.stopPropagation();openInquiryModal(\'' + p.name + '\')">💬 询价 / 代理咨询</button>' +
+        '<button class="btn-inquiry" onclick="event.stopPropagation();openInquiryModal(\'' + p.name + '\')">💬 品种咨询 / 代理合作</button>' +
       '</div>' +
     '</div>';
   });
@@ -833,7 +833,7 @@ function openInquiryModal(productName) {
 
   mc.innerHTML =
     '<button class="modal-close" onclick="closeInquiryModal()">✕</button>' +
-    '<h3>💬 询价 / 代理咨询</h3>' +
+    '<h3>💬 品种咨询 / 代理合作</h3>' +
     '<div class="modal-sub">填写以下信息，我们将尽快与您联系</div>' +
     '<form id="inquiryForm" onsubmit="submitInquiry(event)">' +
       '<div class="form-group">' +
@@ -858,7 +858,7 @@ function openInquiryModal(productName) {
         '<div class="form-group">' +
           '<label>意向</label>' +
           '<select id="inqIntent">' +
-            '<option value="询价">询价</option>' +
+            '<option value="品种咨询">品种咨询</option>' +
             '<option value="代理合作">代理合作</option>' +
             '<option value="大货采购">大货采购</option>' +
             '<option value="其他咨询">其他咨询</option>' +
