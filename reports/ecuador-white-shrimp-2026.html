@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>厄瓜多尔白对虾产业全景 2026｜品种·产地·规格·养殖·出口·价格</title>
+<style>
+  :root{
+    --bg:#f7f4ee; --ink:#1c1c1a; --ink2:#4a4a45; --ink3:#807e74;
+    --line:#ddd6c7; --line2:#ece5d6; --gold:#96681c; --gold-l:#b98d3e;
+    --blue:#2a5470; --red:#a33a2c; --card:#fffdf9; --soft:#efe8d9;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.68;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:52px 32px 84px}
+
+  /* ---------- hero ---------- */
+  .kicker{font-size:11.5px; letter-spacing:.22em; color:var(--gold); font-weight:600; margin-bottom:16px}
+  h1{
+    font-family:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+    font-size:46px; line-height:1.18; margin:0 0 14px; font-weight:700; letter-spacing:-.01em;
+  }
+  h1 small{display:block; font-size:19px; font-weight:400; color:var(--ink2); letter-spacing:0; margin-top:10px; font-family:inherit}
+  .meta{font-size:12.5px; color:var(--ink3); border-top:1px solid var(--line); padding-top:14px; margin-top:26px}
+  .lede{
+    font-size:16.5px; color:var(--ink2); margin:26px 0 0; max-width:800px;
+    font-family:"Songti SC","Noto Serif SC",Georgia,serif; line-height:1.8;
+  }
+
+  /* ---------- kpi ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:38px}
+  .kpi{background:var(--card); padding:18px 18px 16px}
+  .kpi .v{font-size:26px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums; line-height:1.25}
+  .kpi .v em{font-size:13px; font-weight:500; font-style:normal; color:var(--ink3); margin-left:3px}
+  .kpi .l{font-size:12px; color:var(--ink3); margin-top:7px; line-height:1.5}
+
+  /* ---------- section ---------- */
+  section{margin-top:62px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-bottom:1.5px solid var(--ink); padding-bottom:11px; margin-bottom:24px}
+  .sec-no{font-family:Georgia,serif; font-size:13px; color:var(--gold); letter-spacing:.12em}
+  h2{font-family:"Songti SC","Noto Serif SC",Georgia,serif; font-size:23px; margin:0; font-weight:700}
+  .en{margin-left:auto; font-size:10.5px; color:var(--ink3); letter-spacing:.14em; text-transform:uppercase; white-space:nowrap}
+  h3{font-size:15.5px; margin:34px 0 12px; font-weight:700}
+  p{margin:0 0 14px; font-size:14.8px}
+  .dim{color:var(--ink2)}
+
+  /* ---------- table ---------- */
+  table{width:100%; border-collapse:collapse; font-size:14px; background:var(--card); border:1px solid var(--line); margin:6px 0 8px}
+  th{background:var(--soft); text-align:left; padding:9px 12px; font-weight:600; font-size:12.8px; border-bottom:1px solid var(--line); color:var(--ink2); white-space:nowrap}
+  td{padding:9px 12px; border-bottom:1px solid var(--line2); vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .sub td{background:#faf6ec; font-weight:600}
+  .muted{color:var(--ink3)}
+  .hot{color:var(--red); font-weight:600}
+  .good{color:var(--blue); font-weight:600}
+  caption{caption-side:bottom; text-align:left; font-size:11.5px; color:var(--ink3); padding-top:8px; line-height:1.6}
+
+  /* ---------- bars ---------- */
+  .bars{margin:4px 0 6px}
+  .bar-row{display:grid; grid-template-columns:112px 1fr 92px; gap:12px; align-items:center; padding:6px 0; font-size:13.5px}
+  .bar-name b{font-weight:600}
+  .bar-track{height:16px; background:#e9e2d2; position:relative}
+  .bar-fill{height:100%; background:var(--gold-l)}
+  .bar-fill.top{background:var(--ink)}
+  .bar-val{text-align:right; font-variant-numeric:tabular-nums; color:var(--ink2)}
+
+  /* ---------- callout ---------- */
+  .note{background:#fffdf6; border-left:3px solid var(--gold); padding:16px 20px; margin:18px 0; font-size:14px; color:var(--ink2)}
+  .note b{color:var(--ink)}
+  .warn{background:#fdf6f4; border-left:3px solid var(--red); padding:16px 20px; margin:18px 0; font-size:14px; color:var(--ink2)}
+  .warn b{color:var(--ink)}
+
+  /* ---------- svg chart ---------- */
+  .chart{background:var(--card); border:1px solid var(--line); padding:20px 18px 12px; margin:8px 0}
+  .chart-title{font-size:12.5px; color:var(--ink3); margin-bottom:4px; letter-spacing:.03em}
+
+  /* ---------- misc ---------- */
+  ul{margin:0 0 14px; padding-left:20px; font-size:14.5px; color:var(--ink2)}
+  li{margin-bottom:8px}
+  li b{color:var(--ink)}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:26px}
+  footer{margin-top:70px; border-top:1px solid var(--line); padding-top:22px; font-size:12px; color:var(--ink3); line-height:1.9}
+  footer a{color:var(--ink3); text-decoration:underline; text-decoration-color:#cbc3b0}
+  .src{font-size:11.5px; color:var(--ink3); margin:2px 0 22px}
+
+  @media (max-width:820px){
+    .wrap{padding:34px 20px 60px}
+    h1{font-size:32px}
+    h1 small{font-size:15px}
+    .kpis{grid-template-columns:1fr 1fr}
+    .two{grid-template-columns:1fr; gap:0}
+    .en{display:none}
+    table{font-size:12.6px}
+    th,td{padding:8px 9px}
+    .bar-row{grid-template-columns:86px 1fr 78px; font-size:12.5px}
+    .lede{font-size:15px}
+  }
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none; padding:0}
+    section{page-break-inside:avoid}
+    table,.chart,.note,.warn{page-break-inside:avoid}
+  }
+</style>
+<style>html{scroll-behavior:smooth}.tariff td:first-child{white-space:nowrap}@media (max-width:820px){.wrap th{white-space:normal}}</style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;background:rgba(250,247,240,.96);backdrop-filter:blur(6px);border-bottom:1px solid #e5ded0;padding:10px 24px;font-size:14px;display:flex;justify-content:space-between;align-items:center">
+  <a href="/reports.html" style="color:#8a6d1f;text-decoration:none;font-weight:600">&larr; 返回老庄报告</a>
+  <span style="color:#9b9284">行业研究 · 老庄鲜生 · 2026-12-28</span>
+</div>
+<div class="wrap">
+
+  <div class="kicker">品种研究｜2026</div>
+  <h1><span style="white-space:nowrap">厄瓜多尔白对虾</span>产业全景
+    <small>Penaeus vannamei（南美白对虾 / 凡纳滨对虾 / whiteleg shrimp）</small>
+  </h1>
+
+  <p class="lede">全球最大的对虾出口国，出口的虾约一半运往中国。2026 年，厄瓜多尔的出口量再创纪录，塘口价却跌到 18 年来的最低点；输华准入也在这一年收紧。量在涨、价在跌、门槛在抬高——三件事同时发生在这一个年份里。</p>
+
+  <div class="meta">数据截至 2026 年 12 月 28 日 ｜ 口径：厄瓜多尔央行（BCE）与全国水产养殖商会（CNA）、Shrimp Insights 全球贸易监测（GTT）、中国海关总署、Undercurrent News 周度塘口价</div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="v">141.3<em>万吨</em></div>
+      <div class="l">2026 年 1–10 月出口量<br>同比 +21.6%，已超过 2025 年全年</div>
+    </div>
+    <div class="kpi">
+      <div class="v">49.8<em>%</em></div>
+      <div class="l">中国占厄瓜多尔出口量比重<br>2026 年 1–10 月约 70.4 万吨</div>
+    </div>
+    <div class="kpi">
+      <div class="v">2.60<em>美元/kg</em></div>
+      <div class="l">30/40 规格塘口价<br>2026 年 12 月中旬，开年时为 3.80，为年内新低</div>
+    </div>
+    <div class="kpi">
+      <div class="v">3.5<em>%</em></div>
+      <div class="l">中厄自贸协定项下进口关税<br>2025 年为 4%，每年降 0.5 个百分点</div>
+    </div>
+  </div>
+
+  <!-- ================= 01 品种 ================= -->
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><h2>品种：一个物种，三个产地</h2><span class="en">Species</span></div>
+
+    <table>
+      <tr><th style="width:20%">项目</th><th>内容</th></tr>
+      <tr><td><b>学名</b></td><td><i>Penaeus vannamei</i>（Boone, 1931）；1997–2023 年间多写作 <i>Litopenaeus vannamei</i></td></tr>
+      <tr><td><b>分类</b></td><td>十足目 · 对虾科（Penaeidae）· 对虾属 <i>Penaeus</i>（滨对虾亚属 <i>Litopenaeus</i>）</td></tr>
+      <tr><td><b>中文名</b></td><td>凡纳滨对虾（规范名称）；行业通称南美白对虾、白虾，按产地称厄瓜多尔白虾</td></tr>
+      <tr><td><b>其他叫法</b></td><td>英文名 whiteleg shrimp、Pacific white shrimp；西班牙语称 camarón</td></tr>
+      <tr><td><b>体型</b></td><td>最大体长约 23 厘米；商业规格按每公斤尾数分档，带头带壳单只多在 7–50 克</td></tr>
+      <tr><td><b>习性</b></td><td>广盐性，盐度 0–40‰ 均可生长，最适 15–25‰；可在 15–38℃ 的水温中生长，最适 22–35℃</td></tr>
+      <tr><td><b>原产分布</b></td><td>东太平洋沿岸，北起墨西哥索诺拉州，南至秘鲁北部</td></tr>
+      <tr><td><b>养殖</b></td><td>人工养殖始于 1973 年的美国佛罗里达州；亚洲在 21 世纪初引进。2017 年已占全球养殖虾产量约 80%</td></tr>
+    </table>
+    <p class="src">物种信息来自公开的物种资料（Wikipedia: Whiteleg shrimp）。</p>
+
+    <p class="dim">这个物种的特点决定了产业形态：长得快、耐低盐、适应性强，从投苗到出塘只要 3–4 个月。它没有捕捞配额，也不受捕捞季节限制——价格合适，几个月内供应就能上来；价格太低，养殖户也可以停投。2026 年年底出现的「缩减投苗」，正是这个机制在起作用。</p>
+
+    <h3>同一种虾，三个产地</h3>
+    <table>
+      <tr><th style="width:18%"></th><th>厄瓜多尔白虾</th><th>印度白虾</th><th>国产白虾</th></tr>
+      <tr><td><b>学名</b></td><td colspan="3"><i>Penaeus vannamei</i>（同一个物种）</td></tr>
+      <tr><td><b>养殖方式</b></td><td>沿海土塘，放养密度 8–20 尾/平方米</td><td>以小面积池塘、较高密度养殖为主</td><td>土塘、小棚、工厂化等多种方式并存</td></tr>
+      <tr><td><b>主要形态</b></td><td>以带头带壳整虾出口中国，分半单冻、盐冻、块冻</td><td>以去头带壳为主</td><td>以活虾、冰鲜进入餐饮和农贸市场</td></tr>
+      <tr><td><b>2026 年价格参照</b></td><td>30/40 规格 12 月中旬塘口价 2.60 美元/kg</td><td>1–8 月中国自印度进口均价 5.40 美元/kg，比自厄瓜多尔进口高约 17%</td><td>12 月中旬主产区 60 头虾塘头价周跌 2–4 元/kg</td></tr>
+      <tr><td><b>供应节奏</b></td><td>全年养殖、全年出货</td><td>受季风影响，分造次养殖</td><td>南方一年多茬，北方集中在秋冬出塘</td></tr>
+    </table>
+    <p class="src">注：三者是同一个物种，价差来自养殖方式、规格结构和产品形态，而不是品质高低。价格数据见本文第 06 节。</p>
+
+    <div class="note">
+      <b>为什么厄瓜多尔虾价格低？</b> 放养密度只有每平方米 8–20 尾，单产不高，但规模化、一体化程度高。据 Kontali 估计，厄瓜多尔 60%–70% 的养殖产量来自纵向一体化企业，育苗、饲料、养殖、加工和出口在同一家公司内部完成。低密度换来较少的发病和更大的规格，一体化摊薄了成本。2026 年供给过剩，又把价格进一步压到了 18 年来的最低点。
+    </div>
+  </section>
+
+  <!-- ================= 02 产地 ================= -->
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><h2>产地：五个省养殖，一个城市发货</h2><span class="en">Grounds</span></div>
+
+    <p>厄瓜多尔的虾塘分布在西部沿海的五个省。瓜亚斯省（Guayas）一省就占了养殖面积的三分之二，加上南边的埃尔奥罗省（El Oro），合计超过八成。加工和出口更为集中：Santa Priscila、Songa、Omarsa、Expalsa 四大出口商的总部都在瓜亚基尔—杜兰都会区，合计约占全国出口量的 42%。</p>
+
+    <h3>分省养殖面积（公顷）</h3>
+    <div class="bars">
+      <div class="bar-row"><div class="bar-name"><b>瓜亚斯</b><br><span class="muted">Guayas</span></div><div class="bar-track"><div class="bar-fill top" style="width:100.0%"></div></div><div class="bar-val">139,855<br><span class="muted">65.7%</span></div></div>
+      <div class="bar-row"><div class="bar-name"><b>埃尔奥罗</b><br><span class="muted">El Oro</span></div><div class="bar-track"><div class="bar-fill" style="width:28.1%"></div></div><div class="bar-val">39,273<br><span class="muted">18.4%</span></div></div>
+      <div class="bar-row"><div class="bar-name"><b>马纳比</b><br><span class="muted">Manabí</span></div><div class="bar-track"><div class="bar-fill" style="width:12.3%"></div></div><div class="bar-val">17,216<br><span class="muted">8.1%</span></div></div>
+      <div class="bar-row"><div class="bar-name"><b>埃斯梅拉达斯</b><br><span class="muted">Esmeraldas</span></div><div class="bar-track"><div class="bar-fill" style="width:9.9%"></div></div><div class="bar-val">13,816<br><span class="muted">6.5%</span></div></div>
+      <div class="bar-row"><div class="bar-name"><b>圣埃莱娜</b><br><span class="muted">Santa Elena</span></div><div class="bar-track"><div class="bar-fill" style="width:2.1%"></div></div><div class="bar-val">2,871<br><span class="muted">1.3%</span></div></div>
+    </div>
+    <p class="src">五省合计 21.3 万公顷（USDA FAS GAIN 报告引用的厄瓜多尔官方统计）。按 2022 年官方口径，全国约有 21.8 万公顷、4,090 家养殖场；2026 年的行业报道称养殖面积已超过 23 万公顷。四大出口商的合计份额为行业媒体与业内评估口径。</p>
+
+    <h3>出运门户与加工集群</h3>
+    <table>
+      <tr><th style="width:24%">地点</th><th style="width:22%">所在省</th><th>角色</th></tr>
+      <tr><td><b>瓜亚基尔</b> Guayaquil</td><td>瓜亚斯 Guayas</td><td>全国第一大港，冷藏集装箱出运的主要门户，虾是其冷藏货物的第一大类；四大出口商总部所在地</td></tr>
+      <tr><td><b>杜兰</b> Durán</td><td>瓜亚斯 Guayas</td><td>与瓜亚基尔隔河相望的加工集群，Omarsa 等出口商注册于此</td></tr>
+      <tr><td><b>曼塔</b> Manta</td><td>马纳比 Manabí</td><td>全国苗种中心，约 300 家幼体和仔虾实验室多集中于此</td></tr>
+      <tr><td><b>马查拉—玻利瓦尔港</b><br>Machala / Puerto Bolívar</td><td>埃尔奥罗 El Oro</td><td>行业发源地，中小家族农场最集中</td></tr>
+      <tr><td><b>埃斯梅拉达斯</b> Esmeraldas</td><td>埃斯梅拉达斯 Esmeraldas</td><td>北部门户，大型农场与红树林修复项目结合，欧美买家的可持续认证要求最高</td></tr>
+    </table>
+
+    <p class="dim">这张图对采购的含义是：货从五个省来，但接单、议价和发货几乎都经过同一个都会区。效率高，风险也集中——瓜亚斯河洪水、罢工或治安事件，任何一件都会直接反映到报价和船期上。另一个值得盯住的地方是马纳比省：它的虾塘面积只占 8%，却是全国的苗种中心。当地的苗价和投苗量，比塘口价更早反映三到四个月后的产量。</p>
+  </section>
+
+  <!-- ================= 03 规格 ================= -->
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><h2>规格：按尾数分档，越大越贵</h2><span class="en">Grades</span></div>
+
+    <p><b>白虾按尾数分档，数字越小，虾越大。</b>带头带壳虾的规格按每公斤尾数计，30/40 指每公斤 30 到 40 尾。本报告中的塘口价、对华报价和国内批发价都是带头带壳虾，规格一律按每公斤尾数计。读报价单时，先看清按什么计数，再看带头还是去头、单冻还是块冻、零售包装还是大包装。</p>
+
+    <table>
+      <tr><th style="width:27%">规格档（尾/公斤）</th><th style="width:24%">单只重量</th><th>12 月中旬塘口价（美元/kg）</th></tr>
+      <tr><td>20/30</td><td class="num">33–50 克</td><td class="num">3.00</td></tr>
+      <tr><td>30/40</td><td class="num">25–33 克</td><td class="num">2.60</td></tr>
+      <tr><td>40/50</td><td class="num">20–25 克</td><td class="num">2.40</td></tr>
+      <tr><td>50/60</td><td class="num">17–20 克</td><td class="num">2.30</td></tr>
+      <tr><td>60/70</td><td class="num">14–17 克</td><td class="num">2.20</td></tr>
+      <tr><td>70/80</td><td class="num">12.5–14 克</td><td class="num">2.10</td></tr>
+      <tr><td>80/100</td><td class="num">10–12.5 克</td><td class="num">2.00</td></tr>
+      <tr><td>100/120、120/140</td><td class="num">7–10 克</td><td class="num">1.60</td></tr>
+    </table>
+    <p class="src">塘口价为厄瓜多尔带头带壳虾 12 月中旬的价格。单只重量按 1,000 克除以每公斤尾数估算，为近似值。</p>
+
+    <div class="note">
+      <b>大规格贵，小规格便宜。</b> 12 月中旬的塘口价，20/30 规格为 3.00 美元/kg，120/140 规格只有 1.60 美元/kg，相差近一倍。大规格适合整只出品，零售与餐饮的溢价高；小规格主要作为去头、虾仁等加工原料，按原料计价。采购时先按最终出品倒推成本，再比较吨价。
+    </div>
+
+    <h3>同样写作 30/40，可能是三种不同的虾</h3>
+    <table>
+      <tr><th style="width:18%">计数方式</th><th>常用于</th><th style="width:27%">以 30/40 为例</th></tr>
+      <tr><td><b>每公斤尾数</b></td><td>带头带壳虾：厄瓜多尔塘口价、对华报价，中国国内的批发价与零售包装</td><td>单只 25–33 克</td></tr>
+      <tr><td><b>每磅尾数</b></td><td>去头带壳虾和虾仁，常见写法如 31/40、41/50</td><td>虾身 11–15 克</td></tr>
+      <tr><td><b>每斤头数</b></td><td>中国国产虾的塘头价</td><td>单只 12.5–16.7 克</td></tr>
+    </table>
+    <p class="src">带头带壳虾按每公斤尾数计、去头带壳虾按每磅尾数计，依据 Undercurrent News 公布的厄瓜多尔白虾报价规格说明；对华报价与国内批发价的规格写法，依据标普全球（S&amp;P Global）对中国市场的价格评估说明；国产虾按每斤头数报价为国内行业惯例。</p>
+
+    <p class="dim">三种写法的数字相同，虾的大小却相差很多。同样是 30/40，按每公斤计的虾，单只重量是按每磅计的两倍多。比较不同来源的价格时，先把规格换算成同一种计数方式，再比单价。本报告全文只用第一种。</p>
+
+    <h3>出口与流通的主要形态</h3>
+    <table>
+      <tr><th style="width:26%">形态</th><th style="width:38%">加工方式</th><th>典型去向</th></tr>
+      <tr><td><b>带头带壳</b> HOSO<br>head-on, shell-on</td><td>整虾不去头，按半单冻、盐冻、块冻（水冻）等工艺冻结，分零售包装与大包装</td><td>中国零售与餐饮市场的主力形态</td></tr>
+      <tr><td><b>去头带壳</b> HLSO<br>headless, shell-on</td><td>去头、保留虾壳，可去肠线</td><td>欧洲餐饮与分销；2025 年占厄瓜多尔出口的约 44%</td></tr>
+      <tr><td><b>虾仁</b><br>peeled</td><td>去头去壳，分去肠线（PDTO）与不去肠线（PUD）</td><td>以美国市场为主；2020–2025 年厄瓜多尔去皮产能增长两倍</td></tr>
+      <tr><td><b>熟制与裹粉等增值产品</b></td><td>熟制、调味、裹粉</td><td>中欧、东欧与西北欧市场</td></tr>
+    </table>
+    <p class="src">去头虾占比、去皮产能与各市场偏好来自 The Fish Site 和 Undercurrent News 的行业报道。</p>
+  </section>
+
+  <!-- ================= 04 养殖与准入 ================= -->
+  <section>
+    <div class="sec-head"><span class="sec-no">04</span><h2>养殖与准入：没有休渔期，只有名单</h2><span class="en">Season</span></div>
+
+    <p><b>白虾是养殖出来的，没有捕捞季，也没有休渔期。</b>只要有塘、有苗、有电，一年四季都可以出虾。决定「什么时候有货、能不能进中国」的，是两样东西：一是养殖周期，从投苗到出塘大约 3–4 个月；二是输华准入，也就是工厂在中国海关的注册状态。2026 年，后者的影响远大于前者。</p>
+
+    <p>这一年，海关把焦亚硫酸钠的检测范围从虾肉扩大到虾头和虾壳，退运批次随之激增。1–9 月，涉焦亚硫酸钠超标的退运批次达 858 批，是 2025 年全年 120 批的七倍以上。与批次管理并行的是工厂名单：全年累计 15 家厄虾工厂被暂停对华出口。</p>
+
+    <h3>2026 年大事时间线</h3>
+    <table>
+      <tr><th style="width:13%">日期</th><th>事项</th><th style="width:22%">数量</th></tr>
+      <tr><td>1 月 1 日</td><td>中厄自贸协定项下厄瓜多尔白虾的进口关税下调，此后每年再降 0.5 个百分点</td><td class="num">4% → 3.5%</td></tr>
+      <tr><td>4 月</td><td>海关对虾的采样范围从虾肉扩大到虾头、虾壳，涉焦亚硫酸钠超标的退运批次开始增加</td><td class="num">当月 12 批次</td></tr>
+      <tr><td>5 月</td><td>厄瓜多尔白虾未准入境 3,382.8 吨，占当月未准入境水产品的 95%；同月厄虾对华出口创单月纪录</td><td class="num">对华 8.3 万吨</td></tr>
+      <tr><td>6 月</td><td>厄虾未准入境 248 批次，其中 214 批次因焦亚硫酸钠超标；海关总署新修订的境外生产企业注册管理规定于 6 月 1 日施行</td><td class="num">约 4,708 吨</td></tr>
+      <tr><td>6 月 30 日</td><td>暂停受理 7 座厄虾加工厂的输华进口申报，并对厄瓜多尔白虾实施 100% 逐柜检测</td><td class="num">通关延长至 2–3 周</td></tr>
+      <tr><td>7 月 9 日</td><td>受限企业范围扩大，厄瓜多尔水产养殖商会予以确认</td><td class="num">14 家</td></tr>
+      <tr><td>8 月 14 日</td><td>恢复 8 家厄虾工厂的输华准入，仍有 6 家未恢复</td><td class="num good">恢复 8 家</td></tr>
+      <tr><td>8 月</td><td>当月全国未准入境食品中，厄瓜多尔冻南美白虾的批次居首</td><td class="num">270 批次</td></tr>
+      <tr><td>11 月 19 日</td><td>再暂停 9 家厄虾工厂的对华出口资格，原因未公布</td><td class="num hot">累计 15 家</td></tr>
+      <tr><td>12 月</td><td>政府要求部分工业用户脱离电网，虾业承担了其中 7 天；马纳比省约 735 公顷虾池可能受灾</td><td class="num">停电 7 天</td></tr>
+      <tr><td>12 月下旬</td><td>厄瓜多尔水产养殖商会称塘口价为 18 年来最差，部分虾农决定 2027 年初缩减投苗</td><td class="num">单家企业停投 1,200 公顷</td></tr>
+    </table>
+    <p class="src">焦亚硫酸钠在检测中表现为二氧化硫残留。GB 2760-2024 规定，冷冻水产品中二氧化硫残留量不得超过 0.1 g/kg。受限工厂数量按公开报道的「暂停」与「恢复」口径累计。</p>
+
+    <h3>三个市场的门槛</h3>
+    <table>
+      <tr><th style="width:12%">市场</th><th style="width:34%">主要门槛</th><th>2026 年的安排</th></tr>
+      <tr><td><b>中国</b></td><td>境外生产企业注册；食品添加剂限量；不合格批次退运或销毁</td><td>累计 15 家工厂被暂停受理申报；6 月 30 日起对厄瓜多尔白虾 100% 逐柜检测</td></tr>
+      <tr><td><b>美国</b></td><td>反倾销税、反补贴税与附加关税</td><td>反倾销税率为 0；反补贴税 3.57%–4.41%，其他企业 3.78%；7 月 24 日起再加征 10%，合计约 13.8%。参议院另有分阶段加税至 40% 的法案，尚未表决</td></tr>
+      <tr><td><b>欧盟</b></td><td>需求偏好的分化</td><td>1–8 月进口约 41.4 万吨，同比约降 2%；南欧偏好带头带壳，中欧、东欧偏好去头与增值产品</td></tr>
+    </table>
+
+    <p class="dim">三大市场里，只有中国在 2026 年同时出现了两件事：进口量大幅增长，准入门槛明显抬升。1–11 月，中国自厄瓜多尔进口 74.43 万吨，同比增长 24.2%。</p>
+
+    <h3>中国进口关税的降税时间表</h3>
+    <table class="tariff">
+      <tr><th style="width:30%">生效时间</th><th>协定税率（冻对虾，虾仁除外）</th></tr>
+      <tr><td>2024 年 5 月 1 日起</td><td>4.5%</td></tr>
+      <tr><td>2025 年</td><td>4%</td></tr>
+      <tr><td>2026 年</td><td>3.5%</td></tr>
+      <tr><td>2027–2032 年</td><td>每年 1 月 1 日下调 0.5 个百分点，依次为 3%、2.5%、2%、1.5%、1%、0.5%</td></tr>
+      <tr><td>2033 年起</td><td class="good">0</td></tr>
+    </table>
+    <p class="src">税则号列 03061790（冻其他小虾及对虾），最惠国税率 5%。协定税率自 2024 年 5 月 1 日协定生效起每年下调 0.5 个百分点，第 10 年降为零；冻对虾虾仁（03061730）的协定税率自协定生效起即为 0。</p>
+
+    <p class="dim">时间表是确定的，幅度并不大：从 4.5% 到零要走 10 年。另有一处容易被忽略：2024 年，这个税号适用 2% 的进口暂定税率，低于当时的协定税率；2025 年起暂定税率取消，厄虾改按协定税率纳税，当年的税率由此高于 2024 年。协定税率回落到 2%，要到 2029 年。</p>
+
+    <h3>供应节奏</h3>
+    <ul>
+      <li><b>出口节奏：</b>2026 年 1–10 月，厄瓜多尔月度出口的高点在 5 月（16.8 万吨）、7 月（16.5 万吨）和 9 月（15.2 万吨），低点在 2 月（11.8 万吨）。</li>
+      <li><b>到港节奏：</b>货物离开厄瓜多尔后，海运到中国需要 30–50 天。6 月 30 日起对厄白虾逐柜检测，通关时间延长到 2–3 周；7 月中国进口厄瓜多尔白虾 3,192 柜，比 6 月减少 388 柜。</li>
+      <li><b>需求节奏：</b>8 月，中国买家为中秋、国庆备货返场，20/30 和 30/40 大规格最受关注，部分规格的对华报价止跌。12 月，有出口商因订单增长而上调报价，但货物要到次年 2 月及以后才抵达中国。</li>
+      <li><b>投苗节奏：</b>从投苗到出塘约 3–4 个月。马纳比省是全国的苗种中心，当地的苗价和投苗量，比塘口价更早反映全国产量。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 05 出口 ================= -->
+  <section>
+    <div class="sec-head"><span class="sec-no">05</span><h2>出口：六年翻了一倍多</h2><span class="en">Exports</span></div>
+
+    <p>2019 年厄瓜多尔出口白虾 64.8 万吨，2025 年是 140.6 万吨，六年增长了 1.2 倍，其间只有 2024 年一年没有增长。2026 年前 10 个月出口 141.3 万吨，同比增长 21.6%，已经超过 2025 年全年；出口额 82.98 亿美元。</p>
+
+    <div class="chart">
+      <div class="chart-title">厄瓜多尔白虾年度出口量（万吨）</div>
+      <svg aria-label="2019至2026年厄瓜多尔白虾出口量柱状图" height="auto" role="img" viewBox="0 0 760 280" width="100%">
+        <line stroke="#c9c1ae" stroke-width="1" x1="30" x2="740" y1="215" y2="215"/>
+        <rect fill="#c9b28a" height="73.4" width="56" x="55.75" y="141.59"/>
+        <text fill="#5c5748" font-size="13.5" font-weight="600" text-anchor="middle" x="83.75" y="133.59">64.8</text>
+        <text fill="#6d6858" font-size="12.5" text-anchor="middle" x="83.75" y="238">2019</text>
+        <rect fill="#c9b28a" height="78.4" width="56" x="143.25" y="136.58"/>
+        <text fill="#5c5748" font-size="13.5" font-weight="600" text-anchor="middle" x="171.25" y="128.58">69.2</text>
+        <text fill="#6d6858" font-size="12.5" text-anchor="middle" x="171.25" y="238">2020</text>
+        <rect fill="#c9b28a" height="96.9" width="56" x="230.75" y="118.09"/>
+        <text fill="#5c5748" font-size="13.5" font-weight="600" text-anchor="middle" x="258.75" y="110.09">85.5</text>
+        <text fill="#6d6858" font-size="12.5" text-anchor="middle" x="258.75" y="238">2021</text>
+        <rect fill="#c9b28a" height="122.1" width="56" x="318.25" y="92.90"/>
+        <text fill="#5c5748" font-size="13.5" font-weight="600" text-anchor="middle" x="346.25" y="84.90">107.7</text>
+        <text fill="#6d6858" font-size="12.5" text-anchor="middle" x="346.25" y="238">2022</text>
+        <rect fill="#c9b28a" height="138.3" width="56" x="405.75" y="76.67"/>
+        <text fill="#5c5748" font-size="13.5" font-weight="600" text-anchor="middle" x="433.75" y="68.67">122.1</text>
+        <text fill="#6d6858" font-size="12.5" text-anchor="middle" x="433.75" y="238">2023</text>
+        <rect fill="#c9b28a" height="138.1" width="56" x="493.25" y="76.89"/>
+        <text fill="#5c5748" font-size="13.5" font-weight="600" text-anchor="middle" x="521.25" y="68.89">121.9</text>
+        <text fill="#6d6858" font-size="12.5" text-anchor="middle" x="521.25" y="238">2024</text>
+        <rect fill="#c9b28a" height="159.3" width="56" x="580.75" y="55.67"/>
+        <text fill="#5c5748" font-size="13.5" font-weight="600" text-anchor="middle" x="608.75" y="47.67">140.6</text>
+        <text fill="#6d6858" font-size="12.5" text-anchor="middle" x="608.75" y="238">2025</text>
+        <rect fill="#96681c" height="160.2" width="56" x="668.25" y="54.83"/>
+        <text fill="#96681c" font-size="13.5" font-weight="600" text-anchor="middle" x="696.25" y="46.83">141.3</text>
+        <text fill="#6d6858" font-size="12.5" text-anchor="middle" x="696.25" y="238">2026*</text>
+        <text fill="#8a8372" font-size="11.5" x="48" y="264">单位：万吨　* 2026 年为 1–10 月累计，已相当于 2025 年全年的 100.5%</text>
+        </svg>
+    </div>
+    <p class="src">出口量与均价来自 Shrimp Insights 整理的厄瓜多尔出口数据（全球贸易监测）。</p>
+
+    <table>
+      <tr><th style="width:11%">年份</th><th class="num" style="width:17%">出口量（万吨）</th><th class="num" style="width:12%">同比</th><th class="num" style="width:19%">均价（美元/kg）</th><th>说明</th></tr>
+      <tr><td>2019</td><td class="num">64.8</td><td class="num"><span class=muted>—</span></td><td class="num">6.05</td><td>起点</td></tr>
+      <tr><td>2020</td><td class="num">69.2</td><td class="num">+6.8%</td><td class="num">5.57</td><td>新冠疫情冲击餐饮需求，均价跌至 5.57 美元/kg</td></tr>
+      <tr><td>2021</td><td class="num">85.5</td><td class="num good">+23.6%</td><td class="num">6.30</td><td>量价齐升</td></tr>
+      <tr><td>2022</td><td class="num">107.7</td><td class="num good">+26.0%</td><td class="num">6.84</td><td>出口量首次超过 100 万吨，均价为七年最高</td></tr>
+      <tr><td>2023</td><td class="num">122.1</td><td class="num">+13.3%</td><td class="num">5.94</td><td>出口量再创新高，均价下跌 13%</td></tr>
+      <tr><td>2024</td><td class="num">121.9</td><td class="num hot">−0.2%</td><td class="num">5.78</td><td>出口量首次停滞，均价继续下行</td></tr>
+      <tr><td>2025</td><td class="num">140.6</td><td class="num good">+15.4%</td><td class="num">6.02</td><td>量价齐升，出口额 84.65 亿美元</td></tr>
+      <tr class="sub"><td>2026</td><td class="num">141.3</td><td class="num good">+21.6%</td><td class="num">5.87</td><td>1–10 月累计，已超过 2025 年全年</td></tr>
+    </table>
+    <p class="src">同比为本报告据原始数据计算。另有行业统计显示，2026 年 1–9 月出口 124.2 万吨、同比增长 22%，与上图趋势一致，数量略有差异；引用时请注明口径。</p>
+
+    <h3>2026 年月度出口</h3>
+    <table>
+      <tr><th style="width:16%">月份</th><th class="num" style="width:22%">出口量（吨）</th><th class="num" style="width:16%">环比</th><th class="num" style="width:22%">均价（美元/kg）</th><th>备注</th></tr>
+      <tr><td>1 月</td><td class="num">127,072</td><td class="num"><span class=muted>—</span></td><td class="num">5.77</td><td>年内低点</td></tr>
+      <tr><td>2 月</td><td class="num">117,553</td><td class="num hot">−7.5%</td><td class="num">5.75</td><td>—</td></tr>
+      <tr><td>3 月</td><td class="num">129,387</td><td class="num">+10.1%</td><td class="num">5.80</td><td>—</td></tr>
+      <tr><td>4 月</td><td class="num">137,432</td><td class="num">+6.2%</td><td class="num">5.81</td><td>—</td></tr>
+      <tr><td>5 月</td><td class="num">167,972</td><td class="num">+22.2%</td><td class="num">5.71</td><td>年内高点</td></tr>
+      <tr><td>6 月</td><td class="num">143,238</td><td class="num hot">−14.7%</td><td class="num">5.66</td><td>—</td></tr>
+      <tr><td>7 月</td><td class="num">164,769</td><td class="num">+15.0%</td><td class="num">6.52</td><td>当月出口同比大增约 49%</td></tr>
+      <tr><td>8 月</td><td class="num">135,994</td><td class="num hot">−17.5%</td><td class="num">5.90</td><td>—</td></tr>
+      <tr><td>9 月</td><td class="num">152,200</td><td class="num">+11.9%</td><td class="num">5.77</td><td>—</td></tr>
+      <tr><td>10 月</td><td class="num">137,613</td><td class="num hot">−9.6%</td><td class="num">5.92</td><td>同比增速放缓至 15%–16%</td></tr>
+      <tr class="sub"><td>1–10 月合计</td><td class="num">1,413,230</td><td class="num">—</td><td class="num">5.87</td><td>出口额 82.98 亿美元</td></tr>
+    </table>
+    <p class="src">月度均价为出口额除以出口量，受去向结构影响很大：1–10 月对美出口均价为 8.11 美元/kg，对华为 4.76 美元/kg。7 月均价升至 6.52 美元/kg，当月出口量同比大增约 49%。</p>
+
+    <p>出口扩张的背后是产业的持续集中。据 Kontali 估计，厄瓜多尔 60%–70% 的养殖产量来自纵向一体化企业；约三分之一的养殖面积，贡献了约 80% 的出口量。虾已经是厄瓜多尔最大的出口商品。厄瓜多尔水产养殖商会预计，2026 年出口额约为 90 亿美元；2025 年全年为 84.01 亿美元（厄瓜多尔央行口径）。</p>
+
+    <p>产能还在增加。最大的出口商 Santa Priscila 正在建设一座日加工能力 1,500 吨的新厂，预计 2027 年 2 月投产。另一家出口商 Expalsa 旗下一家 2026 年刚投产、刚取得输华准入的工厂，则在 11 月被暂停了对华出口资格。</p>
+  </section>
+
+  <!-- ================= 06 价格 ================= -->
+  <section>
+    <div class="sec-head"><span class="sec-no">06</span><h2>价格：一年跌去三分之一</h2><span class="en">Prices</span></div>
+
+    <h3>① 厄瓜多尔端：塘口价</h3>
+    <div class="chart">
+      <div class="chart-title">厄瓜多尔白虾塘口价（带头带壳，美元/kg）｜2026 年第 1 周至 12 月中旬</div>
+      <svg aria-label="2026年厄瓜多尔白虾塘口价走势折线图" height="auto" role="img" viewBox="0 0 760 300" width="100%">
+        <line stroke="#ddd6c7" stroke-width="1" x1="44" x2="740" y1="219.5" y2="219.5"/>
+        <text fill="#807e74" font-size="14" text-anchor="end" x="36" y="224.5">2.00</text>
+        <line stroke="#ddd6c7" stroke-width="1" x1="44" x2="740" y1="178.3" y2="178.3"/>
+        <text fill="#807e74" font-size="14" text-anchor="end" x="36" y="183.3">2.50</text>
+        <line stroke="#ddd6c7" stroke-width="1" x1="44" x2="740" y1="137.1" y2="137.1"/>
+        <text fill="#807e74" font-size="14" text-anchor="end" x="36" y="142.1">3.00</text>
+        <line stroke="#ddd6c7" stroke-width="1" x1="44" x2="740" y1="95.9" y2="95.9"/>
+        <text fill="#807e74" font-size="14" text-anchor="end" x="36" y="100.9">3.50</text>
+        <line stroke="#ddd6c7" stroke-width="1" x1="44" x2="740" y1="54.7" y2="54.7"/>
+        <text fill="#807e74" font-size="14" text-anchor="end" x="36" y="59.7">4.00</text>
+        <line stroke="#c9c1ae" stroke-width="1" x1="44" x2="740" y1="236" y2="236"/>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="44.0" y="266">1 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="113.2" y="266">2 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="168.6" y="266">3 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="223.9" y="266">4 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="279.3" y="266">5 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="348.5" y="266">6 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="403.8" y="266">7 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="459.2" y="266">8 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="528.4" y="266">9 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="583.8" y="266">10 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="653.0" y="266">11 月</text>
+        <text fill="#807e74" font-size="14" text-anchor="middle" x="708.3" y="266">12 月</text>
+        <line stroke="#96681c" stroke-width="2.6" x1="44.0" x2="57.8" y1="133.0" y2="141.2"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="57.8" x2="71.7" y1="141.2" y2="153.6"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="71.7" x2="85.5" y1="153.6" y2="149.5"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="85.5" x2="99.4" y1="149.5" y2="141.2"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="99.4" x2="113.2" y1="141.2" y2="128.9"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="113.2" x2="127.0" y1="128.9" y2="120.6"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="127.0" x2="140.9" y1="120.6" y2="112.4"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="140.9" x2="154.7" y1="112.4" y2="116.5"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="154.7" x2="168.6" y1="116.5" y2="178.3"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="168.6" x2="182.4" y1="178.3" y2="182.4"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="182.4" x2="196.2" y1="182.4" y2="186.6"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="196.2" x2="210.1" y1="186.6" y2="188.2"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="210.1" x2="223.9" y1="188.2" y2="190.7"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="223.9" x2="237.8" y1="190.7" y2="193.2"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="237.8" x2="251.6" y1="193.2" y2="194.8"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="251.6" x2="265.4" y1="194.8" y2="194.8"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="265.4" x2="279.3" y1="194.8" y2="194.8"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="279.3" x2="293.1" y1="194.8" y2="193.2"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="293.1" x2="307.0" y1="193.2" y2="190.7"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="307.0" x2="320.8" y1="190.7" y2="190.7"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="320.8" x2="334.6" y1="190.7" y2="188.2"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="334.6" x2="348.5" y1="188.2" y2="184.9"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="348.5" x2="362.3" y1="184.9" y2="182.4"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="362.3" x2="376.2" y1="182.4" y2="184.9"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="376.2" x2="390.0" y1="184.9" y2="186.6"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="390.0" x2="403.8" y1="186.6" y2="188.2"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="403.8" x2="417.7" y1="188.2" y2="190.7"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="417.7" x2="431.5" y1="190.7" y2="192.3"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="431.5" x2="445.4" y1="192.3" y2="194.8"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="445.4" x2="459.2" y1="194.8" y2="196.4"/>
+        <line stroke="#96681c" stroke-width="1.6" stroke-dasharray="6 5" x1="459.2" x2="500.7" y1="196.4" y2="194.8"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="500.7" x2="514.6" y1="194.8" y2="194.8"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="514.6" x2="528.4" y1="194.8" y2="194.8"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="528.4" x2="542.2" y1="194.8" y2="203.0"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="542.2" x2="556.1" y1="203.0" y2="207.2"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="556.1" x2="569.9" y1="207.2" y2="198.9"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="569.9" x2="583.8" y1="198.9" y2="198.9"/>
+        <line stroke="#96681c" stroke-width="2.6" x1="583.8" x2="597.6" y1="198.9" y2="198.9"/>
+        <line stroke="#96681c" stroke-width="1.6" stroke-dasharray="6 5" x1="597.6" x2="722.2" y1="198.9" y2="211.3"/>
+        <circle cx="44.0" cy="133.0" fill="#96681c" r="3"/>
+        <circle cx="57.8" cy="141.2" fill="#96681c" r="3"/>
+        <circle cx="71.7" cy="153.6" fill="#96681c" r="3"/>
+        <circle cx="85.5" cy="149.5" fill="#96681c" r="3"/>
+        <circle cx="99.4" cy="141.2" fill="#96681c" r="3"/>
+        <circle cx="113.2" cy="128.9" fill="#96681c" r="3"/>
+        <circle cx="127.0" cy="120.6" fill="#96681c" r="3"/>
+        <circle cx="140.9" cy="112.4" fill="#96681c" r="3"/>
+        <circle cx="154.7" cy="116.5" fill="#96681c" r="3"/>
+        <circle cx="168.6" cy="178.3" fill="#96681c" r="3"/>
+        <circle cx="182.4" cy="182.4" fill="#96681c" r="3"/>
+        <circle cx="196.2" cy="186.6" fill="#96681c" r="3"/>
+        <circle cx="210.1" cy="188.2" fill="#96681c" r="3"/>
+        <circle cx="223.9" cy="190.7" fill="#96681c" r="3"/>
+        <circle cx="237.8" cy="193.2" fill="#96681c" r="3"/>
+        <circle cx="251.6" cy="194.8" fill="#96681c" r="3"/>
+        <circle cx="265.4" cy="194.8" fill="#96681c" r="3"/>
+        <circle cx="279.3" cy="194.8" fill="#96681c" r="3"/>
+        <circle cx="293.1" cy="193.2" fill="#96681c" r="3"/>
+        <circle cx="307.0" cy="190.7" fill="#96681c" r="3"/>
+        <circle cx="320.8" cy="190.7" fill="#96681c" r="3"/>
+        <circle cx="334.6" cy="188.2" fill="#96681c" r="3"/>
+        <circle cx="348.5" cy="184.9" fill="#96681c" r="3"/>
+        <circle cx="362.3" cy="182.4" fill="#96681c" r="3"/>
+        <circle cx="376.2" cy="184.9" fill="#96681c" r="3"/>
+        <circle cx="390.0" cy="186.6" fill="#96681c" r="3"/>
+        <circle cx="403.8" cy="188.2" fill="#96681c" r="3"/>
+        <circle cx="417.7" cy="190.7" fill="#96681c" r="3"/>
+        <circle cx="431.5" cy="192.3" fill="#96681c" r="3"/>
+        <circle cx="445.4" cy="194.8" fill="#96681c" r="3"/>
+        <circle cx="459.2" cy="196.4" fill="#96681c" r="3"/>
+        <circle cx="500.7" cy="194.8" fill="#96681c" r="3"/>
+        <circle cx="514.6" cy="194.8" fill="#96681c" r="3"/>
+        <circle cx="528.4" cy="194.8" fill="#96681c" r="3"/>
+        <circle cx="542.2" cy="203.0" fill="#96681c" r="3"/>
+        <circle cx="556.1" cy="207.2" fill="#96681c" r="3"/>
+        <circle cx="569.9" cy="198.9" fill="#96681c" r="3"/>
+        <circle cx="583.8" cy="198.9" fill="#96681c" r="3"/>
+        <circle cx="597.6" cy="198.9" fill="#96681c" r="3"/>
+        <circle cx="722.2" cy="211.3" fill="#96681c" r="3"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="44.0" x2="57.8" y1="71.2" y2="79.4"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="57.8" x2="71.7" y1="79.4" y2="91.8"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="71.7" x2="85.5" y1="91.8" y2="87.7"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="85.5" x2="99.4" y1="87.7" y2="79.4"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="99.4" x2="113.2" y1="79.4" y2="67.1"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="113.2" x2="127.0" y1="67.1" y2="58.8"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="127.0" x2="140.9" y1="58.8" y2="50.6"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="140.9" x2="154.7" y1="50.6" y2="50.6"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="154.7" x2="168.6" y1="50.6" y2="87.7"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="168.6" x2="182.4" y1="87.7" y2="95.9"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="182.4" x2="196.2" y1="95.9" y2="100.0"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="196.2" x2="210.1" y1="100.0" y2="104.2"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="210.1" x2="223.9" y1="104.2" y2="108.3"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="223.9" x2="237.8" y1="108.3" y2="112.4"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="237.8" x2="251.6" y1="112.4" y2="116.5"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="251.6" x2="265.4" y1="116.5" y2="116.5"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="265.4" x2="279.3" y1="116.5" y2="116.5"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="279.3" x2="293.1" y1="116.5" y2="116.5"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="293.1" x2="307.0" y1="116.5" y2="112.4"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="307.0" x2="320.8" y1="112.4" y2="112.4"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="320.8" x2="334.6" y1="112.4" y2="108.3"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="334.6" x2="348.5" y1="108.3" y2="104.2"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="348.5" x2="362.3" y1="104.2" y2="100.0"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="362.3" x2="376.2" y1="100.0" y2="104.2"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="376.2" x2="390.0" y1="104.2" y2="108.3"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="390.0" x2="403.8" y1="108.3" y2="110.8"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="403.8" x2="417.7" y1="110.8" y2="112.4"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="417.7" x2="431.5" y1="112.4" y2="112.4"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="431.5" x2="445.4" y1="112.4" y2="112.4"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="445.4" x2="459.2" y1="112.4" y2="112.4"/>
+        <line stroke="#1f1f1c" stroke-width="1.6" stroke-dasharray="6 5" x1="459.2" x2="500.7" y1="112.4" y2="100.0"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="500.7" x2="514.6" y1="100.0" y2="100.0"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="514.6" x2="528.4" y1="100.0" y2="100.0"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="528.4" x2="542.2" y1="100.0" y2="108.3"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="542.2" x2="556.1" y1="108.3" y2="112.4"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="556.1" x2="569.9" y1="112.4" y2="104.2"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="569.9" x2="583.8" y1="104.2" y2="104.2"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="583.8" x2="597.6" y1="104.2" y2="104.2"/>
+        <line stroke="#1f1f1c" stroke-width="1.6" stroke-dasharray="6 5" x1="597.6" x2="653.0" y1="104.2" y2="133.0"/>
+        <line stroke="#1f1f1c" stroke-width="1.6" stroke-dasharray="6 5" x1="653.0" x2="722.2" y1="133.0" y2="170.1"/>
+        <circle cx="44.0" cy="71.2" fill="#1f1f1c" r="3.4"/>
+        <circle cx="57.8" cy="79.4" fill="#1f1f1c" r="3.4"/>
+        <circle cx="71.7" cy="91.8" fill="#1f1f1c" r="3.4"/>
+        <circle cx="85.5" cy="87.7" fill="#1f1f1c" r="3.4"/>
+        <circle cx="99.4" cy="79.4" fill="#1f1f1c" r="3.4"/>
+        <circle cx="113.2" cy="67.1" fill="#1f1f1c" r="3.4"/>
+        <circle cx="127.0" cy="58.8" fill="#1f1f1c" r="3.4"/>
+        <circle cx="140.9" cy="50.6" fill="#1f1f1c" r="3.4"/>
+        <circle cx="154.7" cy="50.6" fill="#1f1f1c" r="3.4"/>
+        <circle cx="168.6" cy="87.7" fill="#1f1f1c" r="3.4"/>
+        <circle cx="182.4" cy="95.9" fill="#1f1f1c" r="3.4"/>
+        <circle cx="196.2" cy="100.0" fill="#1f1f1c" r="3.4"/>
+        <circle cx="210.1" cy="104.2" fill="#1f1f1c" r="3.4"/>
+        <circle cx="223.9" cy="108.3" fill="#1f1f1c" r="3.4"/>
+        <circle cx="237.8" cy="112.4" fill="#1f1f1c" r="3.4"/>
+        <circle cx="251.6" cy="116.5" fill="#1f1f1c" r="3.4"/>
+        <circle cx="265.4" cy="116.5" fill="#1f1f1c" r="3.4"/>
+        <circle cx="279.3" cy="116.5" fill="#1f1f1c" r="3.4"/>
+        <circle cx="293.1" cy="116.5" fill="#1f1f1c" r="3.4"/>
+        <circle cx="307.0" cy="112.4" fill="#1f1f1c" r="3.4"/>
+        <circle cx="320.8" cy="112.4" fill="#1f1f1c" r="3.4"/>
+        <circle cx="334.6" cy="108.3" fill="#1f1f1c" r="3.4"/>
+        <circle cx="348.5" cy="104.2" fill="#1f1f1c" r="3.4"/>
+        <circle cx="362.3" cy="100.0" fill="#1f1f1c" r="3.4"/>
+        <circle cx="376.2" cy="104.2" fill="#1f1f1c" r="3.4"/>
+        <circle cx="390.0" cy="108.3" fill="#1f1f1c" r="3.4"/>
+        <circle cx="403.8" cy="110.8" fill="#1f1f1c" r="3.4"/>
+        <circle cx="417.7" cy="112.4" fill="#1f1f1c" r="3.4"/>
+        <circle cx="431.5" cy="112.4" fill="#1f1f1c" r="3.4"/>
+        <circle cx="445.4" cy="112.4" fill="#1f1f1c" r="3.4"/>
+        <circle cx="459.2" cy="112.4" fill="#1f1f1c" r="3.4"/>
+        <circle cx="500.7" cy="100.0" fill="#1f1f1c" r="3.4"/>
+        <circle cx="514.6" cy="100.0" fill="#1f1f1c" r="3.4"/>
+        <circle cx="528.4" cy="100.0" fill="#1f1f1c" r="3.4"/>
+        <circle cx="542.2" cy="108.3" fill="#1f1f1c" r="3.4"/>
+        <circle cx="556.1" cy="112.4" fill="#1f1f1c" r="3.4"/>
+        <circle cx="569.9" cy="104.2" fill="#1f1f1c" r="3.4"/>
+        <circle cx="583.8" cy="104.2" fill="#1f1f1c" r="3.4"/>
+        <circle cx="597.6" cy="104.2" fill="#1f1f1c" r="3.4"/>
+        <circle cx="653.0" cy="133.0" fill="#1f1f1c" r="3.4"/>
+        <circle cx="722.2" cy="170.1" fill="#1f1f1c" r="3.4"/>
+        <line stroke="#1f1f1c" stroke-width="2.6" x1="44" x2="70" y1="12" y2="12"/>
+        <circle cx="57" cy="12" fill="#1f1f1c" r="3.4"/>
+        <text fill="#4a4a45" font-size="14" x="77" y="17">30/40 规格</text>
+        <line stroke="#96681c" stroke-width="2.6" x1="170" x2="196" y1="12" y2="12"/>
+        <circle cx="183" cy="12" fill="#96681c" r="3"/>
+        <text fill="#4a4a45" font-size="14" x="203" y="17">70/80 规格</text>
+        <text fill="#807e74" font-size="14" text-anchor="end" x="740" y="17">虚线表示数据断档</text>
+        <text fill="#1c1c1a" font-size="14" text-anchor="middle" x="147.8" y="40">4.05　年内高点</text>
+        <text fill="#4a4a45" font-size="14" text-anchor="middle" x="514.6" y="88.0">3.45　恢复准入后反弹</text>
+        <text fill="#a33a2c" font-size="14" font-weight="600" text-anchor="end" x="740" y="158.1">2.60　年内新低</text>
+        <text fill="#96681c" font-size="14" text-anchor="end" x="740" y="202.3">2.10</text>
+        </svg>
+    </div>
+    <p class="src">数据为厄瓜多尔带头带壳原料的周度交货价，规格为每公斤尾数，经 Undercurrent News 与厄瓜多尔水产养殖商会周报整理。图中略去与原始周报核对不上的第 32–33 周；第 42–44 周和第 46–49 周暂无数据，以虚线连接。</p>
+
+    <table>
+      <tr><th style="width:34%">时点</th><th class="num">20/30</th><th class="num">30/40</th><th class="num">40/50</th><th class="num">70/80</th></tr>
+      <tr><td>1 月初（第 1 周）</td><td class="num muted">—</td><td class="num">3.80</td><td class="num">3.65</td><td class="num">3.05</td></tr>
+      <tr><td>2 月下旬至 3 月初（第 8–9 周，年内高点）</td><td class="num muted">—</td><td class="num">4.05</td><td class="num">3.90</td><td class="num">3.30</td></tr>
+      <tr><td>4 月中旬至 5 月初（第 16–19 周）</td><td class="num muted">—</td><td class="num">3.25</td><td class="num">3.05</td><td class="num">2.30</td></tr>
+      <tr><td>6 月下旬（第 24 周）</td><td class="num muted">—</td><td class="num">3.45</td><td class="num">3.25</td><td class="num">2.45</td></tr>
+      <tr><td>8 月下旬至 9 月初（第 34–36 周）</td><td class="num muted">—</td><td class="num">3.45</td><td class="num">2.75</td><td class="num">2.30</td></tr>
+      <tr><td>9 月中旬（第 38 周）</td><td class="num muted">—</td><td class="num">2.75</td><td class="num">2.60</td><td class="num hot">2.15</td></tr>
+      <tr><td>11 月上旬（第 45 周）</td><td class="num">3.50</td><td class="num">3.05</td><td class="num">2.70</td><td class="num muted">—</td></tr>
+      <tr><td>12 月中旬</td><td class="num">3.00</td><td class="num hot">2.60</td><td class="num">2.40</td><td class="num hot">2.10</td></tr>
+    </table>
+    <p class="src">单位：美元/kg，规格为每公斤尾数。12 月中旬，20/30 规格的塘口价首次降至 3.00 美元/kg 及以下，30/40 规格比 2 月底至 3 月初的高点下跌 36%。</p>
+
+    <h3>② 对华报价：离岸与到岸（美元/kg）</h3>
+    <table>
+      <tr><th style="width:22%">时点</th><th style="width:30%">规格与形态</th><th class="num" style="width:20%">价格</th><th>说明</th></tr>
+      <tr><td>年初</td><td>30/40 带头带壳，离岸价</td><td class="num">4.50–4.60</td><td>接近 2024 年末以来的低点</td></tr>
+      <tr><td>第 27 周</td><td>30/40 半单冻</td><td class="num">低至 4.10</td><td>中小厂报价，比主流报价低约 0.40</td></tr>
+      <tr><td>第 29 周</td><td>30/40</td><td class="num hot">跌破 4.00</td><td>部分报价为 3.90</td></tr>
+      <tr><td>第 32–33 周</td><td>各规格</td><td class="num hot">2024 年以来最低</td><td>30/40 半单冻周跌 0.05</td></tr>
+      <tr><td>8 月下旬</td><td>30/40 水冻，到岸价</td><td class="num good">4.30–4.50</td><td>上海渔博会期间，平均上调 0.20</td></tr>
+      <tr><td>12 月中旬</td><td>零售包装、带头带壳、半单冻，到岸评估价</td><td class="num">30/40 为 3.80</td><td>20/30 为 4.25，40/50 为 3.55，50/60 为 3.50，60/70 为 3.45；大型包装厂小幅推涨</td></tr>
+    </table>
+    <p class="src">规格为每公斤尾数。对华报价分离岸价与到岸价，并随带头与否、冻结工艺和包装形式而不同；同一周内，不同出口商的报价也有差距。</p>
+
+    <h3>③ 中国海关：自厄瓜多尔进口均价</h3>
+    <table>
+      <tr><th style="width:20%">期间</th><th class="num" style="width:24%">进口量</th><th class="num" style="width:22%">均价（美元/kg）</th><th>说明</th></tr>
+      <tr><td>1–8 月</td><td class="num">54.45 万吨</td><td class="num">4.62</td><td>进口量同比 +19.7%，均价同比 −4.7%；进口额 25.2 亿美元，同比 +14.1%</td></tr>
+      <tr><td>其中 4 月</td><td class="num">7.07 万吨</td><td class="num">4.71</td><td>进口量同比 +35%</td></tr>
+      <tr><td>其中 8 月</td><td class="num">7.37 万吨</td><td class="num">4.35</td><td>均价同比 −9.1%</td></tr>
+      <tr><td>1–11 月</td><td class="num">74.43 万吨</td><td class="num hot">4.54</td><td>进口量同比 +24.2%，均价同比 −6.2%；进口额 33.77 亿美元</td></tr>
+      <tr><td>其中 11 月</td><td class="num muted">—</td><td class="num">4.32</td><td>当月自厄瓜多尔进口的均价</td></tr>
+    </table>
+    <p class="src">数据为中国海关统计，经行业媒体整理。同期中国自印度进口白虾的均价为 5.40 美元/kg（1–8 月）。</p>
+
+    <h3>④ 中国批发端：12 月中旬现货报价（元/kg）</h3>
+    <table>
+      <tr><th style="width:28%">形态</th><th class="num">20/30</th><th class="num">30/40</th><th class="num">40/50</th><th class="num">50/60</th><th class="num">60/70</th></tr>
+      <tr><td>零售包装，半单冻</td><td class="num">39.40</td><td class="num">35.00</td><td class="num">32.85</td><td class="num">31.30</td><td class="num muted">—</td></tr>
+      <tr><td>零售包装，盐冻</td><td class="num">35.00</td><td class="num">31.70</td><td class="num">30.30</td><td class="num">28.40</td><td class="num muted">—</td></tr>
+      <tr><td>大包装，盐冻</td><td class="num">38.65</td><td class="num">33.45</td><td class="num">28.05</td><td class="num">28.15</td><td class="num">25.00</td></tr>
+    </table>
+    <p class="src">冻品门户 12 月 17 日行情整理，规格为每公斤尾数。多数规格的批发价仍处于历史低位。</p>
+
+    <div class="note">
+      <b>从塘口到批发，隔着四段加价。</b> 同是 30/40 规格，厄瓜多尔的塘口价是 2.60 美元/kg，到中国口岸的报价是 3.80 美元/kg，国内半单冻零售包装的批发价是 35.00 元/kg。从塘口到到岸，每公斤多出 1.20 美元，包含加工、冻结、包装、内陆运输、海运和出口商的利润；从到岸到批发，还隔着关税、增值税、通关和资金成本。这个结构决定了两件事：<b>塘口价下跌不会原样传导到批发价；形态越深，加价越高。</b>
+    </div>
+
+    <h3>与印度白虾的价差</h3>
+    <p class="dim">2026 年 1–8 月，中国自印度进口白虾的均价为 5.40 美元/kg，比自厄瓜多尔进口的 4.62 美元/kg 高约 17%。到年底，价差进一步拉大：第 49 周，印度受气旋影响货源偏紧，塘口价延续回升，与厄瓜多尔的价差继续拉大；第 50 周，印度塘口价继续大幅反弹，厄瓜多尔的需求仍然疲软。同为白虾，产地不同，价格的走向在 2026 年下半年已经分开。</p>
+  </section>
+
+  <!-- ================= 07 贸易 ================= -->
+  <section>
+    <div class="sec-head"><span class="sec-no">07</span><h2>贸易流向：一半去了中国</h2><span class="en">Trade</span></div>
+
+    <p>2026 年 1–10 月，厄瓜多尔出口的白虾有 <b>49.8%</b> 运往中国，20.2% 运往美国，两国合计拿走七成。其余份额分散在欧盟、俄罗斯和拉美市场。</p>
+
+    <table>
+      <tr><th style="width:20%">市场</th><th class="num" style="width:20%">数量（吨）</th><th class="num" style="width:14%">占比</th><th>说明</th></tr>
+      <tr><td><b>中国</b></td><td class="num">704,061</td><td class="num">49.8%</td><td>第一大市场，占出口量的一半</td></tr>
+      <tr><td><b>美国</b></td><td class="num">285,488</td><td class="num">20.2%</td><td>第二大市场，均价 8.11 美元/kg</td></tr>
+      <tr><td><b>西班牙</b></td><td class="num">78,161</td><td class="num">5.5%</td><td>—</td></tr>
+      <tr><td><b>法国</b></td><td class="num">50,517</td><td class="num">3.6%</td><td>—</td></tr>
+      <tr><td><b>意大利</b></td><td class="num">37,119</td><td class="num">2.6%</td><td>—</td></tr>
+      <tr><td><b>俄罗斯</b></td><td class="num">26,142</td><td class="num">1.8%</td><td>—</td></tr>
+      <tr><td>其他市场</td><td class="num">231,742</td><td class="num">16.4%</td><td>日本、立陶宛、越南、危地马拉等</td></tr>
+      <tr class="sub"><td>1–10 月合计</td><td class="num">1,413,230</td><td class="num">100%</td><td>出口额 82.98 亿美元，均价 5.87 美元/kg</td></tr>
+    </table>
+    <p class="src">数据为 Shrimp Insights 整理的 2026 年 1–10 月厄瓜多尔出口去向。</p>
+
+    <h3>中国进口端</h3>
+    <table>
+      <tr><th style="width:24%">口径</th><th>数据</th></tr>
+      <tr><td><b>2026 年 1–11 月</b><br><span class="muted">海关统计</span></td><td>自厄瓜多尔进口 74.43 万吨，同比 +24.2%；进口额 33.77 亿美元，均价 4.54 美元/kg，同比 −6.2%</td></tr>
+      <tr><td><b>2026 年 1–11 月</b><br><span class="muted">白虾口径</span></td><td>白虾进口约 97.2 万吨，其中厄瓜多尔 746,933 吨，同比 +24%，占 76.8%；印度 151,054 吨，同比 +17%；泰国 28,322 吨，印度尼西亚 14,704 吨</td></tr>
+      <tr><td><b>2026 年 11 月</b></td><td>白虾进口 93,927 吨，其中厄瓜多尔 70,970 吨，同比 +40%，占当月约 75.6%</td></tr>
+      <tr><td><b>2026 年上半年</b></td><td>白虾进口 51.4 万吨，同比 +22.7%，其中厄瓜多尔占 78%</td></tr>
+      <tr><td><b>2026 年 1–10 月</b></td><td>冷冻对虾进口 86.8 万吨，同比 +19.9%，其中厄瓜多尔占近八成</td></tr>
+      <tr><td><b>2025 年全年</b></td><td>白虾进口约 88.2 万吨</td></tr>
+      <tr><td><b>2026 年全年</b><br><span class="muted">机构预测</span></td><td>中国冷冻暖水虾进口预计约 107 万吨，首次突破 100 万吨；11 月的累计进口量已跨过这一关口</td></tr>
+    </table>
+    <p class="src">海关统计与白虾口径的数量接近但不完全相同，一个按税号统计自厄瓜多尔的进口，一个按品种统计白虾来源国，引用时请勿混用。</p>
+
+    <p class="dim">流向在 2026 年内发生过一次偏转。10 月，厄瓜多尔对华发货量同比增长约 29%，对美出口下滑近 10%。美国自 7 月下旬起加征的 10% 关税开始起作用，全球新增供应加速流向中国。对中国的进口商来说，这意味着两件事：货源更充足，价格竞争也更激烈。</p>
+  </section>
+
+  <!-- ================= 08 2027 ================= -->
+  <section>
+    <div class="sec-head"><span class="sec-no">08</span><h2>2027：出口还在增，利润先没了</h2><span class="en">Outlook</span></div>
+
+    <div class="warn">
+      <b>厄瓜多尔水产养殖商会执行主席称，当前塘口价是「最近 18 年来最差的价格」。</b>部分虾农已决定 2027 年初不再投苗，仅一家企业就停投 1,200 公顷。商会判断，厄尔尼诺与停电对生产的冲击将出现在 2027 年第一季度，这一季度的表现「将是决定性的」。
+    </div>
+
+    <h3>为什么量在涨、利润在跌</h3>
+    <p><b>供给弹性高。</b>与需要两年以上才能扩产的三文鱼不同，白虾从投苗到出塘只要 3–4 个月，价格一合适，供应几个月内就能上来。行业估计，未来五年厄瓜多尔产量仍可能每年增长 7%–10%。Kontali 预计，2027 年全球养殖对虾产量将再增加约 20 万吨，其中约 94% 的增量来自厄瓜多尔和印度；荷兰合作银行（Rabobank）的预测是，2027 年全球对虾产量增长 4.9%，2026 年为 3.8%。</p>
+
+    <p><b>成本在上升。</b>10 月，厄瓜多尔因干旱限制用电，加工企业的电力受限持续到 10 月 20 日前后。11 月 30 日至 12 月 8 日，政府又要求部分工业用户脱离电网 9 天，虾业承担了其中 7 天。虾场被迫用柴油自发电，饲料、制冷剂和安保开支都在涨价，其中制冷剂价格接近涨了三倍。</p>
+
+    <p><b>气候是变数。</b>美国国家海洋和大气管理局（NOAA）预计，2026–2027 年冬季出现超强厄尔尼诺的概率超过 90%。12 月 5 日，马纳比省的圣维森特进入紧急状态，商会初步评估约 735 公顷虾池可能受灾。商会此前估计，全国约 11 万公顷虾塘面临厄尔尼诺带来的洪涝风险。</p>
+
+    <p><b>需求没有跟上。</b>美国对厄虾合计征收约 13.8% 的关税，参议院还有一份分阶段加税至 40% 的法案待表决；欧盟 1–8 月进口量下降约 2%；中国的进口量在增长，但进口均价同比下跌。</p>
+
+    <h3>上一轮量增价跌</h3>
+    <table>
+      <tr><th style="width:20%">期间</th><th style="width:28%">出口量</th><th style="width:28%">出口均价</th><th>说明</th></tr>
+      <tr><td>2023 年</td><td>122.1 万吨，同比 +13.3%</td><td>5.94 美元/kg，同比 −13.2%</td><td>量增价跌的第一年</td></tr>
+      <tr><td>2024 年</td><td>121.9 万吨，同比 −0.2%</td><td>5.78 美元/kg，同比 −2.7%</td><td>出口量停滞，均价再降一档</td></tr>
+      <tr><td>2025 年</td><td>140.6 万吨，同比 +15.4%</td><td>6.02 美元/kg，同比 +4.2%</td><td>量价齐升</td></tr>
+      <tr class="sub"><td>2026 年 1–10 月</td><td>141.3 万吨，同比 +21.6%</td><td>5.87 美元/kg</td><td>再次量增价跌，已超过 2025 年全年</td></tr>
+    </table>
+    <p class="src">数据来源同第 05 节。</p>
+
+    <p class="dim">上一轮量增价跌持续了大约两年：2023 年出口量创新高、均价下跌，2024 年出口量停滞、均价再降，到 2025 年才量价齐升。这一轮的不同之处在于，出口量在价格下跌时增长得更快，而成本和关税的压力比上一轮更重。</p>
+
+    <div class="note">
+      <b>判断：</b>2027 年上半年，厄瓜多尔白虾的供应大概率仍然充裕，价格缺乏持续上涨的基础——机构预计全球产量还会再增约 20 万吨，而美国的关税正把更多货源推向中国。需要盯住的是两个时间点：一季度的投苗情况，以及二季度起投苗缩减是否兑现。对采购方，眼下的低价更适合按需补库、控制库存天数，而不是押注价格反转。
+    </div>
+  </section>
+
+  <!-- ================= 09 采购启示 ================= -->
+  <section>
+    <div class="sec-head"><span class="sec-no">09</span><h2>采购与经营的六个判断</h2><span class="en">Takeaways</span></div>
+
+    <ul>
+      <li><b>先看厂号，再看价格。</b>2026 年，涉焦亚硫酸钠超标的退运批次是上一年的七倍以上，年内累计 15 家厄虾工厂被暂停对华出口。低价货源如果来自受限工厂，柜子到港也进不来。下单前先核对工厂的输华注册状态，再谈价格。</li>
+      <li><b>均价会骗人，要拆开看。</b>1–10 月厄瓜多尔出口均价为 5.87 美元/kg，其中对美为 8.11 美元/kg，对华为 4.76 美元/kg；7 月均价升至 6.52 美元/kg。比较不同月份、不同出口商的报价，先对齐规格、形态和去向。</li>
+      <li><b>低价来自供给，不是需求塌了。</b>1–11 月，中国自厄瓜多尔进口量增长 24.2%，进口均价下跌 6.2%，量增价跌同时发生。需求还在，只是新增的供应更多。</li>
+      <li><b>关税红利在，但别高估。</b>中厄自贸协定项下关税 2025 年为 4%，2026 年为 3.5%，此后每年 1 月 1 日下调 0.5 个百分点，2033 年起为零。每年的降幅只有 0.5 个百分点，按 4 美元/kg 的货值折算约为每公斤 2 美分；同期，30/40 规格的塘口价从 3.80 美元/kg 跌到 2.60 美元/kg。关税不是价格的主要变量，但降税时间表是确定的，可以放进长周期的成本测算。</li>
+      <li><b>美国政策是最大的外部变量。</b>美国自 7 月下旬起对厄虾合计征收约 13.8% 的关税。10 月，厄瓜多尔对美出口下滑近 10%，对华增长约 29%。参议院那份分阶段加税至 40% 的法案每推进一步，就会有更多货源转向中国。</li>
+      <li><b>2027 年盯住一季度。</b>厄瓜多尔白虾从投苗到出塘约 3–4 个月，若一季度投苗缩减兑现，供应收紧要到二季度才会体现。在此之前，低价时按需采购、控制库存天数；出现持续的投苗缩减，或停电、洪涝等事件时，再考虑提前锁定用量。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <b style="color:#4a4a45">主要数据来源</b><br>
+    Shrimp Insights 全球贸易监测（GTT）；厄瓜多尔央行（BCE）与全国水产养殖商会（CNA）公开数据；Kontali 与 Rabobank 的产量预测；全球虾业论坛（GSF）2026 年会后报道；The Fish Site 的行业分析；Undercurrent News（UCN）周度塘口价与贸易观察；中国海关总署进出口统计与未准入境食品通报；海关总署令第 280 号；GB 2760-2024《食品安全国家标准 食品添加剂使用标准》；《中国—厄瓜多尔自由贸易协定》关税承诺表与国务院关税税则委员会历年《关税调整方案》；美国联邦公报反补贴税令与美国贸易代表办公室 Section 301 公告；美国国会 S.5613 法案；美国国家海洋和大气管理局（NOAA）厄尔尼诺展望；厄瓜多尔《商报》（El Comercio）与 Primicias 的报道；USDA FAS GAIN 厄瓜多尔虾业报告；冻品攻略、食品伙伴网、冻品门户的行情整理。<br><br>
+    编制：老庄鲜生 ｜ 2026 年 12 月 28 日 ｜ 本文数据均来自公开渠道，价格随行就市，引用时请核对当期口径。
+  </footer>
+
+</div>
+<style>
+  .lz-share-bar{position:fixed;left:14px;bottom:16px;z-index:9999}
+  .lz-share-bar button{border:none;background:#96681c;color:#fff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .lz-share-bar button:active{opacity:.85}
+  .lz-share-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;background:rgba(28,28,26,.92);color:#fff;font-size:13px;line-height:1.5;padding:10px 16px;border-radius:8px;z-index:9999;display:none;max-width:82vw;text-align:center;font-family:inherit}
+</style>
+<div class="lz-share-bar"><button onclick="lzCopyLink()">⤴ 复制链接 · 转发朋友圈</button></div>
+<div class="lz-share-toast" id="lz-share-toast"></div>
+<script>
+function lzCopyLink(){
+  var url = location.href.split('#')[0];
+  var done = function(){
+    var t = document.getElementById('lz-share-toast');
+    t.textContent = '链接已复制：打开微信朋友圈，长按输入框粘贴发布';
+    t.style.display = 'block';
+    setTimeout(function(){ t.style.display = 'none'; }, 2800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(function(){ lzCopyFallback(url, done); });
+  } else { lzCopyFallback(url, done); }
+}
+function lzCopyFallback(url, done){
+  var ta = document.createElement('textarea');
+  ta.value = url;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try { document.execCommand('copy'); done(); }
+  catch (e) { window.prompt('长按复制链接', url); }
+  document.body.removeChild(ta);
+}
+</script>
+
+</body>
+</html>
