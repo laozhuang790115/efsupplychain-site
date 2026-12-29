@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="以鲜国际客户来访指引：自驾、打车与地铁两条路线，附现场照片与接待电话，终点同为二楼大堂。">
+<title>以鲜国际 · 全联农科 · 客户来访指引</title>
+<style>
+  /* ===== 基础 ===== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #F4F6F7;
+    font-family: -apple-system, "PingFang SC", "STHeiti Medium", "Heiti SC", sans-serif;
+    color: #1F2933;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #0D5C63; }
+
+  /* ===== 顶部返回条 ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 99;
+    background: rgba(244,246,247,.96); backdrop-filter: blur(6px);
+    border-bottom: 1px solid #E3E8EA; padding: 10px 20px; font-size: 14px;
+  }
+  .topbar-in { max-width: 750px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .topbar a { color: #0D5C63; text-decoration: none; font-weight: 600; }
+  .topbar-tag { color: #7B8794; font-size: 13px; }
+
+  /* ===== 正文栏：电脑端最宽 750px 居中，手机端占满屏宽 ===== */
+  .page { max-width: 750px; margin: 0 auto; }
+  .body-wrap { padding: 0 32px 40px; }
+
+  .header {
+    background: #0D5C63;
+    color: #fff;
+    padding: 44px 36px 40px;
+  }
+  .brand { font-size: 20px; font-weight: 600; letter-spacing: 1px; }
+  .brand-en { font-size: 13px; opacity: .78; margin-top: 6px; letter-spacing: .3px; }
+  .divider { width: 44px; height: 3px; background: #7FD1C9; margin: 26px 0 22px; }
+  .title { font-size: 40px; font-weight: 700; letter-spacing: 2px; line-height: 1.2; }
+  .subtitle { font-size: 17px; opacity: .88; margin-top: 14px; }
+  .addr-pill {
+    display: inline-block; margin-top: 22px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 8px; padding: 10px 16px;
+    font-size: 16px; font-weight: 500;
+  }
+
+  .contact {
+    background: #fff; border: 1px solid #E3E8EA; border-radius: 14px;
+    padding: 24px 26px; margin-top: 26px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .contact-tag {
+    background: #0D5C63; color: #fff; border-radius: 10px;
+    width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 600; flex-shrink: 0;
+  }
+  .contact-main { flex: 1; }
+  .contact-line1 { font-size: 17px; font-weight: 600; }
+  .contact-line1 span { color: #0D5C63; }
+  .contact-line2 { font-size: 14px; color: #52606D; margin-top: 6px; }
+  .phone { font-size: 22px; font-weight: 700; color: #0D5C63; letter-spacing: .5px; text-decoration: none; }
+  .call-hint { display: none; }
+
+  .route {
+    background: #fff; border: 1px solid #E3E8EA; border-radius: 14px;
+    margin-top: 26px; overflow: hidden;
+  }
+  .route-head { padding: 22px 26px; display: flex; align-items: center; gap: 14px; }
+  .route-badge {
+    width: 40px; height: 40px; border-radius: 10px; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; flex-shrink: 0;
+  }
+  .route-title { font-size: 22px; font-weight: 700; }
+  .route-key { font-size: 14px; margin-top: 4px; font-weight: 500; }
+  .route-body { padding: 4px 26px 26px; }
+
+  .step { display: flex; gap: 14px; margin-top: 18px; }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text { flex: 1; }
+  .step-title { font-size: 17px; font-weight: 600; line-height: 1.5; }
+  .step-desc { font-size: 14px; color: #52606D; line-height: 1.6; margin-top: 4px; }
+  .hl { font-weight: 700; }
+  .tel-link { font-weight: 600; text-decoration: underline; text-decoration-color: rgba(0,0,0,.18); text-underline-offset: 3px; }
+
+  .photo {
+    margin-top: 14px; border-radius: 10px; overflow: hidden;
+    border: 1px solid #E3E8EA; position: relative;
+  }
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo-cap {
+    font-size: 12px; color: #fff; padding: 7px 12px;
+    display: inline-block; border-radius: 0 8px 0 0;
+    position: absolute; left: 0; bottom: 0;
+  }
+
+  .a .route-head { background: #EAF2FB; }
+  .a .route-badge, .a .step-num { background: #1E6BB8; }
+  .a .route-title, .a .route-key, .a .hl { color: #15558F; }
+  .a .tel-link { color: #15558F; }
+  .a .photo-cap { background: rgba(30,107,184,.9); }
+
+  .b .route-head { background: #E7F6F0; }
+  .b .route-badge, .b .step-num { background: #178A6A; }
+  .b .route-title, .b .route-key, .b .hl { color: #0F6E56; }
+  .b .tel-link { color: #0F6E56; }
+  .b .photo-cap { background: rgba(23,138,106,.9); }
+
+  .merge {
+    background: #0D5C63; color: #fff; border-radius: 14px;
+    padding: 26px 28px; margin-top: 26px; text-align: center;
+  }
+  .merge-title { font-size: 20px; font-weight: 700; }
+  .merge-flow { font-size: 16px; margin-top: 12px; line-height: 1.7; opacity: .95; }
+  .merge-flow b { color: #FFE0A3; }
+  .merge-flow a { color: inherit; text-decoration: none; }
+
+  .warn {
+    background: #FEF3E2; border: 1px solid #F3C98B; border-radius: 12px;
+    padding: 20px 24px; margin-top: 26px;
+  }
+  .warn-title { font-size: 16px; font-weight: 700; color: #A35B0B; }
+  .warn-text { font-size: 14px; color: #7A4A12; line-height: 1.7; margin-top: 8px; }
+
+  .gfoot {
+    text-align: center; margin-top: 34px; padding-top: 24px;
+    border-top: 1px solid #DDE3E5;
+  }
+  .gfoot-cn { font-size: 17px; font-weight: 600; color: #0D5C63; }
+  .gfoot-en { font-size: 12px; color: #7B8794; margin-top: 6px; }
+
+  /* ===== 官网统一页脚（与站内其他页面一致） ===== */
+  .site-footer { padding: 36px 0 40px; background: #0a1628; color: rgba(255,255,255,.6); font-size: 13px; line-height: 1.75; }
+  .site-footer .sf-inner { max-width: 750px; margin: 0 auto; padding: 0 24px; }
+  .site-footer a { color: rgba(255,255,255,.78); border-bottom: 1px solid rgba(255,255,255,.25); }
+  .site-footer a:hover { color: #00d4aa; }
+  .site-footer .beian-line { margin-top: 10px; }
+  .site-footer .beian, .site-footer .gongan { color: inherit; text-decoration: none; border-bottom: none; }
+  .site-footer .gongan { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+  .site-footer .gongan img { width: 14px; height: 14px; border: 0; }
+
+  /* ===== 手机端适配 ===== */
+  @media (max-width: 520px) {
+    .body-wrap { padding: 0 16px 28px; }
+    .header { padding: 28px 20px 26px; }
+    .brand { font-size: 17px; }
+    .brand-en { font-size: 12px; }
+    .divider { margin: 18px 0 16px; }
+    .title { font-size: 30px; letter-spacing: 1px; }
+    .subtitle { font-size: 15px; margin-top: 10px; }
+    .addr-pill { font-size: 14px; margin-top: 16px; padding: 8px 12px; }
+
+    .contact, .route, .merge, .warn { margin-top: 16px; border-radius: 12px; }
+    .contact { padding: 18px; flex-wrap: wrap; gap: 12px 14px; }
+    .contact-tag { width: 46px; height: 46px; font-size: 14px; border-radius: 8px; }
+    .contact-line1 { font-size: 16px; }
+    .contact-line2 { font-size: 13px; }
+    .phone { width: 100%; margin-top: 4px; padding-top: 12px; border-top: 1px dashed #E3E8EA; font-size: 24px; }
+    .call-hint { display: inline; float: right; font-size: 13px; font-weight: 500; color: #7B8794; letter-spacing: 0; padding-top: 7px; }
+
+    .route-head { padding: 16px 18px; gap: 12px; }
+    .route-badge { width: 34px; height: 34px; font-size: 17px; border-radius: 8px; }
+    .route-title { font-size: 19px; }
+    .route-key { font-size: 13px; }
+    .route-body { padding: 0 18px 20px; }
+    .step { gap: 10px; margin-top: 16px; }
+    .step-num { width: 24px; height: 24px; font-size: 13px; }
+    .step-title { font-size: 16px; }
+    .photo { margin-top: 12px; }
+
+    .merge { padding: 20px 18px; }
+    .merge-title { font-size: 18px; }
+    .merge-flow { font-size: 15px; }
+    .warn { padding: 16px 18px; }
+    .warn-title { font-size: 15px; }
+    .gfoot { margin-top: 26px; padding-top: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><a href="index.html">← 返回以鲜国际首页</a><span class="topbar-tag">来访指引</span></div></div>
+
+<main class="page">
+<div class="header">
+  <div class="brand">以鲜国际 · 全联农科</div>
+  <div class="brand-en">Easy Fresh</div>
+  <div class="divider"></div>
+  <div class="title">客户来访指引</div>
+  <div class="subtitle">神州数码国际 · 两条路线入口不同，终点同为二楼大堂</div>
+  <div class="addr-pill">办公室：神州数码国际 9 楼 901、902 室（两块牌子同址办公）</div>
+</div>
+
+<div class="body-wrap">
+
+  <div class="contact">
+    <div class="contact-tag">接待</div>
+    <div class="contact-main">
+      <div class="contact-line1">联系人：<span>庄严策</span></div>
+      <div class="contact-line2">抵达 2 楼大堂后请致电，我们下来迎接</div>
+    </div>
+    <a class="phone" href="tel:13509625162">13509625162<span class="call-hint">点击拨打</span></a>
+  </div>
+
+  <div class="route a">
+    <div class="route-head">
+      <div class="route-badge">A</div>
+      <div>
+        <div class="route-title">自驾 / 开车</div>
+        <div class="route-key">认准「民生银行红树湾支行」进车库</div>
+      </div>
+    </div>
+    <div class="route-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <div class="step-title">导航搜索<span class="hl">「民生银行（红树湾支行）」</span></div>
+          <div class="step-desc">神州数码国际停车场车辆入口就在民生银行旁边（限高 5 米）</div>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="visit-assets/entrance.jpg" width="1600" height="900" alt="车辆入口">
+        <div class="photo-cap">车辆入口（含民生银行）</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <div class="step-title">入库后往<span class="hl">「写字楼」方向</span>，下至<span class="hl">负二楼 C 区</span></div>
+          <div class="step-desc">沿「B2 写字楼 OFFICE →」指示牌行驶，停 C 区</div>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="visit-assets/parking-b2c.jpg" width="1600" height="900" loading="lazy" alt="负二楼C区">
+        <div class="photo-cap">车库负二楼 C 区 · 写字楼方向</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <div class="step-title">在 C 区<span class="hl">乘客梯上至 2 楼大堂</span></div>
+          <div class="step-desc">到达后<a class="tel-link" href="tel:13509625162">致电庄严策</a>，我们下楼迎接</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="route b">
+    <div class="route-head">
+      <div class="route-badge">B</div>
+      <div>
+        <div class="route-title">打车 / 地铁</div>
+        <div class="route-key">认准「建设银行（深圳湾支行）」东侧电梯</div>
+      </div>
+    </div>
+    <div class="route-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <div class="step-title">打车定位<span class="hl">「建设银行（深圳湾支行）」</span>，或乘地铁至<span class="hl">红树湾南站 A / B 出口（睿印商场）</span></div>
+          <div class="step-desc">出站后步行至建设银行（深圳湾支行）东侧</div>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="visit-assets/elevator.jpg" width="1600" height="900" loading="lazy" alt="建设银行东侧电梯口">
+        <div class="photo-cap">建设银行东侧 · 写字楼电梯口</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <div class="step-title">从建设银行东侧的<span class="hl">写字楼电梯上至 2 楼大堂</span></div>
+          <div class="step-desc">到达后<a class="tel-link" href="tel:13509625162">致电庄严策</a>，我们下楼迎接</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="merge">
+    <div class="merge-title">二楼大堂汇合</div>
+    <div class="merge-flow">致电 <b><a href="tel:13509625162">庄严策 13509625162</a></b> → 我们下楼迎接 → <b>9 楼 901、902 室</b></div>
+  </div>
+
+  <div class="warn">
+    <div class="warn-title">易错提醒</div>
+    <div class="warn-text">自驾认准「民生银行（红树湾支行）」进车库、停 B2 C 区；打车 / 地铁认准「建设银行（深圳湾支行）」东侧电梯上二楼。两条路线入口不同，请勿混用。</div>
+  </div>
+
+  <div class="gfoot">
+    <div class="gfoot-cn">以鲜国际 · 全联农科 · 期待您的到来</div>
+    <div class="gfoot-en">Easy Fresh</div>
+  </div>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <p>&copy; 2026 深圳市以鲜食膳供应链有限公司（以鲜供应链） · 以鲜国际 · Easy Fresh</p>
+    <p class="beian-line"><a class="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026150173号</a><span style="opacity:.55;margin:0 8px">·</span><a class="gongan" href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002018266" target="_blank" rel="noopener"><img src="ghs.png" alt="公安联网备案">粤公网安备44030002018266号</a></p>
+    <p><a href="index.html">返回首页</a> · <a href="reports.html">老庄报告</a></p>
+  </div>
+</footer>
+</body>
+</html>
