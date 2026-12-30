@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>白对虾塘头价监测 · 厄瓜多尔带头虾 × 印度去头虾 — 以鲜国际</title>
+<title>白对虾塘头价监测 · 厄瓜多尔带头虾 × 印度带头虾 — 以鲜国际</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="description" content="全球白对虾塘头价周度监测：厄瓜多尔带头虾(HOSO, USD/kg) 与 印度去头虾(HLSO, INR/kg) 两大主产地分开追踪">
+<meta name="description" content="全球白对虾塘头价周度监测：厄瓜多尔带头虾(HOSO, USD/kg) 与 印度带头虾(HOSO, INR/kg) 两大主产地分开追踪">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -58,6 +58,7 @@ a{text-decoration:none;color:inherit}
 .summary-card .price{font-size:28px;font-weight:800;margin-bottom:4px}
 .summary-card .price-unit{font-size:13px;color:#888;font-weight:400}
 .summary-card .wow{font-size:12px;margin-top:8px;display:inline-block;padding:3px 10px;border-radius:6px}
+.summary-card .wow-cmp{display:block;font-size:11px;color:#aaa;margin-top:6px}
 .wow-up{color:#e74c3c;background:rgba(231,76,60,0.08)}
 .wow-down{color:#27ae60;background:rgba(39,174,96,0.08)}
 .wow-flat{color:#888;background:rgba(136,136,136,0.08)}
@@ -178,7 +179,7 @@ tr:hover{background:#f8f9fc}
 <div class="header">
   <div class="tag">Vannamei Pond Price Monitor</div>
   <h1>📈 白对虾塘头价监测</h1>
-  <div class="sub">厄瓜多尔带头虾 (HOSO, USD/kg) · 印度去头虾 (HLSO, INR/kg) — 两大主产地分开追踪，不作换算对比</div>
+  <div class="sub">厄瓜多尔带头虾 (HOSO, USD/kg) · 印度带头虾 (HOSO, INR/kg) — 两大主产地分开追踪，不作换算对比</div>
   <div class="updated" id="updated-info">数据加载中...</div>
   <a href="tools.html" class="back-link">← 返回服务工具工具</a>
 </div>
@@ -217,8 +218,9 @@ tr:hover{background:#f8f9fc}
       <div class="card-title"><span class="icon">📌</span> 数据口径与方法说明</div>
       <div class="method-box">
         <p><b>趋势指示，非成交价。</b>本页价格为主流行业渠道披露的周度塘头均价，反映的是价格方向与相对水平；实际成交价因规格精浅、质量、产区、买家关系与付款条件而异，请勿直接作为询价或成交依据。需要核厂号、聊行情或咨询进口方案，请通过 <a href="tools.html">服务工具 → 厂号查询</a> 联系我们。</p>
-        <p><b>口径分开，不作换算对比。</b>厄瓜多尔为带头带壳虾（HOSO，只/kg），印度为去头虾（HLSO，只/磅折 USD/kg），产品形态与计价口径不同，分开追踪、不并图比较。</p>
-        <p><b>更新节奏。</b>每周随行情任务更新；缺数周待公开数据回填，回填后环比自动重算。</p>
+        <p><b>口径分开，不作换算对比。</b>厄瓜多尔为带头带壳虾（HOSO，只/kg，美元计价），印度为安得拉邦带头虾（只/kg，卢比计价，按原币展示、不折算），两国规格与货币不同，分开追踪、不并图比较。</p>
+        <p><b>印度口径说明。</b>印度序列自 2026 年 12 月 30 日起统一为带头虾只/公斤口径：第 1–41 周沿用 AquaExchange 周度塘口价，第 50 周起取每周最后一个报价日的安得拉邦塘口买家报价。此前按出口去头虾只/磅口径收集期间（12 月 7 日至 29 日），公开渠道缺少稳定的周报价，未积累数据。</p>
+        <p><b>更新节奏。</b>每周随行情任务更新；缺数周待公开数据回填，回填后环比自动重算。摘要卡与明细表的环比均对比上一个有数据的周次，摘要卡上注明所对比的周次。</p>
         <p><b>对照验证。</b>Shrimp Insights（Willem van der Pijl）已上线全球首个公开塘口价门户（覆盖厄瓜多尔/印度/印尼/泰国/越南），其中 AquaExchange 数据源与本页印度序列同源，可直接交叉核对——<a href="https://www.shrimpinsights.com/price-portal" target="_blank" rel="noopener">访问 Shrimp Insights 塘口价门户 ↗</a>。印尼、泰国、越南序列待数据源稳定后接入本页。</p>
       </div>
     </div>
@@ -234,38 +236,27 @@ tr:hover{background:#f8f9fc}
       <div class="table-header">
         <div>
           <div class="card-title"><span class="icon">📋</span> 厄瓜多尔带头虾 · 周度明细</div>
-          <div class="card-subtitle">USD/kg · 环比颜色 = 对上一有数据周 · W42-W44、W46-W48 待 CNA 公开数据回填</div>
+          <div class="card-subtitle">USD/kg · 环比颜色 = 对上一有数据周 · <span id="ecuador-gap-note"></span></div>
         </div>
       </div>
       <div class="table-wrap" id="ecuador-table-wrap"></div>
     </div>
 
-    <!-- ===== 印度去头虾（HLSO） ===== -->
+    <!-- ===== 印度带头虾（HOSO） ===== -->
     <div class="card">
-      <div class="card-title"><span class="icon">🇮🇳</span> 印度去头虾（HLSO）塘头价走势</div>
-      <div class="card-subtitle">安得拉邦 ex-farm 价格 · 只/磅（count/lb）口径 · 折算 USD/kg 展示（按周汇率）</div>
+      <div class="card-title"><span class="icon">🇮🇳</span> 印度带头虾（HOSO）塘头价走势</div>
+      <div class="card-subtitle">安得拉邦 ex-farm 价格 · 带头虾只/kg 口径 · INR/kg 原币展示</div>
       <div class="chart-container"><canvas id="indiaChart"></canvas></div>
     </div>
 
     <div class="card">
       <div class="table-header">
         <div>
-          <div class="card-title"><span class="icon">📋</span> 印度去头虾 · 周度明细</div>
-          <div class="card-subtitle">USD/kg（INR/kg 按周汇率折算） · 环比颜色 = 对上一有数据周 · 数据自 2026-12 起按只/磅口径重建</div>
+          <div class="card-title"><span class="icon">📋</span> 印度带头虾 · 周度明细</div>
+          <div class="card-subtitle">INR/kg · 环比颜色 = 对上一有数据周 · <span id="india-gap-note"></span></div>
         </div>
       </div>
       <div class="table-wrap" id="india-table-wrap"></div>
-    </div>
-
-    <!-- ===== 印度历史参考（旧口径） ===== -->
-    <div class="card">
-      <div class="table-header">
-        <div>
-          <div class="card-title"><span class="icon">🗂</span> 印度历史参考 · 塘口价（旧口径）</div>
-          <div class="card-subtitle">安得拉邦 ex-farm · 只/kg（AquaExchange 口径，INR/kg）· 与上方只/磅序列口径不同，仅作历史参考、不作对比 · 2026-12-07 起停更</div>
-        </div>
-      </div>
-      <div class="table-wrap" id="india-legacy-wrap"></div>
     </div>
 
   </div>
@@ -274,9 +265,9 @@ tr:hover{background:#f8f9fc}
 <!-- ===== Footer ===== -->
 <div class="footer">
   <div class="note">
-    数据来源：UCN (Undercurrent News) / CNA 周度 ex-farm 价格（厄瓜多尔）· AquaExchange 安得拉邦周度 ex-farm 价格（印度）<br>
-    国内（珠海/北海/盐城）塘头价监测已于 2026-12-07 起停更下线；厄瓜多尔带头虾与印度去头虾分开追踪，不作换算对比。<br>
-    W1-W22 部分数据基于行业报告趋势估算，W23-W41 以实际报告数据为主；W42-W44、W46-W48 待 CNA/AquaExchange 公开数据回填（W45 已按 CNA 口径回填）。数据持续校准中，仅供参考。
+    数据来源：UCN (Undercurrent News) / CNA 周度 ex-farm 价格（厄瓜多尔）· AquaExchange 周度 ex-farm 价格及安得拉邦塘口买家报价（印度，带头虾只/kg）<br>
+    国内（珠海/北海/盐城）塘头价监测已于 2026-12-07 起停更下线；厄瓜多尔带头虾与印度带头虾分开追踪，不作换算对比。<br>
+    2026 年第 1–22 周部分数据基于行业报告趋势估算，第 23–41 周以实际报告数据为主。<span id="footer-gap-note"></span>数据持续校准中，仅供参考。
   </div>
   <a href="index.html">← 返回以鲜国际主页</a>
 </div>
@@ -314,7 +305,6 @@ function setRange(r){
   if (hasIndiaData()) renderInChart();
   renderEcTable();
   if (hasIndiaData()) renderInTable();
-  renderLegacyTable();
 }
 
 function downloadBlob(name, blob){
@@ -337,19 +327,19 @@ function dataUrlToBlob(dataUrl){
 
 function exportCsv(){
   if (!PRICE_DATA) return;
-  var rows = [["section", "section_label", "week", "date", "spec", "spec_unit", "price_usd"]];
+  var rows = [["section", "section_label", "week", "date", "spec", "spec_unit", "currency", "price"]];
   var weeks = PRICE_DATA.weeks;
-  function addRows(key, label, specs, unit){
+  function addRows(key, label, specs, unit, currency){
     for (var i = 0; i < weeks.length; i++) {
       var w = weeks[i];
       for (var s = 0; s < specs.length; s++) {
         var v = getVal(w, key, specs[s]);
-        if (v != null) rows.push([key, label, w.label, w.date || "", specs[s], unit, v.toFixed(2)]);
+        if (v != null) rows.push([key, label, w.label, w.date || "", specs[s], unit, currency, v.toFixed(2)]);
       }
     }
   }
-  addRows("ecuador", "厄瓜多尔带头虾(HOSO)", EC_SPECS, "只/kg");
-  if (hasIndiaData()) addRows("india", "印度去头虾(HLSO)", IN_SPECS, "只/磅");
+  addRows("ecuador", "厄瓜多尔带头虾(HOSO)", EC_SPECS, "只/kg", "USD");
+  if (hasIndiaData()) addRows("india", "印度带头虾(HOSO)", IN_SPECS, "只/kg", "INR");
   var csv = "\ufeff" + rows.map(function(r){
     return r.map(function(c){
       var s = String(c);
@@ -368,7 +358,7 @@ function exportPng(){
 }
 
 var EC_SPECS = ["20-30", "30-40", "40-50", "50-60", "60-70", "70-80"];
-var IN_SPECS = ["31-40", "41-50", "51-60", "61-70", "71-90"];  // 印度 HLSO 行业规格（只/磅）
+var IN_SPECS = ["30", "40", "60", "80", "100"];  // 印度带头虾规格（只/kg）
 var EC_COLORS = ["#0e7490", "#00a8e8", "#00d4aa", "#1d9e75", "#f59e0b", "#c0392b"];
 var IN_COLORS = ["#0e7490", "#00a8e8", "#00d4aa", "#1d9e75", "#f59e0b"];
 
@@ -399,7 +389,7 @@ function fetchWithRetry(attempt){
       renderInChart();
       renderEcTable();
       renderInTable();
-      renderLegacyTable();
+      renderGapNotes();
       updateMeta();
     })
     .catch(function(err){
@@ -420,57 +410,81 @@ function updateMeta(){
 }
 
 function getVal(week, key, spec){
-  var v = (week && week[key] && week[key][spec] != null) ? week[key][spec] : null;
-  if (v == null || key !== "india") return v;
-  // 印度：INR/kg 按周汇率折 USD/kg
-  var rate = week.fx && week.fx.usd_inr;
-  return rate ? v / rate : null;
+  // 两国均按原币取值：厄瓜多尔 USD/kg，印度 INR/kg（不折算）
+  return (week && week[key] && week[key][spec] != null) ? week[key][spec] : null;
+}
+
+function prevIdx(weeks, idx, key, spec){
+  for (var i = idx - 1; i >= 0; i--) {
+    if (getVal(weeks[i], key, spec) != null) return i;
+  }
+  return -1;
 }
 
 function prevVal(weeks, idx, key, spec){
-  for (var i = idx - 1; i >= 0; i--) {
-    var v = getVal(weeks[i], key, spec);
-    if (v != null) return v;
-  }
-  return null;
+  var i = prevIdx(weeks, idx, key, spec);
+  return i >= 0 ? getVal(weeks[i], key, spec) : null;
 }
 
-function wowHtml(cur, old){
+function wowHtml(weeks, curI, prevI, cur, old){
   if (cur == null || old == null) return '<div class="wow wow-flat">→ 持平/缺数据</div>';
   var pct = (cur - old) / old * 100;
-  if (pct > 0.5) return '<div class="wow wow-up">↑ +' + pct.toFixed(1) + '% 环比</div>';
-  if (pct < -0.5) return '<div class="wow wow-down">↓ ' + pct.toFixed(1) + '% 环比</div>';
-  return '<div class="wow wow-flat">→ 持平</div>';
+  var html = '<div class="wow wow-flat">→ 持平</div>';
+  if (pct > 0.5) html = '<div class="wow wow-up">↑ +' + pct.toFixed(1) + '% 环比</div>';
+  else if (pct < -0.5) html = '<div class="wow wow-down">↓ ' + pct.toFixed(1) + '% 环比</div>';
+  // 注明所对比的周次；两周之间如有缺数据的周，一并写明
+  var cmp = "对比 " + weeks[prevI].label;
+  var gap = Math.round((Date.parse(weeks[curI].date) - Date.parse(weeks[prevI].date)) / 86400000 / 7) - 1;
+  if (gap > 0 && gap < 60) cmp += "（中间缺 " + gap + " 周）";
+  return html + '<div class="wow-cmp">' + cmp + '</div>';
+}
+
+function latestIdxWith(weeks, key, spec){
+  for (var i = weeks.length - 1; i >= 0; i--) {
+    if (getVal(weeks[i], key, spec) != null) return i;
+  }
+  return -1;
 }
 
 function renderSummary(){
   var weeks = PRICE_DATA.weeks;
-  var li = weeks.length - 1;
-  var latest = weeks[li];
   var cards = [
-    { flag: "🇪🇨", name: "厄瓜多尔带头虾", sub: "30-40 只/kg · USD/kg 原币", key: "ecuador", spec: "30-40", unit: "USD/kg" },
-    { flag: "🇮🇳", name: "印度去头虾", sub: "41-50 只/磅 · USD/kg", key: "india", spec: "41-50", unit: "USD/kg" }
+    { flag: "🇪🇨", name: "厄瓜多尔带头虾", sub: "30-40 只/kg", key: "ecuador", spec: "30-40", unit: "USD/kg", dec: 2 },
+    { flag: "🇮🇳", name: "印度带头虾", sub: "40 只/kg", key: "india", spec: "40", unit: "INR/kg", dec: 0 }
   ];
   var html = "";
   for (var i = 0; i < cards.length; i++) {
     var c = cards[i];
-    var cur = getVal(latest, c.key, c.spec);
-    var old = prevVal(weeks, li, c.key, c.spec);
-    var shown = cur != null ? cur.toFixed(2) : "—";
-    html += '<div class="summary-card ' + (c.key === "ecuador" ? "ecuador" : "india") + '">' +
+    // 摘要卡取该国最新一个有数据的周（两国最新数据周可能不同）
+    var li = latestIdxWith(weeks, c.key, c.spec);
+    var cur = li >= 0 ? getVal(weeks[li], c.key, c.spec) : null;
+    var pi = li >= 0 ? prevIdx(weeks, li, c.key, c.spec) : -1;
+    var old = pi >= 0 ? getVal(weeks[pi], c.key, c.spec) : null;
+    html += '<div class="summary-card ' + c.key + '">' +
       '<div class="flag">' + c.flag + '</div>' +
       '<div class="country">' + c.name + '</div>' +
-      '<div class="spec-label">' + c.sub + ' · ' + (latest.label || latest.week) + '</div>' +
-      '<div class="price">' + shown + ' <span class="price-unit">' + c.unit + '</span></div>' +
-      wowHtml(cur, old) +
+      '<div class="spec-label">' + c.sub + (li >= 0 ? ' · ' + weeks[li].label : '') + '</div>' +
+      '<div class="price">' + (cur != null ? cur.toFixed(c.dec) : "—") + ' <span class="price-unit">' + c.unit + '</span></div>' +
+      (cur == null ? '<div class="wow wow-flat">数据收集中</div>'
+        : (old == null ? '<div class="wow wow-flat">首个数据周</div>' : wowHtml(weeks, li, pi, cur, old))) +
     '</div>';
   }
   document.getElementById("summary-cards").innerHTML = html;
 }
 
+function axisLabels(weeks){
+  // 周次标签带年份（如 2026-W51）：同一年的范围内坐标轴省略年份，跨年时用两位年份（26W51、27W1）
+  var years = {}, i;
+  for (i = 0; i < weeks.length; i++) years[String(weeks[i].label).slice(0, 4)] = 1;
+  var multi = Object.keys(years).length > 1;
+  return weeks.map(function(w){
+    return multi ? String(w.label).replace(/^(\d{2})\d{2}-/, "$1") : String(w.label).replace(/^\d{4}-/, "");
+  });
+}
+
 function buildChart(canvasId, key, specs, colors, unit, specUnit){
   var weeks = getRangeWeeks();   // 跟随时间范围筛选
-  var labels = weeks.map(function(w){ return w.label; });
+  var labels = axisLabels(weeks);
   var datasets = [];
   for (var si = 0; si < specs.length; si++) {
     var sp = specs[si];
@@ -520,14 +534,14 @@ function renderInChart(){
   if (!hasIndiaData()) {
     document.getElementById("indiaChart").parentNode.innerHTML =
       '<div style="text-align:center;color:#8a93a0;padding:70px 0;font-size:14px">' +
-      '数据收集中 · 按 HLSO 行业规格（只/磅）重建，每周自动检索 UCN / MPEDA / AquaExchange 报价，INR/kg 按周汇率折 USD/kg 展示</div>';
+      '数据收集中 · 安得拉邦带头虾（只/kg）塘口价，每周随行情任务更新</div>';
     return;
   }
   if (inChart) inChart.destroy();
-  inChart = buildChart("indiaChart", "india", IN_SPECS, IN_COLORS, "USD/kg", "只/磅");
+  inChart = buildChart("indiaChart", "india", IN_SPECS, IN_COLORS, "INR/kg", "只/kg");
 }
 
-function renderCountryTable(wrapId, key, specs, unit, specUnit){
+function renderCountryTable(wrapId, key, specs, unit, specUnit, dec){
   var allWeeks = PRICE_DATA.weeks;
   var weeks = getRangeWeeks().slice().reverse();   // 倒序展示；环比仍对全序列计算
   var html = "<table><thead><tr><th>周次</th><th>日期</th>";
@@ -535,6 +549,9 @@ function renderCountryTable(wrapId, key, specs, unit, specUnit){
   html += "</tr></thead><tbody>";
   for (var ri = 0; ri < weeks.length; ri++) {
     var w = weeks[ri];
+    var rowHas = false;   // 该国这一周没有任何规格数据时，不显示这一行
+    for (var si0 = 0; si0 < specs.length; si0++) if (getVal(w, key, specs[si0]) != null) rowHas = true;
+    if (!rowHas) continue;
     html += "<tr><td><b>" + w.label + "</b></td><td>" + (w.date || "") + "</td>";
     for (var si2 = 0; si2 < specs.length; si2++) {
       var sp = specs[si2];
@@ -547,7 +564,7 @@ function renderCountryTable(wrapId, key, specs, unit, specUnit){
         if (pct > 0.5) cls = " style=\"color:#c0392b\"";
         else if (pct < -0.5) cls = " style=\"color:#1d9e75\"";
       }
-      html += "<td" + cls + ">" + (cur != null ? cur.toFixed(2) : "—") + "</td>";
+      html += "<td" + cls + ">" + (cur != null ? cur.toFixed(dec) : "—") + "</td>";
     }
     html += "</tr>";
   }
@@ -555,41 +572,57 @@ function renderCountryTable(wrapId, key, specs, unit, specUnit){
   document.getElementById(wrapId).innerHTML = html;
 }
 
-function renderEcTable(){ renderCountryTable("ecuador-table-wrap", "ecuador", EC_SPECS, "USD/kg", "只/kg"); }
+function renderEcTable(){ renderCountryTable("ecuador-table-wrap", "ecuador", EC_SPECS, "USD/kg", "只/kg", 2); }
 function renderInTable(){
   if (!hasIndiaData()) {
     document.getElementById("india-table-wrap").innerHTML =
       '<table><tbody><tr><td style="text-align:center;color:#8a93a0;padding:24px">' +
-      '暂无数据 · 印度序列按只/磅口径自 2026-12 重建，每周自动任务检索到 UCN / MPEDA / AquaExchange 报价后填充。旧口径（只/kg）历史数据见下方「历史参考」区</td></tr></tbody></table>';
+      '暂无数据</td></tr></tbody></table>';
     return;
   }
-  renderCountryTable("india-table-wrap", "india", IN_SPECS, "USD/kg", "只/磅");
+  renderCountryTable("india-table-wrap", "india", IN_SPECS, "INR/kg", "只/kg", 0);
 }
 
-function renderLegacyTable(){
-  var weeks = getRangeWeeks().slice().reverse();
-  var legacySpecs = ["30", "40", "60", "80", "100"];
-  var hasAny = weeks.some(function(w){ return w.india_legacy; });
-  if (!hasAny) {
-    document.getElementById("india-legacy-wrap").innerHTML =
-      '<table><tbody><tr><td style="text-align:center;color:#8a93a0;padding:18px">无历史数据</td></tr></tbody></table>';
-    return;
+function weekParts(w){
+  // 从周次标签取年份与周数，如 "2026-W51"
+  var m = /^(\d{4})-W(\d+)$/.exec(String(w.label || ""));
+  return m ? { y: +m[1], n: +m[2] } : null;
+}
+
+function gapText(key){
+  // 缺口说明按实际数据生成：每个年份里，第 1 周到该年最新数据周之间没有收录的周次
+  var weeks = PRICE_DATA.weeks, byYear = {}, order = [], i, s;
+  for (i = 0; i < weeks.length; i++) {
+    var w = weeks[i], p = weekParts(w), has = false;
+    if (w[key]) for (s in w[key]) if (w[key][s] != null) has = true;
+    if (!p || !has) continue;
+    if (!byYear[p.y]) { byYear[p.y] = {}; order.push(p.y); }
+    byYear[p.y][p.n] = 1;
   }
-  var html = "<table><thead><tr><th>周次</th><th>日期</th>";
-  for (var li = 0; li < legacySpecs.length; li++) html += "<th>" + legacySpecs[li] + " 只/kg</th>";
-  html += "</tr></thead><tbody>";
-  for (var ri = 0; ri < weeks.length; ri++) {
-    var w = weeks[ri];
-    if (!w.india_legacy) continue;
-    html += "<tr><td><b>" + w.label + "</b></td><td>" + (w.date || "") + "</td>";
-    for (var li2 = 0; li2 < legacySpecs.length; li2++) {
-      var v = w.india_legacy[legacySpecs[li2]];
-      html += "<td>" + (v != null ? v.toFixed(0) : "—") + "</td>";
+  var parts = [];
+  for (i = 0; i < order.length; i++) {
+    var y = order[i], maxN = 0, n;
+    for (n in byYear[y]) if (+n > maxN) maxN = +n;
+    var start = -1;
+    for (n = 1; n <= maxN + 1; n++) {
+      var missing = n <= maxN && !byYear[y][n];
+      if (missing && start < 0) start = n;
+      if (!missing && start >= 0) {
+        parts.push(y + "-W" + start + (n - 1 > start ? "～W" + (n - 1) : ""));
+        start = -1;
+      }
     }
-    html += "</tr>";
   }
-  html += "</tbody></table>";
-  document.getElementById("india-legacy-wrap").innerHTML = html;
+  return parts.length ? "待回填：" + parts.join("、") : "已收录周次齐全";
+}
+
+function renderGapNotes(){
+  var ec = gapText("ecuador"), ind = gapText("india"), items = [];
+  document.getElementById("ecuador-gap-note").textContent = ec;
+  document.getElementById("india-gap-note").textContent = ind;
+  if (ec.indexOf("待回填") === 0) items.push("厄瓜多尔 " + ec.slice(4));
+  if (ind.indexOf("待回填") === 0) items.push("印度 " + ind.slice(4));
+  document.getElementById("footer-gap-note").textContent = items.length ? "待回填周次：" + items.join("；") + "。" : "已收录周次齐全。";
 }
 
 if (document.readyState === "loading") {

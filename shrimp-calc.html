@@ -680,10 +680,13 @@ document.getElementById('copy').addEventListener('click', function(){
     fetch('https://www.efsupplychain.com/data/shrimp-prices.json').then(function(r){return r.json()}).then(function(d){
       var weeks = d.weeks || [];
       if (!weeks.length) throw new Error('no data');
-      var w = weeks[weeks.length - 1];
       var spec = document.getElementById('specSel').value;
-      var price = (w.ecuador && w.ecuador[spec]) || null;
-      if (!price) throw new Error('最新周无 ' + spec + ' 规格数据');
+      var w = null;
+      for (var wi = weeks.length - 1; wi >= 0 && !w; wi--) {   // 取最新一个有该规格数据的周
+        if (weeks[wi].ecuador && weeks[wi].ecuador[spec]) w = weeks[wi];
+      }
+      if (!w) throw new Error('价格数据里没有 ' + spec + ' 规格');
+      var price = w.ecuador[spec];
       SPEC_PRICE[spec] = price;
       SPEC_LATEST = w.label + '（' + w.dateRange + '）';
       document.getElementById('pond').value = price;
